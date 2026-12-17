@@ -209,6 +209,7 @@ function showLogin(on){
 })();
 '''
 s = s[:m.start()] + BOOT + s[m.end():]
+s = s.replace('</body>', "<script>if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>\n</body>", 1)
 
 # texto do onboarding
 s = s.replace("'Fica salvo só neste navegador.'", "'Fica salvo na sua conta. Só você vê.'")
@@ -219,4 +220,14 @@ if os.path.isdir(SRC_IMG):
     dst = os.path.join(OUT, 'img')
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(SRC_IMG, dst)
+SW = """const C='mp-v1';
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET')return;
+ const ok=u.origin===location.origin||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);if(!ok)return;
+ e.respondWith(fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
+});
+"""
+open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(SW)
 print('ok ->', os.path.join(OUT, 'index.html'))

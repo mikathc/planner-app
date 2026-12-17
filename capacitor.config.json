@@ -2,6 +2,6 @@
   "appId": "br.com.meuplanner.app",
   "appName": "Meu Planner",
   "webDir": "www",
-  "server": { "androidScheme": "https" },
-  "android": { "backgroundColor": "#111111" }
+  "server": { "url": "https://mikathc.github.io/planner-app/", "androidScheme": "https" },
+  "android": { "backgroundColor": "#fde4ea" }
 }
