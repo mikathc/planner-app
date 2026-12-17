@@ -1219,6 +1219,24 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 }
 @keyframes fupM{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:760px) and (hover:none) and (pointer:coarse){#view.anim>*,.cs{animation-name:fupM!important}}
+
+/* ---- Faltas no celular: abinhas ---- */
+.ftabs{display:none}
+@media(max-width:760px) and (hover:none) and (pointer:coarse){
+ #view.pgF{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+ #view.pgF .fhead{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;gap:12px}
+ #view.pgF .fhead .add{width:100%}
+ .ftabs{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;padding:4px;margin:14px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:5}
+ .ftabs button{border:0;background:none;border-radius:12px;padding:10px 4px;font:600 13.5px var(--fb);color:var(--soft);display:flex;align-items:center;justify-content:center;gap:5px;transition:background .2s,color .2s}
+ .ftabs button[aria-selected=true]{background:var(--acc);color:var(--onacc,#fff)}
+ .ftabs i{font-style:normal;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:inline-grid;place-items:center;background:color-mix(in srgb,currentColor 16%,transparent);padding:0 5px}
+ #view.pgF[data-ft=r] [data-fs]:not([data-fs=r]),#view.pgF[data-ft=p] [data-fs]:not([data-fs=p]),#view.pgF[data-ft=h] [data-fs]:not([data-fs=h]){display:none!important}
+ #view.pgF[data-ft=p] .fcols,#view.pgF[data-ft=h] .fcols{margin:0}
+ #view.pgF [data-fs]{animation:fupM .25s cubic-bezier(.2,.8,.2,1)}
+ #view.pgF .shd:first-child{margin-top:0}
+ #view.pgF .fq,#view.pgF .pf,#view.pgF .fr,#view.pgF .tl>li{border-radius:18px}
+ #view.pgF .frl{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -1738,7 +1756,7 @@ function renderView(){
  const tp=page==='Cronograma'||page==='Tarefas';$('crono').hidden=!tp;$('crono').dataset.p=page;$('cTit').textContent=page==='Tarefas'?'Minhas tarefas':'Visão geral';$('pgT').hidden=tp;$('pgT').textContent=page;
  if(page==='Matérias'){renderSubs();return}
  if(page==='Calendário'){renderCal(v,today);if(matchMedia('(pointer:fine)').matches)v.querySelectorAll('.tk,.wkt[data-dg]').forEach(x=>x.draggable=true);return}
- if(page==='Faltas'){renderFaltas(v,today);return}
+ v.classList.toggle('pgF',page==='Faltas');if(page==='Faltas'){renderFaltas(v,today);return}
  if(page==='Cronograma'){renderHome(v,today);return}
  if(page!=='Tarefas'){v.innerHTML=`<div class="dhead"><div><h3>${page}</h3><p>Esta tela ainda vai ser montada.</p></div></div>`;return}
  renderTarefas(v,today);
@@ -2285,7 +2303,8 @@ function alertsHtml(){
 }
 function updAlert(){if($('nav'))renderNav();const el=$('fAlert');if(el)el.innerHTML=alertsHtml()}
 $('fAlert').addEventListener('click',e=>{if(e.target.closest('[data-go]')){page='Faltas';renderNav();renderView();window.scrollTo({top:0,behavior:'smooth'})}});
-let pfDate=null,hfS='',pfOpen=false,pfM=null,pfCur=null;
+let pfDate=null,hfS='',pfOpen=false,pfM=null,pfCur=null,ftab='r';
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b||b.tagName!=='BUTTON')return;ftab=b.dataset.ft;$('view').dataset.ft=ftab;for(const x of $('view').querySelectorAll('.ftabs [data-ft]'))x.setAttribute('aria-selected',x===b);window.scrollTo({top:Math.min(scrollY,$('view').getBoundingClientRect().top+scrollY-70),behavior:'smooth'})});
 const IC_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 function miniCal(sel,today,comDias,r){
  const base=pfM||new Date(sel.getFullYear(),sel.getMonth(),1),y=base.getFullYear(),m=base.getMonth(),n=new Date(y,m+1,0).getDate(),fer=feriados(y),sa=new Set(semAula());
@@ -2323,16 +2342,18 @@ function renderFaltas(v,today){
  const hl=faltas.filter(f=>!hfS||f.subj===hfS).sort((a,b)=>b.data.localeCompare(a.data));
  let hh='',cur='';for(const f of hl){const mo=f.data.slice(0,7);if(mo!==cur){if(cur)hh+='</ul>';cur=mo;const d=pd(f.data);hh+=`<p class="grp">${cap(MO[d.getMonth()])} ${d.getFullYear()}</p><ul class="tl">`}hh+=r&&!inPer(f)?frow(f,true).replace('</small></div>','<span class="fora">fora do período</span></small></div>'):frow(f,true)}if(cur)hh+='</ul>';
  v.innerHTML=`<div class="mhead fhead"><div class="fper"><span class="fpi">${IC_CAL}</span><div class="fpt"><b>${r?cap(esc(unitLbl()||cfg.unidade||'período')):'Período não definido'}</b><small>${r?fmt(r[0])+'/'+r[0].getFullYear()+' até '+fmt(r[1])+'/'+r[1].getFullYear():'Preencha as datas do período em Ajustes.'}</small>${r?(()=>{const tt=diff(r[0],r[1])+1,el=Math.min(tt,Math.max(0,diff(r[0],today)+1)),pc=Math.round(el/tt*100),wk=Math.ceil(tt/7),cw=Math.min(wk,Math.max(1,Math.ceil(el/7)));return `<div class="fpp"><div class="fbar"><i style="width:${pc}%"></i></div><span>${today<r[0]?'Começa em '+diff(today,r[0])+(diff(today,r[0])===1?' dia':' dias'):today>r[1]?'Concluído':'Semana '+cw+' de '+wk+' · '+pc+'%'}</span></div>`})():''}</div></div><button class="add" data-nf="${iso(today)}">+ Registrar falta</button></div>
- ${freqHtml(today)}
- <div class="fcols"><section>
+ <div class="ftabs" role="tablist" aria-label="Seções de faltas">${[['r','Resumo'],['p','Posso faltar?'],['h','Histórico']].map(([k,l])=>`<button type="button" role="tab" data-ft="${k}" aria-selected="${ftab===k}">${l}${k==='h'&&faltas.length?` <i>${faltas.length}</i>`:''}</button>`).join('')}</div>
+ <div data-fs="r">${freqHtml(today)}</div>
+ <div class="fcols"><section data-fs="r">
  <div class="shd"><h4 class="sec">Limite de faltas</h4></div>
  ${st.length?`<div class="frl">${st.map(card).join('')}</div>`:`<div class="emptyb">${AVE()}<p>Cadastre suas matérias da faculdade para acompanhar as faltas.</p><button class="add" data-go="Matérias">Ir para Matérias</button></div>`}
- </section><section>
+ </section><section data-fs="p">
  <div class="shd"><h4 class="sec">Posso faltar?</h4></div>
  <div class="pf ${pfOpen?'open':''}"><div class="pfc"><div class="pfh"><span>Se eu faltar em</span><button class="pfb" data-pfo="1" aria-expanded="${pfOpen}"><i>${IC_CAL}</i>${cap(WD[wd])}, ${pd0.getDate()} de ${MO[pd0.getMonth()]}${pd0.getFullYear()!==today.getFullYear()?' de '+pd0.getFullYear():''}</button><div class="pfqs"><button class="pfq" data-pfq="0" aria-pressed="${same(pd0,today)}">Hoje</button><button class="pfq" data-pfq="1" aria-pressed="${same(pd0,addD(today,1))}">Amanhã</button></div></div>${miniCal(pd0,today,comDias,r)}</div><div class="pfr">${pf}</div></div>
  </section></div>
- <div class="shd"><h4 class="sec">Histórico <small>${hl.length} ${hl.length===1?'registro':'registros'}</small></h4><select class="sel" id="hfS" aria-label="Filtrar histórico por matéria"><option value="">Todas as matérias</option>${sortSubs(subs).map(m=>`<option value="${esc(m.id)}"${m.id===hfS?' selected':''}>${esc(m.nome)}</option>`).join('')}</select></div>
- ${hh?hh.replace('<p class="grp">','<p class="grp" style="margin-top:4px">'):`<div class="emptyb">${AVE()}<p>Nenhuma falta registrada. Continue assim!</p></div>`}`;
+ <div data-fs="h"><div class="shd"><h4 class="sec">Histórico <small>${hl.length} ${hl.length===1?'registro':'registros'}</small></h4><select class="sel" id="hfS" aria-label="Filtrar histórico por matéria"><option value="">Todas as matérias</option>${sortSubs(subs).map(m=>`<option value="${esc(m.id)}"${m.id===hfS?' selected':''}>${esc(m.nome)}</option>`).join('')}</select></div>
+ ${hh?hh.replace('<p class="grp">','<p class="grp" style="margin-top:4px">'):`<div class="emptyb">${AVE()}<p>Nenhuma falta registrada. Continue assim!</p></div>`}</div>`;
+ v.dataset.ft=ftab;
 }
 
 /* ---------- calendário ---------- */
