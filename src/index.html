@@ -1200,6 +1200,25 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  .toast:not([hidden]){animation:tsIn .35s cubic-bezier(.2,.8,.2,1)}
  @keyframes tsIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 }
+
+/* ---- celular: mais fluido ---- */
+html{-webkit-tap-highlight-color:transparent}
+button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
+@media(max-width:760px) and (hover:none) and (pointer:coarse){
+ body{background-attachment:scroll!important}
+ .stars circle{animation:none!important}
+ .phase #phTxt::before{animation:none!important}
+ #bnav,#minih,#tog,#app:not(.open) #tog,#infoBtn,.srb,html body #app.infoOn .banner .info{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ #bnav,#minih{background:var(--card)!important}
+ :root[data-tema=pb][data-art="1"] .bsp::before{mix-blend-mode:normal;background:#fff;animation-name:pbL2}
+ @keyframes pbL2{0%,62%,66%,69%,100%{opacity:0}63%{opacity:.18}64%{opacity:.04}67%{opacity:.22}}
+ #view.anim>*{animation-duration:.3s!important}
+ #view.anim>*:nth-child(n){animation-delay:0s!important}
+ #view.anim>*:nth-child(2){animation-delay:.03s!important}#view.anim>*:nth-child(3){animation-delay:.06s!important}
+ .bsp{contain:strict}
+}
+@keyframes fupM{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px) and (hover:none) and (pointer:coarse){#view.anim>*,.cs{animation-name:fupM!important}}
 </style>
 </head>
 <body>
@@ -2423,7 +2442,7 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 (()=>{const bn=document.querySelector('.banner'),mh=$('minih');if(!bn||!mh||!('IntersectionObserver' in window))return;
  new IntersectionObserver(([en])=>{const show=!en.isIntersecting;if(show){const ar=ART[document.documentElement.dataset.tema],h=document.querySelector('.hello h1');mh.innerHTML=`<span class="mha">${ar?`<img src="${ar[1]}" alt="">`:AVE()}</span><b>${esc(h?h.textContent:'')}</b><em>${esc(page==='Cronograma'?'Início':page)}</em>`}mh.classList.toggle('on',show)},{threshold:0,rootMargin:'-40px 0px 0px 0px'}).observe(bn);
  mh.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))})();
-$('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;if(!b.dataset.bp){app.classList.add('open');return}page=b.dataset.bp;app.classList.remove('open');renderNav();renderView();window.scrollTo({top:0})});
+$('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;if(!b.dataset.bp){app.classList.add('open');return}if(b.dataset.bp===page&&!app.classList.contains('open')){window.scrollTo({top:0,behavior:'smooth'});return}page=b.dataset.bp;app.classList.remove('open');for(const x of $('bnav').querySelectorAll('[data-bp]'))x.toggleAttribute('aria-current',x===b);requestAnimationFrame(()=>setTimeout(()=>{renderNav();renderView();window.scrollTo({top:0})},0))});
 $('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page==='Faltas')openFalta(null,td);else if(page==='Matérias')openSub(null);else openTask(null,page==='Calendário'?iso(cs):'')});
 (()=>{const b=$('infoBtn');if(!b)return;const set=on=>{app.classList.toggle('infoOn',on);b.setAttribute('aria-expanded',on)};
  b.addEventListener('click',e=>{e.stopPropagation();set(!app.classList.contains('infoOn'))});
