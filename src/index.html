@@ -1154,6 +1154,20 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  .hello{padding-top:60px!important}
  #minih{padding-right:58px!important}
 }
+
+/* ---- cabeçalho: curso e faculdade ---- */
+.chip.crs{display:inline-flex!important;align-items:center;gap:12px;background:none!important;padding:0!important;border-radius:0!important;letter-spacing:0!important;font-size:inherit!important;color:var(--ink);max-width:100%}
+.crsI{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+.crsI svg{width:22px;height:22px}
+.crsT{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.crsT b{font:700 16px/1.25 var(--ft);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crsT small{font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.crs+.pgt,.chip.crs~#crono .top{margin-top:18px}
+.phase{margin-top:10px!important;font-size:14px!important}
+.phase #phTxt{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 11%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);color:color-mix(in srgb,var(--acc) 80%,var(--ink));font-weight:600}
+.phase #phTxt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+:root[data-tema=pb][data-modo=escuro] .crsI{color:var(--ink)}
+@media(max-width:760px){.crsI{width:38px;height:38px;border-radius:12px}.crsI svg{width:20px;height:20px}.crsT b{font-size:15px}.crsT small{font-size:12.5px}.phase{font-size:13px!important}.phase #phTxt{padding:5px 12px 5px 10px}}
 </style>
 </head>
 <body>
@@ -1305,7 +1319,7 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
   </section>
 
   <div class="wrap">
-   <span class="chip" id="chip">&nbsp;</span>
+   <span class="chip crs" id="chip">&nbsp;</span>
    <h2 class="pgt" id="pgT" hidden></h2>
    <div id="crono">
    <div class="top">
@@ -1608,7 +1622,7 @@ function applyCfg(){
  $('pTop').textContent=c.trat==='o'?'Bem-vindo!':c.trat==='a'?'Bem-vinda!':'Boas-vindas!';
  $('foco').hidden=!c.foco;$('focoT').textContent=c.foco||'';
  look(c.tema||'verde',c.avatar||'coelho',c.nome,c.foto);applyModo(c.modo);applyFundo(c.fundo);applyFonte(c.fonte);
- $('chip').textContent=[c.curso,c.inst,unitLbl()].filter(Boolean).join(' · ').toUpperCase()||'MEU CURSO';
+ {const sub=[c.inst,unitLbl()].filter(Boolean).join(' · ');$('chip').innerHTML=`<span class="crsI" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="crsT"><b>${esc(c.curso||'Meu curso')}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}
  document.title=c.painel||'Meu painel';
  header();updAlert();if(typeof updFala==='function')setTimeout(updFala,0);
  if(page==='Cronograma'&&typeof renderHome==='function')renderView();

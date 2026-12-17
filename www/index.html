@@ -1158,6 +1158,20 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  #minih{padding-right:58px!important}
 }
 
+/* ---- cabeçalho: curso e faculdade ---- */
+.chip.crs{display:inline-flex!important;align-items:center;gap:12px;background:none!important;padding:0!important;border-radius:0!important;letter-spacing:0!important;font-size:inherit!important;color:var(--ink);max-width:100%}
+.crsI{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+.crsI svg{width:22px;height:22px}
+.crsT{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.crsT b{font:700 16px/1.25 var(--ft);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crsT small{font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.crs+.pgt,.chip.crs~#crono .top{margin-top:18px}
+.phase{margin-top:10px!important;font-size:14px!important}
+.phase #phTxt{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 11%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);color:color-mix(in srgb,var(--acc) 80%,var(--ink));font-weight:600}
+.phase #phTxt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+:root[data-tema=pb][data-modo=escuro] .crsI{color:var(--ink)}
+@media(max-width:760px){.crsI{width:38px;height:38px;border-radius:12px}.crsI svg{width:20px;height:20px}.crsT b{font-size:15px}.crsT small{font-size:12.5px}.phase{font-size:13px!important}.phase #phTxt{padding:5px 12px 5px 10px}}
+
 /* ---- login (versão instalável) ---- */
 #login{--lp:#3b1220;--lm:#6b3a48;--li:#c08a98;--lb:#d7aab6;--lk:#3a0f1a;--lt:#fde6ec;--g1:#fcd2dc;--g2:#fbcbd7;--ga:#fde6ec;--gb:#fcdbe3;--gc:#fde3ea;--lc:rgba(255,246,248,.93);--lx:#fffafb;--lf:#a2566b;--lo:#8a5262;--lph:#9b7480;--ls:rgba(120,40,60,.16);position:fixed;inset:0;z-index:200;overflow:auto;font-family:Inter,system-ui,sans-serif;color:var(--lp);background:radial-gradient(circle at 8% 20%,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 85%,var(--g2) 0,transparent 42%),linear-gradient(160deg,var(--ga),var(--gb) 55%,var(--gc));transition:background .3s;display:flex;flex-direction:column}
 #login[hidden]{display:none}
@@ -1392,7 +1406,7 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
   </section>
 
   <div class="wrap">
-   <span class="chip" id="chip">&nbsp;</span>
+   <span class="chip crs" id="chip">&nbsp;</span>
    <h2 class="pgt" id="pgT" hidden></h2>
    <div id="crono">
    <div class="top">
@@ -1726,7 +1740,7 @@ function applyCfg(){
  $('pTop').textContent=c.trat==='o'?'Bem-vindo!':c.trat==='a'?'Bem-vinda!':'Boas-vindas!';
  $('foco').hidden=!c.foco;$('focoT').textContent=c.foco||'';
  look(c.tema||'verde',c.avatar||'coelho',c.nome,c.foto);applyModo(c.modo);applyFundo(c.fundo);applyFonte(c.fonte);
- $('chip').textContent=[c.curso,c.inst,unitLbl()].filter(Boolean).join(' · ').toUpperCase()||'MEU CURSO';
+ {const sub=[c.inst,unitLbl()].filter(Boolean).join(' · ');$('chip').innerHTML=`<span class="crsI" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="crsT"><b>${esc(c.curso||'Meu curso')}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`}
  document.title=c.painel||'Meu painel';
  header();updAlert();if(typeof updFala==='function')setTimeout(updFala,0);
  if(page==='Cronograma'&&typeof renderHome==='function')renderView();
@@ -2716,7 +2730,7 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 </script>
-<script>const APPV='1797524493';
+<script>const APPV='1797524929';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);setInterval(chk,60000);setTimeout(chk,4000)})();</script>
 </body>
