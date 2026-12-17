@@ -1118,6 +1118,24 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  .info{flex-wrap:nowrap!important;gap:4px 12px!important;font-size:12.5px!important;white-space:nowrap;overflow:hidden}
  .top h2,.pgt{font-size:28px!important;line-height:1.15}
 }
+
+#tog .tx,#infoBtn{display:none}
+@media(max-width:760px) and (hover:none) and (pointer:coarse){
+ #app.open #tog{left:205px!important;right:auto!important;top:calc(12px + env(safe-area-inset-top))!important;background:color-mix(in srgb,var(--sideInk) 14%,transparent);border-color:transparent;box-shadow:none;color:var(--sideInk);-webkit-backdrop-filter:none;backdrop-filter:none}
+ #app.open #tog svg{display:none}#app.open #tog .tx{display:block}
+ aside{padding-top:calc(62px + env(safe-area-inset-top))!important}
+ #app.open aside{z-index:40!important}
+ #app.open #tog{z-index:45!important}
+ #app.open #infoBtn{display:none}
+ #infoBtn{display:grid;place-items:center;position:fixed;right:10px;top:calc(6px + env(safe-area-inset-top));width:40px;height:40px;z-index:34;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--ink);cursor:pointer}
+ #infoBtn svg{width:20px;height:20px}
+ #infoBtn[aria-expanded=true]{background:var(--acc);color:var(--onacc,#fff);border-color:transparent}
+ html body .banner .info{display:none!important}
+ html body #app.infoOn .banner .info{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch;gap:12px!important;position:fixed!important;top:calc(54px + env(safe-area-inset-top))!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:34;min-height:0;width:auto;max-width:calc(100% - 20px);padding:14px 16px!important;padding-left:16px!important;border-radius:16px!important;border:1px solid var(--line);background:var(--card)!important;box-shadow:0 14px 34px rgba(0,0,0,.16);font-size:14.5px!important;white-space:normal;overflow:visible;color:var(--txt)}
+ html body #app.infoOn .banner .info div{gap:10px}html body #app.infoOn .banner .info svg{width:17px;height:17px;color:var(--acc)!important;stroke:var(--acc)!important}
+ .hello{padding-top:60px!important}
+ #minih{padding-right:58px!important}
+}
 </style>
 </head>
 <body>
@@ -1185,7 +1203,7 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  </aside>
 
  <main>
-  <button id="tog" aria-label="Mostrar ou esconder o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <button id="tog" aria-label="Mostrar ou esconder o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="tx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
   <section class="banner"><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
    <svg viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax meet" style="overflow:visible" aria-hidden="true">
@@ -1260,6 +1278,7 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
     <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M14 4 L10 20" stroke-linecap="round"/></svg></span>
     <div><h1 id="hTitle">&nbsp;</h1><p id="hPhrase"></p><span class="foco" id="foco" hidden><b>Seu foco:</b><span id="focoT"></span></span></div>
    </div>
+   <button type="button" id="infoBtn" aria-label="Data e período" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
    <div class="info">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="iDate"></span></div>
     <div id="iPerRow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20 C5 15 3 11 4.5 8 C6 5 10 5 12 8 C14 5 18 5 19.5 8 C21 11 19 15 12 20Z"/></svg><span id="iPer"></span></div>
@@ -2340,6 +2359,10 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  mh.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))})();
 $('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;if(!b.dataset.bp){app.classList.add('open');return}page=b.dataset.bp;app.classList.remove('open');renderNav();renderView();window.scrollTo({top:0})});
 $('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page==='Faltas')openFalta(null,td);else if(page==='Matérias')openSub(null);else openTask(null,page==='Calendário'?iso(cs):'')});
+(()=>{const b=$('infoBtn');if(!b)return;const set=on=>{app.classList.toggle('infoOn',on);b.setAttribute('aria-expanded',on)};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!app.classList.contains('infoOn'))});
+ document.addEventListener('click',e=>{if(app.classList.contains('infoOn')&&!e.target.closest('.info'))set(false)});
+ addEventListener('scroll',()=>{if(app.classList.contains('infoOn'))set(false)},{passive:true});})();
 $('tog').addEventListener('click',()=>{if(innerWidth<=860)app.classList.toggle('open');else app.classList.toggle('closed')});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;if(view==='dia')sel=day0(new Date());for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);page='Tarefas';renderNav();renderView()});
 document.addEventListener('click',e=>{if(mOpen&&!e.target.closest('.mdot,.mmenu')){mOpen=null;if(page==='Matérias')renderView()}});
