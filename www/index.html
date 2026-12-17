@@ -1137,13 +1137,13 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  #bnav .bi{height:32px!important;width:58px!important}
  #fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
  /* banner do celular: texto centralizado em cima, personagem centralizado embaixo */
- .hello{flex-direction:column!important;align-items:center!important;text-align:center;gap:0!important;padding:58px 22px 0!important}
+ .hello{flex-direction:column!important;align-items:center!important;text-align:center;gap:0!important;padding:52px 22px 0!important;position:relative;z-index:3}
  .hello .ic{display:none!important}
  .hello h1{font-size:23px!important;line-height:1.2}
  .hello p{margin-top:4px}
  .hello .foco{margin:10px auto 0!important}
- .banner{padding-bottom:196px!important}
- .banner>svg{height:190px!important}
+ .banner{padding-bottom:176px!important}
+ .banner>svg{height:184px!important}
  .banner>svg{transform:translateX(-58px)}
  .fala{max-width:136px!important;font-size:12.5px!important;padding:7px 24px 7px 10px!important}
  :root[data-art="1"] .wsb{left:50%!important;right:auto!important;transform:translateX(-50%)!important;height:196px!important;width:auto!important;max-width:none}
@@ -2777,7 +2777,7 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 </script>
-<script>const APPV='1797533037';
+<script>const APPV='1797533822';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);setInterval(chk,60000);setTimeout(chk,4000)})();</script>
 </body>
