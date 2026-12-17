@@ -106,7 +106,15 @@ LOGIN_CSS = """
  #lgPop{top:auto;bottom:24px}
 }
 """
+LOGIN_CSS += '''
+aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-webkit-scrollbar{display:none}
+.lgAcc{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.lgAcc[hidden]{display:none}
+.lgAcc b{color:var(--txt);font-weight:600;word-break:break-all}
+.lgAcc button{border:1px solid var(--line2);background:var(--card);color:var(--red);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+'''
 R('</style>', LOGIN_CSS + '</style>')
+R('<p class="note" id="obNote"></p>', '<p class="note" id="obNote"></p>\n   <p class="lgAcc" id="lgAcc" hidden><span>Conta: <b id="lgAccE"></b></span><button type="button" id="sairBtn2">Sair da conta</button></p>')
 
 # ---------- HTML da tela de login + botão Sair ----------
 LOGIN_HTML = '''<div id="login" hidden>
@@ -156,6 +164,7 @@ BOOT = r'''async function boot(){
  let unsub=[];
  auth.onAuthStateChanged(u=>{
   unsub.forEach(f=>{try{f()}catch{}});unsub=[];
+  $('lgAcc').hidden=!u;$('lgAccE').textContent=u?u.email:'';
   if(!u){showLogin(true);return}
   showLogin(false);
   const id=u.uid;mode='db';
@@ -194,7 +203,8 @@ function showLogin(on){
   try{if(criar)await firebase.auth().createUserWithEmailAndPassword(em,pw);else await firebase.auth().signInWithEmailAndPassword(em,pw);$('lgPass').value=''}
   catch(x){er(msg[x.code]||'Não deu certo agora. Tente de novo.')}
   finally{b.disabled=false}});
- $('sairBtn').onclick=async()=>{if(!confirm('Sair da sua conta neste aparelho?'))return;try{await firebase.auth().signOut()}catch{}location.reload()};
+ const sair=async()=>{if(!confirm('Sair da sua conta neste aparelho?'))return;try{await firebase.auth().signOut()}catch{}location.reload()};
+ $('sairBtn').onclick=sair;$('sairBtn2').onclick=sair;
 })();
 '''
 s = s[:m.start()] + BOOT + s[m.end():]
