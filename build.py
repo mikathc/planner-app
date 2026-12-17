@@ -91,7 +91,7 @@ LOGIN_CSS = """
  .lgMain{padding:0;place-items:stretch}
  #lgForm{max-width:none;min-height:100%;background:none;border:0;box-shadow:none;border-radius:0;padding:max(28px,env(safe-area-inset-top)) 28px max(28px,env(safe-area-inset-bottom));justify-content:center}
  .lgI{top:max(18px,env(safe-area-inset-top));right:18px;width:40px;height:40px}.lgI svg{width:26px;height:26px}
- .lgCap{width:100px;height:75px;margin-bottom:16px}
+ .lgCap{width:100px;height:75px;margin:auto auto 16px}
  #login h1{font:700 36px/1.1 Poppins,Inter,system-ui,sans-serif;letter-spacing:-.02em}
  #lgLead{font-size:17px;margin:12px 0 38px}
  .lgFld{position:relative;margin-bottom:16px;gap:0}
@@ -102,7 +102,8 @@ LOGIN_CSS = """
  .lgBtn{order:5;height:56px;border-radius:12px;font-size:18px;margin-top:12px}
  .lgErr{order:4;margin:0 0 4px}
  .lgForgot{order:6;align-self:center;margin:18px 0 0;text-decoration:none;font-size:16px}
- .lgSw{order:7;margin-top:auto;padding-top:48px;font-size:16px}
+ .lgSw{order:7;margin-top:auto;padding-top:40px;font-size:16px}
+ #lgForm::before{content:'';order:8;height:0}
  #lgPop{top:auto;bottom:24px}
 }
 """
