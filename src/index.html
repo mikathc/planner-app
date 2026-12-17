@@ -1127,6 +1127,12 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  #app.open aside{z-index:40!important}
  #app.open #tog{z-index:45!important}
  #app.open #infoBtn{display:none}
+ .wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ #bnav{padding:9px 6px calc(12px + env(safe-area-inset-bottom))!important;box-shadow:0 -8px 24px rgba(0,0,0,.08)!important}
+ #bnav button,#bnav button:focus,#bnav button:hover,#bnav button[aria-current]{background:none!important;box-shadow:none!important;border:0!important;outline:none;gap:5px!important;font-size:12px!important}
+ #bnav button:focus-visible .bi{outline:2px solid var(--acc);outline-offset:2px}
+ #bnav .bi{height:32px!important;width:58px!important}
+ #fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
  #infoBtn{display:grid;place-items:center;position:fixed;right:10px;top:calc(6px + env(safe-area-inset-top));width:40px;height:40px;z-index:34;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--ink);cursor:pointer}
  #infoBtn svg{width:20px;height:20px}
  #infoBtn[aria-expanded=true]{background:var(--acc);color:var(--onacc,#fff);border-color:transparent}
