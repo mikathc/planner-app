@@ -1133,6 +1133,18 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  #bnav button:focus-visible .bi{outline:2px solid var(--acc);outline-offset:2px}
  #bnav .bi{height:32px!important;width:58px!important}
  #fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ /* banner do celular: texto centralizado em cima, personagem centralizado embaixo */
+ .hello{flex-direction:column!important;align-items:center!important;text-align:center;gap:0!important;padding:58px 22px 0!important}
+ .hello .ic{display:none!important}
+ .hello h1{font-size:23px!important;line-height:1.2}
+ .hello p{margin-top:4px}
+ .hello .foco{margin:10px auto 0!important}
+ .banner{padding-bottom:196px!important}
+ .banner>svg{height:190px!important}
+ .banner>svg{transform:translateX(-58px)}
+ .fala{max-width:136px!important;font-size:12.5px!important;padding:7px 24px 7px 10px!important}
+ :root[data-art="1"] .wsb{left:50%!important;right:auto!important;transform:translateX(-50%)!important;height:196px!important;width:auto!important;max-width:none}
+ :root[data-tema=pb][data-art="1"] #artB{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:230px!important;transform:none!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 28%);mask-image:linear-gradient(180deg,transparent,#000 28%)}
  #infoBtn{display:grid;place-items:center;position:fixed;right:10px;top:calc(6px + env(safe-area-inset-top));width:40px;height:40px;z-index:34;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--ink);cursor:pointer}
  #infoBtn svg{width:20px;height:20px}
  #infoBtn[aria-expanded=true]{background:var(--acc);color:var(--onacc,#fff);border-color:transparent}
