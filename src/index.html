@@ -183,7 +183,7 @@ main{flex:1;position:relative;background-color:var(--bg);background-image:radial
 .emptyb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-top:20px;padding:22px 18px 24px;border:1.5px dashed var(--line2);border-radius:20px;background:color-mix(in srgb,var(--acc) 4%,var(--sf));color:var(--mute)}
 .emptyb b{color:var(--ink)}
 .eav{width:84px;height:auto;margin-bottom:-4px}
-@media(prefers-reduced-motion:no-preference){.eav{animation:bob 3s ease-in-out infinite}}
+@media all{.eav{animation:bob 3s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .emptyb p{margin:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -536,7 +536,7 @@ label em{font-weight:400;font-style:normal;color:var(--mute)}
  .strip button{width:66px;height:64px}
  .empty,.dhead p{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media not all{*{transition:none!important;scroll-behavior:auto!important}}
 :root[data-modo=escuro]{color-scheme:dark;--sf:#1a2522;--card:#1d2926;--bg:#121b19;--side:#18262299;--side:#172421;--side2:#121d1a;--sideInk:#d5ebe5;--mint:#264640;--mint2:#1f3531;--ink:#d9efe9;--txt:#dfe8e6;--acc:#45a790;--ban1:#1b2d29;--ban2:#142420;--coat:#7fbfae;--red:#ff7b72}
 :root[data-modo=escuro][data-tema=rosa]{--sf:#261b20;--card:#2a1e24;--bg:#1b1317;--side:#2b1c23;--side2:#22161c;--sideInk:#f6d9e3;--mint:#4d2b3a;--mint2:#38232d;--ink:#fbe3ea;--txt:#f0e2e7;--acc:#d0628a;--ban1:#2f1e26;--ban2:#23161c;--coat:#e8a9bd}
 :root[data-modo=escuro][data-tema=azul]{--sf:#19212d;--card:#1c2532;--bg:#11171f;--side:#192433;--side2:#141c28;--sideInk:#d6e6f6;--mint:#283d57;--mint2:#1f2e41;--ink:#e1eefa;--txt:#e1e8f0;--acc:#4f91d6;--ban1:#1b2737;--ban2:#141d2a;--coat:#a9c8e8}
@@ -588,7 +588,7 @@ label em{font-weight:400;font-style:normal;color:var(--mute)}
 .cft{position:fixed;left:0;top:0;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:90}
 .cft.r{border-radius:50%;width:8px;height:8px}
 .cft.h{background:none!important;width:auto;height:auto;font-size:15px;line-height:1}
-@media(prefers-reduced-motion:reduce){.stars circle{animation:none}.sky .sk,.banner{transition:none}}
+@media not all{.stars circle{animation:none}.sky .sk,.banner{transition:none}}
 .fala{position:absolute;z-index:3;max-width:230px;background:var(--card);color:var(--txt);border:1.5px solid var(--line2);border-radius:16px;padding:9px 30px 9px 13px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.12);cursor:pointer;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
 .fala[hidden]{display:none}
 .fala::before{content:'';position:absolute;top:var(--ty,50%);width:12px;height:12px;background:var(--card);border:1.5px solid var(--line2);transform:translateY(-50%) rotate(45deg)}
@@ -601,7 +601,7 @@ label em{font-weight:400;font-style:normal;color:var(--mute)}
 .banner .avu{cursor:pointer}
 @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .fala.troca{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
-@media(prefers-reduced-motion:reduce){.fala,.fala.troca{animation:none}}
+@media not all{.fala,.fala.troca{animation:none}}
 @media(max-width:600px){.fala{max-width:200px;font-size:13px;padding:7px 28px 7px 11px}}
 .dwrap{position:relative;display:block}
 .dwrap>input[type=date]{padding-right:52px;width:100%;box-sizing:border-box}
@@ -1176,7 +1176,7 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
 .bsp i:nth-child(1){left:34%;top:30%}.bsp i:nth-child(2){left:58%;top:18%;width:9px;height:9px}.bsp i:nth-child(3){left:66%;top:58%;width:14px;height:14px}
 .bsp i:nth-child(4){left:40%;top:70%;width:8px;height:8px}.bsp i:nth-child(5){left:74%;top:34%;width:10px;height:10px}.bsp i:nth-child(6){left:50%;top:44%;width:7px;height:7px}
 @media(max-width:760px){.bsp i:nth-child(1){left:14%;top:62%}.bsp i:nth-child(2){left:80%;top:58%}.bsp i:nth-child(3){left:86%;top:80%}.bsp i:nth-child(4){left:10%;top:84%}.bsp i:nth-child(5){left:24%;top:74%}.bsp i:nth-child(6){left:70%;top:70%}}
-@media(prefers-reduced-motion:no-preference){
+@media all{
  .bsp i{animation:spk 4.2s ease-in-out infinite}
  .bsp i:nth-child(2){animation-delay:.7s}.bsp i:nth-child(3){animation-delay:1.5s}.bsp i:nth-child(4){animation-delay:2.2s}.bsp i:nth-child(5){animation-delay:2.9s}.bsp i:nth-child(6){animation-delay:3.5s}
  @keyframes spk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:.9;transform:scale(1) rotate(45deg)}60%{opacity:.6}}
@@ -2121,7 +2121,7 @@ function toggleTask(id,el){const t=tasks.find(x=>x.id===id);if(!t)return;try{if(
  const k=iso(day0(new Date())),hoje=tasks.filter(x=>x.data===k||x.fazer===k);
  if(hoje.length>1&&hoje.every(x=>x.status==='feito')){confete(null,true);toast('Tudo feito por hoje! Você arrasou.')}else confete(el)}
 function confete(el,big){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(false)return;
  const r=el&&el.isConnected?el.getBoundingClientRect():null,x=r?r.left+r.width/2:innerWidth/2,y=r?r.top+r.height/2:innerHeight*.35,n=big?90:30;
  const cs=[getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#c4547a','#f4729b','#f7c548','#6fcf97','#4fb3d9','#8c7ae6','#ff9a76'];
  for(let i=0;i<n;i++){const d=document.createElement('i'),c=cs[i%cs.length],kind=i%6===0?'h':i%3===0?'r':'';d.className='cft '+kind;
@@ -2467,7 +2467,7 @@ $('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page===
  });
 })();
 /* números contando na Visão geral */
-(()=>{const c=$('cst');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let last='';
+(()=>{const c=$('cst');if(!c||false)return;let last='';
  new MutationObserver(()=>{if(typeof animUntil==='undefined'||Date.now()>animUntil)return;const key=page+c.textContent;if(key===last)return;last=key;
   c.querySelectorAll('.cs b').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const v=parseInt(n.nodeValue,10);if(!(v>0)||String(v)!==n.nodeValue.trim())return;
    const t0=performance.now(),d=700;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);n.nodeValue=String(Math.round(v*e));if(k<1)requestAnimationFrame(st)};n.nodeValue='0';requestAnimationFrame(st)})}).observe(c,{childList:true});
