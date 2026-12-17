@@ -1137,7 +1137,7 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  #bnav .bi{height:32px!important;width:58px!important}
  #fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
  /* banner do celular: texto centralizado em cima, personagem centralizado embaixo */
- .hello{flex-direction:column!important;align-items:center!important;text-align:center;gap:0!important;padding:52px 22px 0!important;position:relative;z-index:3}
+ .hello{flex-direction:column!important;align-items:center!important;text-align:center;gap:0!important;padding:12px 60px 0!important;position:relative;z-index:3}
  .hello .ic{display:none!important}
  .hello h1{font-size:23px!important;line-height:1.2}
  .hello p{margin-top:4px}
@@ -1154,7 +1154,7 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
  html body .banner .info{display:none!important}
  html body #app.infoOn .banner .info{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch;gap:12px!important;position:fixed!important;top:calc(54px + env(safe-area-inset-top))!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:34;min-height:0;width:auto;max-width:calc(100% - 20px);padding:14px 16px!important;padding-left:16px!important;border-radius:16px!important;border:1px solid var(--line);background:var(--card)!important;box-shadow:0 14px 34px rgba(0,0,0,.16);font-size:14.5px!important;white-space:normal;overflow:visible;color:var(--txt)}
  html body #app.infoOn .banner .info div{gap:10px}html body #app.infoOn .banner .info svg{width:17px;height:17px;color:var(--acc)!important;stroke:var(--acc)!important}
- .hello{padding-top:60px!important}
+ .hello{padding-top:calc(12px + env(safe-area-inset-top))!important}
  #minih{padding-right:58px!important}
 }
 
@@ -2774,7 +2774,7 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 </script>
-<script>const APPV='1797535679';
+<script>const APPV='1797535765';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
