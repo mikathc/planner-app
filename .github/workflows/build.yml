@@ -51,7 +51,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk
-          name: Meu Planner (Android)
+          name: Planner (Android)
           body: Baixe o arquivo MeuPlanner.apk no celular e abra para instalar.
           files: MeuPlanner.apk
           make_latest: true
