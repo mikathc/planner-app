@@ -1547,6 +1547,7 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
    </div>
    <label id="mCorL">Cor</label>
    <div class="sw" id="mCor" role="radiogroup" aria-labelledby="mCorL"></div>
+   <p class="swh" id="mCorH"></p>
    <label for="mProf">Professor(a) <em>(opcional)</em></label>
    <input id="mProf" maxlength="50" placeholder="Ex.: Prof. Ana Souza">
    <label for="mCH">Carga horária do semestre <em>(opcional)</em></label>
@@ -2045,18 +2046,18 @@ function renderSubs(){
  <div class="mgrid">${col('fac','Faculdade','Nova matéria da faculdade')}${col('fora','Estudo por fora','Curso, idioma, certificação…')}</div>`;
 }
 /* formulário de matéria */
-let smEdit=null,smTipo='fac',smCor=CORES[0][0],smDias=[],smQtd=2;
+let smEdit=null,smTipo='fac',smCor=BOL[0][0],smDias=[],smQtd=2;
 const DSEM=[[1,'Seg'],[2,'Ter'],[3,'Qua'],[4,'Qui'],[5,'Sex'],[6,'Sáb']];
 function paintSm(){
  for(const b of document.querySelectorAll('#mTipo button'))b.setAttribute('aria-checked',b.dataset.t===smTipo);
  for(const b of document.querySelectorAll('#mQtd button'))b.setAttribute('aria-checked',+b.dataset.q===smQtd);
  $('mDias').innerHTML=DSEM.map(([n,t])=>`<button type="button" data-w="${n}" aria-pressed="${smDias.includes(n)}">${t}</button>`).join('');
  $('mAulas').hidden=smTipo!=='fac';limHint();
- $('mCor').innerHTML=CORES.map(([c,n])=>`<button type="button" role="radio" aria-checked="${c===smCor}" aria-label="${n}" data-c="${c}" style="background:${c}"></button>`).join('');
+ {const own=smCor&&!BOL.some(x=>x[0]===smCor);$('mCor').innerHTML=BOL.map(([c,n])=>`<button type="button" role="radio" aria-checked="${c===smCor}" aria-label="${n}" title="${cap(n)}" data-c="${c}" style="background:${c}"></button>`).join('')+`<label class="wheel" aria-checked="${!!own}" title="Escolher qualquer cor"><input type="color" value="${own?smCor:'#f4729b'}" aria-label="Escolher qualquer cor"><b${own?` style="background:${smCor}"`:''}></b></label>`;$('mCorH').textContent=own?'Cor personalizada escolhida.':'Cor escolhida: '+BOL.find(x=>x[0]===smCor)[1]+'.'}
 }
 function openSub(m,tipo){
  smEdit=m||null;smTipo=m?m.tipo:(tipo||'fac');
- const used=new Set(subs.map(x=>x.cor));smCor=m?m.cor:((CORES.find(([c])=>!used.has(c))||CORES[subs.length%CORES.length])[0]);
+ const used=new Set(subs.map(x=>x.cor));smCor=m&&okCor(m.cor)?m.cor:((BOL.find(([c])=>!used.has(c))||BOL[subs.length%BOL.length])[0]);
  smDias=m&&Array.isArray(m.dias)?m.dias.filter(x=>x>=0&&x<=6):[];smQtd=m&&m.aulasDia>=1&&m.aulasDia<=5?m.aulasDia:2;$('mLim').value=m&&m.limite>0?m.limite:'';
  $('smH').textContent=m?'Editar matéria':'Nova matéria';$('smOk').textContent=m?'Salvar':'Adicionar';
  $('mNome').value=m?m.nome:'';$('mProf').value=m?m.prof||'':'';$('mNotas').value=m?m.notas||'':'';$('mCH').value=m&&m.ch?m.ch:'';$('smErr').textContent='';
@@ -2073,6 +2074,7 @@ function limHint(){
  const t=totalAulas({dias:smDias,aulasDia:smQtd});h.textContent='Em branco, o app calcula: 25% de ~'+t+' aulas = '+Math.floor(t*.25)+' faltas.';
 }
 $('mCor').addEventListener('click',e=>{const b=e.target.closest('button');if(b){smCor=b.dataset.c;paintSm();$('mCor').querySelector(`[data-c="${smCor}"]`).focus()}});
+wheelOn('mCor',c=>smCor=c);
 
 /* ---- conteúdos estudados ---- */
 let cmSub=null;
@@ -2772,7 +2774,7 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 </script>
-<script>const APPV='1797535375';
+<script>const APPV='1797535679';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
