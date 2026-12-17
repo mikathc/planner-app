@@ -1,0 +1,7 @@
+{
+  "appId": "br.com.meuplanner.app",
+  "appName": "Meu Planner",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#111111" }
+}
