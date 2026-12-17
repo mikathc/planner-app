@@ -1172,6 +1172,47 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
 :root[data-tema=pb][data-modo=escuro] .crsI{color:var(--ink)}
 @media(max-width:760px){.crsI{width:38px;height:38px;border-radius:12px}.crsI svg{width:20px;height:20px}.crsT b{font-size:15px}.crsT small{font-size:12.5px}.phase{font-size:13px!important}.phase #phTxt{padding:5px 12px 5px 10px}}
 
+/* ---- microanimações ---- */
+.bsp{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.bsp i{position:absolute;width:12px;height:12px;background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
+:root[data-modo=escuro] .bsp i,:root[data-tema=pb][data-art="1"] .bsp i{background:#fff}
+.bsp i:nth-child(1){left:34%;top:30%}.bsp i:nth-child(2){left:58%;top:18%;width:9px;height:9px}.bsp i:nth-child(3){left:66%;top:58%;width:14px;height:14px}
+.bsp i:nth-child(4){left:40%;top:70%;width:8px;height:8px}.bsp i:nth-child(5){left:74%;top:34%;width:10px;height:10px}.bsp i:nth-child(6){left:50%;top:44%;width:7px;height:7px}
+@media(max-width:760px){.bsp i:nth-child(1){left:14%;top:62%}.bsp i:nth-child(2){left:80%;top:58%}.bsp i:nth-child(3){left:86%;top:80%}.bsp i:nth-child(4){left:10%;top:84%}.bsp i:nth-child(5){left:24%;top:74%}.bsp i:nth-child(6){left:70%;top:70%}}
+@media(prefers-reduced-motion:no-preference){
+ .bsp i{animation:spk 4.2s ease-in-out infinite}
+ .bsp i:nth-child(2){animation-delay:.7s}.bsp i:nth-child(3){animation-delay:1.5s}.bsp i:nth-child(4){animation-delay:2.2s}.bsp i:nth-child(5){animation-delay:2.9s}.bsp i:nth-child(6){animation-delay:3.5s}
+ @keyframes spk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:.9;transform:scale(1) rotate(45deg)}60%{opacity:.6}}
+ /* personagem "respirando" */
+ :root[data-art="1"]:not([data-tema=pb]) .wsb{animation:wsbF 5.5s ease-in-out infinite}
+ @keyframes wsbF{50%{translate:0 -4px}}
+ .banner>svg{animation:wsbF 6s ease-in-out infinite}
+ /* Preto & Branco: zoom lento e relâmpago */
+ :root[data-tema=pb][data-art="1"] #artB{animation:pbZ 24s ease-in-out infinite alternate}
+ @keyframes pbZ{to{scale:1.06}}
+ :root[data-tema=pb][data-art="1"] .bsp::before{content:"";position:absolute;inset:0;background:#dfe6ff;opacity:0;mix-blend-mode:soft-light;animation:pbL 11s linear infinite}
+ @keyframes pbL{0%,62%,66%,69%,100%{opacity:0}63%{opacity:.55}64%{opacity:.1}67%{opacity:.7}}
+ /* toque nos botões */
+ :is(.add,.pri,.ghost,.chips button,.tabs button,.pfq,.cs,.mnew,.lgBtn,#infoBtn,#tog):active{transform:scale(.96);transition:transform .08s}
+ #fab{transition:transform .2s cubic-bezier(.2,.8,.2,1)}#fab:active{transform:scale(.9) rotate(90deg)!important}
+ /* barra de baixo: ícone pula ao trocar de tela */
+ #bnav [aria-current] .bi{animation:nvP .42s cubic-bezier(.2,1.4,.4,1)}
+ @keyframes nvP{0%{transform:scale(.7)}100%{transform:none}}
+ /* menu lateral: item ativo */
+ #nav button[aria-current] .ni{animation:nvP .42s cubic-bezier(.2,1.4,.4,1)}
+ /* check da tarefa */
+ .ck.ckpop{animation:ckP .45s cubic-bezier(.2,1.5,.4,1)}
+ @keyframes ckP{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:none}}
+ /* bolinha do período pulsando */
+ .phase #phTxt::before{animation:dotP 2.4s ease-out infinite}
+ @keyframes dotP{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
+ /* cartões sobem de leve no PC */
+ @media(hover:hover){.hc,.cs,.mcard{transition:transform .2s ease,box-shadow .2s ease}.hc:hover,.cs:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.07)}}
+ /* avisos e balões */
+ .toast:not([hidden]){animation:tsIn .35s cubic-bezier(.2,.8,.2,1)}
+ @keyframes tsIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+}
+
 /* ---- login (versão instalável) ---- */
 #login{--lp:#3b1220;--lm:#6b3a48;--li:#c08a98;--lb:#d7aab6;--lk:#3a0f1a;--lt:#fde6ec;--g1:#fcd2dc;--g2:#fbcbd7;--ga:#fde6ec;--gb:#fcdbe3;--gc:#fde3ea;--lc:rgba(255,246,248,.93);--lx:#fffafb;--lf:#a2566b;--lo:#8a5262;--lph:#9b7480;--ls:rgba(120,40,60,.16);position:fixed;inset:0;z-index:200;overflow:auto;font-family:Inter,system-ui,sans-serif;color:var(--lp);background:radial-gradient(circle at 8% 20%,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 85%,var(--g2) 0,transparent 42%),linear-gradient(160deg,var(--ga),var(--gb) 55%,var(--gc));transition:background .3s;display:flex;flex-direction:column}
 #login[hidden]{display:none}
@@ -1324,7 +1365,7 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
  <main>
   <button id="tog" aria-label="Mostrar ou esconder o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="tx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
-  <section class="banner"><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
+  <section class="banner"><div class="bsp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
    <svg viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax meet" style="overflow:visible" aria-hidden="true">
     <g class="sky" aria-hidden="true">
      <g class="sk sk-m"><circle class="sg" cx="380" cy="52" r="36"/><circle class="sc" cx="380" cy="52" r="21"/><g class="sr" stroke-width="3" stroke-linecap="round"><path d="M380 19v-9M380 85v9M347 52h-9M413 52h9M357 29l-6-6M403 75l6 6M357 75l-6 6M403 29l6-6"/></g></g>
@@ -2191,7 +2232,7 @@ const byPrio=(a,b)=>(b.prio?1:0)-(a.prio?1:0)||byDue(a,b);
 function adiar(id){const t=tasks.find(x=>x.id===id);if(!t)return;const am=iso(addD(day0(new Date()),1));
  if(t.status==='feito')return;if(am>t.data){toast('O prazo é '+(t.data<iso(day0(new Date()))?'já passou':'hoje')+', não dá para deixar para amanhã.');return}
  const old=t.fazer||'';putTask({...t,fazer:am});toast('Fica para amanhã.','Desfazer',()=>{const x=tasks.find(y=>y.id===id);if(x)putTask({...x,fazer:old})})}
-function toggleTask(id,el){const t=tasks.find(x=>x.id===id);if(!t)return;const f=t.status!=='feito';putTask({...t,status:f?'feito':'afazer',feitoEm:f?Date.now():null});
+function toggleTask(id,el){const t=tasks.find(x=>x.id===id);if(!t)return;try{if(el&&el.classList){el.classList.remove('ckpop');void el.offsetWidth;el.classList.add('ckpop')}}catch{}const f=t.status!=='feito';putTask({...t,status:f?'feito':'afazer',feitoEm:f?Date.now():null});
  if(!f)return;
  try{navigator.vibrate&&navigator.vibrate(18)}catch{}
  if(t.rep)repNext(t);
@@ -2574,6 +2615,12 @@ $('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page===
    else{c.style.transform='';setTimeout(()=>{c.style.transition=''},230)}});
  });
 })();
+/* números contando na Visão geral */
+(()=>{const c=$('cst');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let last='';
+ new MutationObserver(()=>{if(typeof animUntil==='undefined'||Date.now()>animUntil)return;const key=page+c.textContent;if(key===last)return;last=key;
+  c.querySelectorAll('.cs b').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const v=parseInt(n.nodeValue,10);if(!(v>0)||String(v)!==n.nodeValue.trim())return;
+   const t0=performance.now(),d=700;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);n.nodeValue=String(Math.round(v*e));if(k<1)requestAnimationFrame(st)};n.nodeValue='0';requestAnimationFrame(st)})}).observe(c,{childList:true});
+})();
 $('tog').addEventListener('click',()=>{if(innerWidth<=860)app.classList.toggle('open');else app.classList.toggle('closed')});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;if(view==='dia')sel=day0(new Date());for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);page='Tarefas';renderNav();renderView()});
 document.addEventListener('click',e=>{if(mOpen&&!e.target.closest('.mdot,.mmenu')){mOpen=null;if(page==='Matérias')renderView()}});
@@ -2730,7 +2777,7 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 </script>
-<script>const APPV='1797524929';
+<script>const APPV='1797533037';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);setInterval(chk,60000);setTimeout(chk,4000)})();</script>
 </body>
