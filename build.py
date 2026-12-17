@@ -41,51 +41,62 @@ R('<link rel="preconnect"',
 # ---------- CSS da tela de login ----------
 LOGIN_CSS = """
 /* ---- login (versão instalável) ---- */
-#login{--lp:#3b1220;--lm:#6b3a48;--li:#c08a98;--lb:#d7aab6;--lk:#3a0f1a;position:fixed;inset:0;z-index:200;overflow:auto;font-family:Inter,system-ui,sans-serif;color:var(--lp);background:radial-gradient(circle at 8% 20%,#fcd2dc 0,transparent 40%),radial-gradient(circle at 95% 85%,#fbcbd7 0,transparent 42%),linear-gradient(160deg,#fde6ec,#fcdbe3 55%,#fde3ea);display:flex;flex-direction:column}
+#login{--lp:#3b1220;--lm:#6b3a48;--li:#c08a98;--lb:#d7aab6;--lk:#3a0f1a;--lt:#fde6ec;--g1:#fcd2dc;--g2:#fbcbd7;--ga:#fde6ec;--gb:#fcdbe3;--gc:#fde3ea;--lc:rgba(255,246,248,.93);--lx:#fffafb;--lf:#a2566b;--lo:#8a5262;--lph:#9b7480;--ls:rgba(120,40,60,.16);position:fixed;inset:0;z-index:200;overflow:auto;font-family:Inter,system-ui,sans-serif;color:var(--lp);background:radial-gradient(circle at 8% 20%,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 85%,var(--g2) 0,transparent 42%),linear-gradient(160deg,var(--ga),var(--gb) 55%,var(--gc));transition:background .3s;display:flex;flex-direction:column}
 #login[hidden]{display:none}
 #login svg{flex:none}
 .lgBg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .lgBg svg{position:absolute;width:var(--s);height:var(--s);transform:translate(-50%,-50%) rotate(var(--r));color:var(--li);fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .lgBg .mb{display:none}
-.lgTop{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,5vw);height:56px;border-bottom:1px solid rgba(160,90,110,.18);background:rgba(255,245,247,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lgTop{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,5vw);height:56px;border-bottom:1px solid color-mix(in srgb,var(--lb) 60%,transparent);background:color-mix(in srgb,var(--lx) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .lgBrand{display:flex;align-items:center;gap:10px;font:600 20px/1 Fraunces,Georgia,serif;color:var(--lp)}
 .lgBrand svg{width:26px;height:20px;color:var(--lp)}
 .lgNav{display:flex;gap:26px}
 .lgNav button{background:none;border:0;padding:8px 0;font:inherit;font-size:15px;color:var(--lp);cursor:pointer}
 .lgNav button:hover{text-decoration:underline}
 .lgMain{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:40px 20px}
-#lgForm{position:relative;width:100%;max-width:424px;background:rgba(255,246,248,.93);border:1px solid var(--lb);border-radius:18px;padding:44px 34px 32px;box-shadow:0 22px 50px rgba(120,40,60,.16);display:flex;flex-direction:column;text-align:left}
+#lgForm{position:relative;width:100%;max-width:424px;background:var(--lc);border:1px solid var(--lb);border-radius:18px;padding:44px 34px 32px;box-shadow:0 22px 50px var(--ls);display:flex;flex-direction:column;text-align:left}
 .lgI{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--lp);cursor:pointer}
 .lgI svg{width:22px;height:22px}
-.lgI:hover{background:rgba(160,90,110,.1)}
+.lgI:hover{background:color-mix(in srgb,var(--lp) 8%,transparent)}
 .lgCap{display:block;width:64px;height:48px;margin:0 auto 14px;color:var(--lp)}
 #login h1{font:600 34px/1.1 Fraunces,Georgia,serif;color:var(--lp);margin:0;text-align:center;letter-spacing:-.01em}
 #lgLead{margin:10px 0 30px;text-align:center;font-size:15px;color:var(--lm)}
 .lgFld{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
 .lgL{font-size:15px;font-weight:500;color:var(--lp)}
-.lgBox{display:flex;align-items:center;gap:10px;height:42px;padding:0 13px;border:1.5px solid var(--lb);border-radius:9px;background:#fffafb;transition:border-color .15s,box-shadow .15s}
-.lgBox:focus-within{border-color:#a2566b;box-shadow:0 0 0 3px rgba(162,86,107,.16)}
-.lgBox svg{width:19px;height:19px;color:#8a5262;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lgBox{display:flex;align-items:center;gap:10px;height:42px;padding:0 13px;border:1.5px solid var(--lb);border-radius:9px;background:var(--lx);transition:border-color .15s,box-shadow .15s}
+.lgBox:focus-within{border-color:var(--lf);box-shadow:0 0 0 3px color-mix(in srgb,var(--lf) 18%,transparent)}
+.lgBox svg{width:19px;height:19px;color:var(--lo);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lgBox input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font:inherit;font-size:15px;color:var(--lp)}
-.lgBox input::placeholder{color:#9b7480}
+.lgBox input::placeholder{color:var(--lph)}
 .lgForgot{align-self:flex-end;margin:-6px 0 22px;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:var(--lp);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lgForgot[hidden]{display:none}
 .lgErr{margin:-8px 0 12px;font-size:14px;color:#c0304a;min-height:0}
 .lgErr:empty{display:none}
 .lgErr.lgOk{color:#2f7d5b}
-.lgBtn{height:44px;border:0;border-radius:9px;background:var(--lk);color:#fde6ec;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:filter .15s}
+.lgBtn{height:44px;border:0;border-radius:9px;background:var(--lk);color:var(--lt);font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:filter .15s}
 .lgBtn:hover{filter:brightness(1.25)}
 .lgBtn[disabled]{opacity:.6;cursor:wait}
 .lgSw{margin:22px 0 0;text-align:center;font-size:15px;color:var(--lp)}
 .lgSw button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--lp);cursor:pointer}
 .lgSw button:hover{text-decoration:underline}
-#lgPop{position:fixed;z-index:3;left:50%;top:72px;transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:#fff7f9;border:1px solid var(--lb);border-radius:14px;padding:16px 42px 16px 18px;box-shadow:0 14px 34px rgba(120,40,60,.18);font-size:14px;line-height:1.5;color:var(--lp)}
+#lgPop{position:fixed;z-index:3;left:50%;top:72px;transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--lx);border:1px solid var(--lb);border-radius:14px;padding:16px 42px 16px 18px;box-shadow:0 14px 34px var(--ls);font-size:14px;line-height:1.5;color:var(--lp)}
 #lgPop[hidden]{display:none}
 #lgPop b{display:block;font:600 17px Fraunces,Georgia,serif;margin-bottom:4px}
 #lgPop p{margin:0}
 #lgPop button{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:var(--lm);cursor:pointer}
+#login[data-lt=verde]{--lp:#173c36;--lm:#4a6a63;--li:#8fb8ad;--lb:#b5d6cc;--lk:#1f4f47;--lt:#e6f5f0;--g1:#cfeae3;--g2:#c4e4da;--ga:#e8f5f1;--gb:#dff1ec;--gc:#e6f4ef;--lc:rgba(246,252,250,.93);--lx:#fbfefd;--lf:#2d6a60;--lo:#3f7a6f;--lph:#7f9d96;--ls:rgba(30,80,70,.16)}
+#login[data-lt=azul]{--lp:#15304d;--lm:#48607a;--li:#8eb0d3;--lb:#b3cde8;--lk:#1c3a5e;--lt:#e8f2fc;--g1:#d3e6f7;--g2:#c8def4;--ga:#eef5fc;--gb:#e1eefa;--gc:#eaf3fc;--lc:rgba(247,251,255,.93);--lx:#fbfdff;--lf:#3a6ea5;--lo:#4f739a;--lph:#8197ad;--ls:rgba(30,60,100,.16)}
+#login[data-lt=lilas]{--lp:#2e1f4d;--lm:#5c4f78;--li:#ad9dd0;--lb:#cfc2e8;--lk:#36255c;--lt:#f1ecfb;--g1:#e5dcf5;--g2:#dcd0f1;--ga:#f4effc;--gb:#ece5f8;--gc:#f2ecfb;--lc:rgba(251,249,255,.93);--lx:#fdfcff;--lf:#6b55a3;--lo:#6f5f94;--lph:#988db0;--ls:rgba(60,40,100,.16)}
+#login[data-lt=amarelo]{--lp:#3d3010;--lm:#6e5f37;--li:#d1b86a;--lb:#e8d79c;--lk:#4a3a12;--lt:#fdf6dd;--g1:#faecbd;--g2:#f7e4a8;--ga:#fef9e6;--gb:#fcf3d5;--gc:#fdf7e2;--lc:rgba(255,253,246,.94);--lx:#fffef9;--lf:#a98a2c;--lo:#8a7438;--lph:#a8996e;--ls:rgba(100,80,20,.16)}
+#login[data-lt=pb]{--lp:#111111;--lm:#555555;--li:#b5b5b5;--lb:#cfcfcf;--lk:#111111;--lt:#ffffff;--g1:#e6e6e6;--g2:#dcdcdc;--ga:#f7f7f7;--gb:#efefef;--gc:#f4f4f4;--lc:rgba(255,255,255,.95);--lx:#ffffff;--lf:#111111;--lo:#444444;--lph:#8a8a8a;--ls:rgba(0,0,0,.14)}
+.lgTm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lgTm button{position:static!important;width:auto!important;height:auto!important;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px 9px!important;border:1.5px solid var(--lb)!important;border-radius:12px!important;background:var(--lc)!important;font:inherit!important;font-size:12.5px!important;color:var(--lp)!important;cursor:pointer}
+.lgTm button[aria-pressed=true]{border-color:var(--lp)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--lp) 20%,transparent)}
+.lgTm i{display:flex;width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.lgTm i span{flex:1}
+#lgPop small{display:block;margin-top:10px;color:var(--lm);font-size:12.5px}
 @media(max-width:700px){
- #login{background:radial-gradient(circle at 50% 30%,#fde9ee 0,transparent 60%),linear-gradient(180deg,#fde4ea,#fcd9e2)}
+ #login{background:radial-gradient(circle at 50% 30%,var(--ga) 0,transparent 60%),linear-gradient(180deg,var(--gb),var(--g1))}
  .lgBg .pc{display:none}.lgBg .mb{display:block;opacity:.55}
  .lgTop{display:none}
  .lgMain{padding:0;place-items:stretch}
@@ -95,8 +106,8 @@ LOGIN_CSS = """
  #login h1{font:700 36px/1.1 Poppins,Inter,system-ui,sans-serif;letter-spacing:-.02em}
  #lgLead{font-size:17px;margin:12px 0 38px}
  .lgFld{position:relative;margin-bottom:16px;gap:0}
- .lgL{position:absolute;left:68px;top:12px;font-size:14px;font-weight:600;color:#6b3346;pointer-events:none}
- .lgBox{height:70px;padding:0 20px;border-radius:14px;gap:22px;background:rgba(255,248,250,.75)}
+ .lgL{position:absolute;left:68px;top:12px;font-size:14px;font-weight:600;color:var(--lm);pointer-events:none}
+ .lgBox{height:70px;padding:0 20px;border-radius:14px;gap:22px;background:color-mix(in srgb,var(--lx) 75%,transparent)}
  .lgBox svg{width:24px;height:24px}
  .lgBox input{font-size:17px;padding-top:22px}
  .lgBtn{order:5;height:56px;border-radius:12px;font-size:18px;margin-top:12px}
@@ -123,7 +134,7 @@ LOGIN_HTML = '''<div id="login" hidden>
  <div class="lgTop"><span class="lgBrand"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 3 2 16l30 13 30-13z" fill="currentColor"/><path d="M14 23.5 32 31.5l18-8V34c0 5-8 9-18 9s-18-4-18-9z" fill="currentColor"/><path d="M57 18v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M57 31l-3.2 9h6.4z" fill="currentColor"/></svg>Planner</span><div class="lgNav"><button type="button" data-lgp="ajuda">Ajuda</button><button type="button" data-lgp="sobre">Sobre</button></div></div>
  <div class="lgMain">
  <form id="lgForm" novalidate>
-  <button type="button" class="lgI" data-lgp="sobre" aria-label="Sobre o Planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+  <button type="button" class="lgI" data-lgp="tema" aria-label="Escolher o tema da tela de login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
   <span class="lgCap"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 3 2 16l30 13 30-13z" fill="currentColor"/><path d="M14 23.5 32 31.5l18-8V34c0 5-8 9-18 9s-18-4-18-9z" fill="currentColor"/><path d="M57 18v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M57 31l-3.2 9h6.4z" fill="currentColor"/></svg></span>
   <h1>Planner</h1>
   <p id="lgLead">Organize sua rotina de estudos</p>
@@ -135,7 +146,7 @@ LOGIN_HTML = '''<div id="login" hidden>
   <p class="lgSw"><span id="lgSwP">Não tem uma conta?</span> <button type="button" id="lgSwap">Criar conta</button></p>
  </form>
  </div>
- <div id="lgPop" role="dialog" aria-live="polite" hidden><button type="button" aria-label="Fechar">×</button><b id="lgPopT"></b><p id="lgPopX"></p></div>
+ <div id="lgPop" role="dialog" aria-live="polite" hidden><button type="button" aria-label="Fechar">×</button><b id="lgPopT"></b><div id="lgPopX"></div></div>
 </div>
 '''
 R('<div id="ob" class="ob" hidden>', LOGIN_HTML + '<div id="ob" class="ob" hidden>')
@@ -193,7 +204,12 @@ function showLogin(on){
  const er=(t,ok)=>{const e=$('lgErr');e.textContent=t||'';e.classList.toggle('lgOk',!!ok)};
  const paint=()=>{$('lgGo').textContent=criar?'Criar conta':'Entrar';$('lgSwap').textContent=criar?'Entrar':'Criar conta';$('lgSwP').textContent=criar?'Já tem uma conta?':'Não tem uma conta?';$('lgForgot').hidden=criar;$('lgPass').autocomplete=criar?'new-password':'current-password';$('lgPass').placeholder=criar?'Mínimo 6 caracteres':'Sua senha';$('lgLead').textContent=criar?'Crie sua conta para começar':'Organize sua rotina de estudos';er('')};
  const POP={ajuda:['Ajuda','Use o mesmo e-mail e senha no celular e no computador: suas tarefas aparecem nos dois. Esqueceu a senha? Toque em "Esqueceu a senha?" e enviamos um link para o seu e-mail.'],sobre:['Sobre','O Planner organiza tarefas, entregas, matérias e faltas da faculdade. Seus dados ficam salvos na sua conta, e só você vê.']};
- document.querySelectorAll('[data-lgp]').forEach(b=>b.onclick=()=>{const k=b.dataset.lgp,p=$('lgPop');if(!p.hidden&&p.dataset.k===k){p.hidden=true;return}p.dataset.k=k;$('lgPopT').textContent=POP[k][0];$('lgPopX').textContent=POP[k][1];p.hidden=false});
+ const LT=TEMAS.map(t=>[t[0],t[1],t[2]]),LK='planner-login-tema',lgSet=k=>{const L=$('login');if(k&&k!=='rosa')L.dataset.lt=k;else delete L.dataset.lt;try{localStorage.setItem(LK,k)}catch{}};
+ try{const k=localStorage.getItem(LK);if(k)lgSet(k)}catch{}
+ const tmHtml=()=>{const cur=$('login').dataset.lt||'rosa';return '<div class="lgTm">'+LT.map(([k,n,c])=>`<button type="button" data-lt="${k}" aria-pressed="${k===cur}"><i>${c.map(x=>`<span style="background:${x}"></span>`).join('')}</i>${n}</button>`).join('')+'</div><small>Fica salvo neste aparelho.</small>'};
+ document.querySelectorAll('[data-lgp]').forEach(b=>b.onclick=()=>{const k=b.dataset.lgp,p=$('lgPop');if(!p.hidden&&p.dataset.k===k){p.hidden=true;return}p.dataset.k=k;
+  if(k==='tema'){$('lgPopT').textContent='Tema da tela de login';$('lgPopX').innerHTML=tmHtml()}else{$('lgPopT').textContent=POP[k][0];$('lgPopX').textContent=POP[k][1]}p.hidden=false});
+ $('lgPopX').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;lgSet(b.dataset.lt);$('lgPopX').innerHTML=tmHtml()});
  $('lgPop').querySelector('button').onclick=()=>{$('lgPop').hidden=true};
  $('lgSwap').onclick=()=>{criar=!criar;paint()};
  $('lgForgot').onclick=async()=>{const em=$('lgEmail').value.trim();if(!em){er('Digite seu e-mail acima e toque de novo em "Esqueceu a senha?".');$('lgEmail').focus();return}
