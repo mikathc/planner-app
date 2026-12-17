@@ -1174,22 +1174,13 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
 
 /* ---- microanimações ---- */
 .bsp{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.bsp i{position:absolute;width:12px;height:12px;background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
+.bsp i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
 :root[data-modo=escuro] .bsp i,:root[data-tema=pb][data-art="1"] .bsp i{background:#fff}
-.bsp i:nth-child(1){left:34%;top:30%}.bsp i:nth-child(2){left:58%;top:18%;width:9px;height:9px}.bsp i:nth-child(3){left:66%;top:58%;width:14px;height:14px}
-.bsp i:nth-child(4){left:40%;top:70%;width:8px;height:8px}.bsp i:nth-child(5){left:74%;top:34%;width:10px;height:10px}.bsp i:nth-child(6){left:50%;top:44%;width:7px;height:7px}
-@media(max-width:760px){.bsp i:nth-child(1){left:14%;top:62%}.bsp i:nth-child(2){left:80%;top:58%}.bsp i:nth-child(3){left:86%;top:80%}.bsp i:nth-child(4){left:10%;top:84%}.bsp i:nth-child(5){left:24%;top:74%}.bsp i:nth-child(6){left:70%;top:70%}}
-@media all{
- .bsp i{animation:spk 4.2s ease-in-out infinite}
- .bsp i:nth-child(2){animation-delay:.7s}.bsp i:nth-child(3){animation-delay:1.5s}.bsp i:nth-child(4){animation-delay:2.2s}.bsp i:nth-child(5){animation-delay:2.9s}.bsp i:nth-child(6){animation-delay:3.5s}
+@media(max-width:760px){.bsp i{width:calc(var(--s)*.85);height:calc(var(--s)*.85)}}
+ @media all{
+ .bsp i{animation:spk var(--t,4.2s) ease-in-out var(--d,0s) infinite}
  @keyframes spk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:.9;transform:scale(1) rotate(45deg)}60%{opacity:.6}}
- /* personagem "respirando" */
- :root[data-art="1"]:not([data-tema=pb]) .wsb{animation:wsbF 5.5s ease-in-out infinite}
- @keyframes wsbF{50%{translate:0 -4px}}
- .banner>svg{animation:wsbF 6s ease-in-out infinite}
- /* Preto & Branco: zoom lento e relâmpago */
- :root[data-tema=pb][data-art="1"] #artB{animation:pbZ 24s ease-in-out infinite alternate}
- @keyframes pbZ{to{scale:1.06}}
+ /* Preto & Branco: relâmpago */
  :root[data-tema=pb][data-art="1"] .bsp::before{content:"";position:absolute;inset:0;background:#dfe6ff;opacity:0;mix-blend-mode:soft-light;animation:pbL 11s linear infinite}
  @keyframes pbL{0%,62%,66%,69%,100%{opacity:0}63%{opacity:.55}64%{opacity:.1}67%{opacity:.7}}
  /* toque nos botões */
@@ -1366,7 +1357,7 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
  <main>
   <button id="tog" aria-label="Mostrar ou esconder o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="tx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
-  <section class="banner"><div class="bsp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
+  <section class="banner"><div class="bsp" aria-hidden="true"><i style="--x:5.2%;--y:9.3%;--s:6px;--d:0.36s;--t:4.6s"></i><i style="--x:19.7%;--y:7.3%;--s:9px;--d:0.19s;--t:4.4s"></i><i style="--x:30.7%;--y:8.0%;--s:12px;--d:0.3s;--t:4.6s"></i><i style="--x:53.5%;--y:19.9%;--s:6px;--d:2.89s;--t:4.3s"></i><i style="--x:67.8%;--y:7.0%;--s:8px;--d:1.45s;--t:3.7s"></i><i style="--x:73.2%;--y:12.8%;--s:8px;--d:0.52s;--t:4.7s"></i><i style="--x:87.9%;--y:8.1%;--s:7px;--d:2.82s;--t:4.8s"></i><i style="--x:7.0%;--y:48.7%;--s:11px;--d:2.33s;--t:5.4s"></i><i style="--x:19.6%;--y:42.5%;--s:8px;--d:3.49s;--t:3.9s"></i><i style="--x:35.7%;--y:48.6%;--s:11px;--d:3.65s;--t:4.0s"></i><i style="--x:53.8%;--y:39.6%;--s:12px;--d:0.82s;--t:4.2s"></i><i style="--x:67.3%;--y:46.3%;--s:7px;--d:3.82s;--t:4.7s"></i><i style="--x:80.8%;--y:43.9%;--s:11px;--d:2.97s;--t:4.7s"></i><i style="--x:90.6%;--y:55.5%;--s:10px;--d:2.37s;--t:4.9s"></i><i style="--x:2.6%;--y:83.4%;--s:13px;--d:1.42s;--t:4.2s"></i><i style="--x:22.7%;--y:68.5%;--s:13px;--d:1.78s;--t:4.7s"></i><i style="--x:34.9%;--y:72.8%;--s:10px;--d:0.65s;--t:3.9s"></i><i style="--x:47.9%;--y:87.2%;--s:7px;--d:0.83s;--t:4.3s"></i><i style="--x:60.8%;--y:71.0%;--s:12px;--d:4.32s;--t:4.0s"></i><i style="--x:76.2%;--y:75.9%;--s:12px;--d:4.79s;--t:3.7s"></i><i style="--x:87.8%;--y:73.1%;--s:9px;--d:0.06s;--t:5.2s"></i></div><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
    <svg viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax meet" style="overflow:visible" aria-hidden="true">
     <g class="sky" aria-hidden="true">
      <g class="sk sk-m"><circle class="sg" cx="380" cy="52" r="36"/><circle class="sc" cx="380" cy="52" r="21"/><g class="sr" stroke-width="3" stroke-linecap="round"><path d="M380 19v-9M380 85v9M347 52h-9M413 52h9M357 29l-6-6M403 75l6 6M357 75l-6 6M403 29l6-6"/></g></g>
@@ -2780,7 +2771,7 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 </script>
-<script>const APPV='1797534748';
+<script>const APPV='1797534973';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
