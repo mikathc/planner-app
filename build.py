@@ -225,7 +225,16 @@ function showLogin(on){
 })();
 '''
 s = s[:m.start()] + BOOT + s[m.end():]
-s = s.replace('</body>', "<script>if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>\n</body>", 1)
+import time
+BUILD = os.environ.get('GITHUB_SHA', '')[:10] or str(int(time.time()))
+AUTO = ("<script>const APPV='" + BUILD + "';\n"
+ "if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});\n"
+ "(()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;"
+ "const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');"
+ "const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();"
+ "if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};"
+ "document.addEventListener('visibilitychange',chk);setInterval(chk,60000);setTimeout(chk,4000)})();</script>\n</body>")
+s = s.replace('</body>', AUTO, 1)
 
 s = s.replace('<title>Painel de estudos</title>', '<title>Planner</title>', 1)
 
@@ -238,14 +247,15 @@ if os.path.isdir(SRC_IMG):
     dst = os.path.join(OUT, 'img')
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(SRC_IMG, dst)
-SW = """const C='mp-v1';
+SW = """const C='mp-v2';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
- if(r.method!=='GET')return;
+ if(r.method!=='GET'||u.pathname.endsWith('version.json'))return;
  const ok=u.origin===location.origin||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);if(!ok)return;
- e.respondWith(fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
+ e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
 });
 """
 open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(SW)
+open(os.path.join(OUT, 'version.json'), 'w', encoding='utf-8').write('{"v":"' + BUILD + '"}')
 print('ok ->', os.path.join(OUT, 'index.html'))
