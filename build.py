@@ -123,10 +123,11 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
 .lgAcc{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .lgAcc[hidden]{display:none}
 .lgAcc b{color:var(--txt);font-weight:600;word-break:break-all}
+.lgAcc.lgVer{border-top:0;margin-top:6px;padding-top:0}.lgAcc.lgVer button{color:var(--acc)!important}
 .lgAcc button{border:1px solid var(--line2);background:var(--card);color:var(--red);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 '''
 R('</style>', LOGIN_CSS + '</style>')
-R('<p class="note" id="obNote"></p>', '<p class="note" id="obNote"></p>\n   <p class="lgAcc" id="lgAcc" hidden><span>Conta: <b id="lgAccE"></b></span><button type="button" id="sairBtn2">Sair da conta</button></p>')
+R('<p class="note" id="obNote"></p>', '<p class="note" id="obNote"></p>\n   <p class="lgAcc" id="lgAcc" hidden><span>Conta: <b id="lgAccE"></b></span><button type="button" id="sairBtn2">Sair da conta</button></p>\n   <p class="lgAcc lgVer"><span>Versão do app: <b id="lgVerT"></b></span><button type="button" id="lgUpd">Procurar atualização</button></p>')
 
 # ---------- HTML da tela de login + botão Sair ----------
 LOGIN_HTML = '''<div id="login" hidden>
@@ -222,6 +223,7 @@ function showLogin(on){
   finally{b.disabled=false}});
  const sair=async()=>{if(!confirm('Sair da sua conta neste aparelho?'))return;try{await firebase.auth().signOut()}catch{}location.reload()};
  $('sairBtn').onclick=sair;$('sairBtn2').onclick=sair;
+ $('lgVerT').textContent=(typeof APPV!=='undefined'?APPV.slice(0,7):'local');$('lgUpd').onclick=()=>{$('lgUpd').textContent='Atualizando…';(window.forcaAtualizar||(()=>location.reload()))()};
 })();
 '''
 s = s[:m.start()] + BOOT + s[m.end():]
@@ -233,7 +235,9 @@ AUTO = ("<script>const APPV='" + BUILD + "';\n"
  "const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');"
  "const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();"
  "if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};"
- "document.addEventListener('visibilitychange',chk);setInterval(chk,60000);setTimeout(chk,4000)})();</script>\n</body>")
+ "document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();"
+ "window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};"
+ "</script>\n</body>")
 s = s.replace('</body>', AUTO, 1)
 
 s = s.replace('<title>Painel de estudos</title>', '<title>Planner</title>', 1)
