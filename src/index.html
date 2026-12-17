@@ -1105,6 +1105,19 @@ body:has(.ob:not([hidden])) #bnav,body:has(.ob:not([hidden])) #fab,#app.open~#fa
 :root[data-modo=escuro][data-tema=pb] .calg button[aria-pressed=true] .more,:root[data-modo=escuro][data-tema=pb] .calg button[aria-pressed=true] .clb,:root[data-modo=escuro][data-tema=pb] .tpf button[aria-pressed=true] em{color:#111}
 :root[data-modo=escuro][data-tema=pb] .eck i{color:#111}
 :root[data-modo=escuro][data-tema=pb] .calg button[aria-pressed=true] .clb,:root[data-modo=escuro][data-tema=pb] .tpf button[aria-pressed=true] em{background:rgba(0,0,0,.12)}
+
+/* ---- celular: menu no topo, tudo mais compacto ---- */
+@media(max-width:760px) and (hover:none) and (pointer:coarse){
+ #bnav{grid-template-columns:repeat(4,1fr)}
+ #app:not(.open) #tog,#tog{display:grid!important;place-items:center;position:fixed!important;left:10px!important;top:calc(6px + env(safe-area-inset-top))!important;width:40px!important;height:40px!important;z-index:35;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--ink)}
+ #app.open #tog{left:auto!important;right:12px!important}
+ #tog svg{width:21px;height:21px}
+ .info{padding-left:62px!important;min-height:52px;align-content:center}
+ #minih{padding-left:62px!important;min-height:56px;box-sizing:border-box}
+ .wrap{zoom:.9}
+ .info{flex-wrap:nowrap!important;gap:4px 12px!important;font-size:12.5px!important;white-space:nowrap;overflow:hidden}
+ .top h2,.pgt{font-size:28px!important;line-height:1.15}
+}
 </style>
 </head>
 <body>
@@ -1571,7 +1584,7 @@ function navBadge(t){try{const tk=iso(day0(new Date()));
  if(t==='Faltas'){const l=facSubs().map(statusOf).reduce((w,x)=>x.lv==='red'?2:x.lv==='yel'?Math.max(w,1):w,0);return l?`<span class="nd ${l===2?'red':'yel'}" title="${l===2?'Matéria no limite':'Matéria perto do limite'}"></span>`:''}
  }catch(e){}return ''}
 
-const BNAV=[['Cronograma','dash','Início'],['Tarefas','tasks','Tarefas'],['Calendário','cal2','Agenda'],['Faltas','clock','Faltas'],['','more','Mais']];
+const BNAV=[['Cronograma','dash','Início'],['Tarefas','tasks','Tarefas'],['Calendário','cal2','Agenda'],['Faltas','clock','Faltas']];
 function renderBnav(){const b=$('bnav');if(!b)return;const inMais=!BNAV.some(x=>x[0]===page);
  b.innerHTML=BNAV.map(([t,i,l])=>`<button type="button" data-bp="${t}"${(t?t===page:inMais)?' aria-current="page"':''}><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>${t?navBadge(t):''}</span><span class="bl">${l}</span></button>`).join('');
  const f=$('fab');if(f){f.hidden=!['Cronograma','Tarefas','Calendário','Faltas','Matérias'].includes(page);f.setAttribute('aria-label',page==='Faltas'?'Registrar falta':page==='Matérias'?'Nova matéria':'Nova tarefa')}}
