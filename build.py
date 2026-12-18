@@ -161,7 +161,7 @@ R('<button class="modoB" id="modoBtn"></button></nav>', '<button class="modoB" i
 R('<script>\n', '<script src="vendor/firebase-app-compat.js"></script>\n'
   '<script src="vendor/firebase-auth-compat.js"></script>\n'
   '<script src="vendor/firebase-firestore-compat.js"></script>\n'
-  '<script>\nconst FBCFG=' + FBCFG + ';\n')
+  '<script>\nconst FBCFG=' + FBCFG + ';\nwindow.ARQ_CHUNK=true;window.PDFJS_SRC=new URL(\'vendor/pdf.min.mjs\',location.href).href;window.PDFJS_WORKER=new URL(\'vendor/pdf.worker.min.mjs\',location.href).href;\n')
 
 # ---------- boot com Firebase ----------
 m = re.search(r'async function boot\(\)\{.*?\n\}\n(?=\n\$\(\'nav\'\))', s, re.S)
@@ -185,6 +185,7 @@ BOOT = r'''async function boot(){
   subPath='users/'+id+'/materias';
   taskPath='users/'+id+'/tarefas';
   faltaPath='users/'+id+'/faltas';
+  arqPath='users/'+id+'/arquivos';
   const err=()=>toast('Sem conexão com a sua conta agora. As mudanças sincronizam quando voltar a internet.');
   unsub.push(db.collection(faltaPath).onSnapshot(snap=>{faltas=snap.docs.map(d=>d.data()).filter(f=>f&&f.id&&f.data);refreshTasks()},err));
   unsub.push(db.collection(taskPath).onSnapshot(snap=>{tasks=snap.docs.map(d=>d.data()).filter(t=>t&&t.id&&t.titulo&&t.data);refreshTasks()},err));

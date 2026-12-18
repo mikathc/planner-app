@@ -1276,6 +1276,47 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .wkd li span{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wkd li small{grid-column:2;color:var(--mute);font-size:12px}
 @media(max-width:760px){.wkg{grid-template-columns:1fr}}
+
+/* ---- anexos ---- */
+.anx{margin-bottom:6px}
+.axl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.axl:empty{display:none}
+.axi{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--line2);border-radius:14px;padding:6px 6px 6px 8px}
+.axi>a,.axo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit;text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.axt{width:42px;height:42px;flex:none;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.axt svg{width:21px;height:21px}.axt img{width:100%;height:100%;object-fit:cover}
+.axi.pdf .axt{background:color-mix(in srgb,#d2483f 13%,var(--card));color:#c0392b}
+.axn{min-width:0;display:grid}
+.axn b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.axn small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.axr{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:none;color:var(--mute);font-size:19px;cursor:pointer}
+.axr:hover{background:var(--mint2)}
+.axa{display:flex;flex-wrap:wrap;gap:8px}
+.axa button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px dashed color-mix(in srgb,var(--acc) 45%,transparent);border-radius:12px;background:var(--card);color:var(--acc);font:600 14px var(--fb);cursor:pointer}
+.axa button svg{width:17px;height:17px}
+.axa button:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.axk{display:flex;gap:8px;margin-top:8px}.axk[hidden]{display:none}
+.axk input{flex:1;min-width:0}
+.axk button{border:0;border-radius:12px;background:var(--acc);color:var(--onacc,#fff);font:600 14px var(--fb);padding:0 14px;cursor:pointer}
+.axb{margin:0 0 8px;font-size:13px;color:var(--acc);font-weight:600}.axb[hidden]{display:none}
+.axb::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:axSp .8s linear infinite}
+@keyframes axSp{to{transform:rotate(360deg)}}
+.axe{margin:6px 0 0;font-size:13px;color:#c0392b}.axe:empty{display:none}
+.axc{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--mute);margin-left:6px;vertical-align:middle}
+.axc svg{width:13px;height:13px}
+.axv{position:fixed;inset:0;z-index:95;background:rgba(10,10,14,.88);display:flex;flex-direction:column}
+.axv[hidden]{display:none}
+.axvt{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 18px;color:#fff}
+.axvt b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.axvt a{color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;text-decoration:none}
+.axvt a:not([href]){opacity:.4;pointer-events:none}
+.axvt button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.axvb{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 8px calc(20px + env(safe-area-inset-bottom))}
+.axv[data-t=img] .axvb{justify-content:center}
+.axvb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.axvb canvas{max-width:100%;background:#fff;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.axvb iframe{width:min(900px,100%);flex:1;border:0;background:#fff;border-radius:6px}
+.axvl{color:#ddd;margin:auto}
 </style>
 </head>
 <body>
@@ -1487,6 +1528,8 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
    <label id="tCorL">Cor da bolinha no calendário</label>
    <div class="sw" id="tCor" role="radiogroup" aria-labelledby="tCorL"></div>
    <p class="swh" id="tCorH"></p>
+   <label id="tAxL">Links e arquivos <em>(opcional)</em></label>
+   <div class="anx" id="tAx" role="group" aria-labelledby="tAxL"></div>
    <label for="tObs">Observação <em>(opcional)</em></label>
    <input id="tObs" maxlength="140" placeholder="Ex.: em dupla, entregar no AVA">
   </fieldset>
@@ -1523,6 +1566,7 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
   <div class="obb"><button type="button" class="ghost" id="fmCancel">Cancelar</button><span></span><button type="submit" class="pri" id="fmOk">Registrar</button></div>
  </form>
 </div>
+<div id="axv" class="axv" role="dialog" aria-modal="true" aria-labelledby="axvN" hidden><div class="axvt"><b id="axvN"></b><a id="axvD" download>Baixar</a><button type="button" id="axvX" aria-label="Fechar">×</button></div><div class="axvb" id="axvB"></div></div>
 <div id="sm" class="ob" hidden>
  <form class="obc" id="smf" novalidate>
   <h2 class="serif" id="smH">Nova matéria</h2>
@@ -1542,6 +1586,8 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
    <input id="mProf" maxlength="50" placeholder="Ex.: Prof. Ana Souza">
    <label for="mCH">Carga horária do semestre <em>(opcional)</em></label>
    <div class="unitin"><input id="mCH" type="number" min="1" max="999" inputmode="numeric" placeholder="Ex.: 80"><span>horas</span></div>
+   <label id="mAxL">Fotos, links e arquivos <em>(opcional)</em></label>
+   <div class="anx" id="mAx" role="group" aria-labelledby="mAxL"></div>
    <label for="mNotas">Anotações <em>(opcional)</em></label>
    <textarea id="mNotas" maxlength="600" rows="3" placeholder="Links do professor, data da prova final, sala, observações..."></textarea>
    <div id="mAulas">
@@ -1761,7 +1807,7 @@ function renderHome(v,today){
  const late=op.filter(t=>t.data<tk).sort(byDue),hj=tasks.filter(t=>t.data===tk||(t.fazer===tk&&t.data>=tk)).sort(byDue);
  const rp=op.filter(t=>t.fazer&&t.fazer<tk&&t.data>tk);const lst=late.concat(hj.filter(t=>!late.includes(t)),rp).sort((a,b)=>(a.status==='feito')-(b.status==='feito')||(b.prio?1:0)-(a.prio?1:0)),feitas=lst.filter(t=>t.status==='feito').length;
  const lim=iso(addD(today,7)),prox=op.filter(t=>t.data>tk&&t.data<=lim&&t.fazer!==tk).sort(byDue);
- const hi=t=>{const m=subOf(t.subj),lt=t.status!=='feito'&&t.data<tk;return `<li class="hi ${t.status==='feito'?'feito':''}" style="--c:${colorOf(t)}"><button class="ck" data-ck="${esc(t.id)}" aria-pressed="${t.status==='feito'}" aria-label="${t.status==='feito'?'Desmarcar':'Marcar como feita'}: ${esc(t.titulo)}"><i>${IC_OK}</i></button><div class="hb" data-ed="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.titulo)}</b><small>${m?`<span class="hdot"></span>${esc(m.nome)}`:'Sem matéria'}${lt?' · <em class="hlate">atrasada</em>':t.fazer&&t.fazer<tk&&t.data>tk&&t.status!=='feito'?' · <em class="hlate">planejada e não feita</em>':t.data!==tk?' · <em>planejada para hoje</em>':''}</small></div></li>`};
+ const hi=t=>{const m=subOf(t.subj),lt=t.status!=='feito'&&t.data<tk;return `<li class="hi ${t.status==='feito'?'feito':''}" style="--c:${colorOf(t)}"><button class="ck" data-ck="${esc(t.id)}" aria-pressed="${t.status==='feito'}" aria-label="${t.status==='feito'?'Desmarcar':'Marcar como feita'}: ${esc(t.titulo)}"><i>${IC_OK}</i></button><div class="hb" data-ed="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.titulo)}${axBadge(t)}</b><small>${m?`<span class="hdot"></span>${esc(m.nome)}`:'Sem matéria'}${lt?' · <em class="hlate">atrasada</em>':t.fazer&&t.fazer<tk&&t.data>tk&&t.status!=='feito'?' · <em class="hlate">planejada e não feita</em>':t.data!==tk?' · <em>planejada para hoje</em>':''}</small></div></li>`};
  const pi=t=>{const d=pd(t.data),m=subOf(t.subj),n=diff(today,d);return `<li class="pi" style="--c:${colorOf(t)}" data-ed="${esc(t.id)}" role="button" tabindex="0"><span class="pdt"><small>${WS[d.getDay()]}</small><b>${p2(d.getDate())}</b></span><div><b>${esc(t.titulo)}</b><small>${m?esc(m.nome)+' · ':''}${n===1?'amanhã':'em '+n+' dias'}${TIPO[t.tipo]?' · '+esc(TIPO[t.tipo]):''}</small></div></li>`};
  const fer=feriados(today.getFullYear())[tk],sa=semAula().includes(tk),fora=r&&(tk<iso(r[0])||tk>iso(r[1]));
  const aulas=fer||sa||fora?[]:sortSubs(subs.filter(m=>m.tipo==='fac'&&Array.isArray(m.dias)&&m.dias.includes(today.getDay())));
@@ -1970,7 +2016,7 @@ async function putSub(m){
 async function delSub(id){
  const m=subs.find(x=>x.id===id);if(!m)return;
  subs=subs.filter(x=>x.id!==id);lastDel=m;refreshSubs();
- toast('Matéria "'+m.nome+'" excluída.','Desfazer',()=>putSub(lastDel));
+ toast('Matéria "'+m.nome+'" excluída.','Desfazer',()=>putSub(lastDel));if(m.anexos&&m.anexos.length)axGc(m.anexos);
  if(mode==='db'&&subPath){try{await db.doc(subPath+'/'+id).delete()}catch{toast('Não consegui excluir agora. Tente de novo.')}}else localSubs();
 }
 function refreshSubs(){fillFilter();if(page==='Matérias')renderSubs();else if(typeof updProg==='function')refreshTasks()}
@@ -1996,7 +2042,7 @@ function renderSubs(){
   let st=`<span>${open.length} ${open.length===1?'tarefa aberta':'tarefas abertas'}</span>`;
   if(m.tipo==='fac'){const o=statusOf(m);st+=`<span class="${o.lv==='ok'?'':o.lv}">${o.n}${o.l?'/'+o.l.lim:''} ${o.n===1?'falta':'faltas'}</span>`}
   return `<article class="mc" style="--c:${esc(m.cor)}">
-  <div class="mch"><b>${esc(m.nome)}</b><small>${esc(sub)}</small></div>
+  <div class="mch"><b>${esc(m.nome)}${axBadge(m)}</b><small>${esc(sub)}</small></div>
   <button class="mdot" data-mm="${esc(m.id)}" aria-expanded="${mOpen===m.id}" aria-label="Opções de ${esc(m.nome)}">⋮</button>
   <div class="mmenu" ${mOpen===m.id?'':'hidden'}><button data-e="${esc(m.id)}">Editar</button><button class="del" data-x="${esc(m.id)}">Excluir</button></div>
   <div class="mav" aria-hidden="true"><span>${esc(subIni(m))}</span></div>
@@ -2025,7 +2071,7 @@ function openSub(m,tipo){
  smDias=m&&Array.isArray(m.dias)?m.dias.filter(x=>x>=0&&x<=6):[];smQtd=m&&m.aulasDia>=1&&m.aulasDia<=5?m.aulasDia:2;$('mLim').value=m&&m.limite>0?m.limite:'';
  $('smH').textContent=m?'Editar matéria':'Nova matéria';$('smOk').textContent=m?'Salvar':'Adicionar';
  $('mNome').value=m?m.nome:'';$('mProf').value=m?m.prof||'':'';$('mNotas').value=m?m.notas||'':'';$('mCH').value=m&&m.ch?m.ch:'';$('smErr').textContent='';
- paintSm();$('sm').hidden=false;if(innerWidth>860)$('mNome').focus();
+ mAx.set(m&&m.anexos,m&&m.links);paintSm();$('sm').hidden=false;if(innerWidth>860)$('mNome').focus();
 }
 $('mTipo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){smTipo=b.dataset.t;paintSm()}});
 $('mQtd').addEventListener('click',e=>{const b=e.target.closest('button');if(b){smQtd=+b.dataset.q;paintSm()}});
@@ -2051,17 +2097,18 @@ $('cmf').addEventListener('submit',e=>{e.preventDefault();const t=$('cmIn').valu
 $('cmL').addEventListener('click',e=>{const x=e.target.closest('[data-cx]');if(x){setCont(c=>c.splice(+x.dataset.cx,1));return}const o=e.target.closest('[data-cok]');if(o)setCont(c=>{const k=c[+o.dataset.cok];if(k)k.ok=!k.ok})});
 $('cmX').onclick=()=>{$('cm').hidden=true;renderView()};
 $('cm').addEventListener('keydown',e=>{if(e.key==='Escape'){$('cm').hidden=true;renderView()}});
-$('smCancel').onclick=()=>{$('sm').hidden=true};
-$('sm').addEventListener('keydown',e=>{if(e.key==='Escape')$('sm').hidden=true});
+$('smCancel').onclick=()=>{mAx.abort();$('sm').hidden=true};
+$('sm').addEventListener('keydown',e=>{if(e.key==='Escape'){mAx.abort();$('sm').hidden=true}});
 $('smf').addEventListener('submit',e=>{
  e.preventDefault();
  const nome=$('mNome').value.trim();
  if(!nome){$('smErr').textContent='Escreva o nome da matéria.';return}
  if(subs.some(x=>x.nome.toLowerCase()===nome.toLowerCase()&&x.id!==smEdit?.id)){$('smErr').textContent='Já existe uma matéria com esse nome.';return}
+ if(mAx.busy){$('smErr').textContent='Espere terminar de enviar os arquivos.';return}
  const lv=$('mLim').value.trim(),lim=lv?parseInt(lv,10):null;
  if(lv&&!(lim>=1&&lim<=300)){$('smErr').textContent='O limite de faltas precisa ser um número entre 1 e 300.';return}
- putSub({id:smEdit?smEdit.id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,tipo:smTipo,cor:smCor,prof:$('mProf').value.trim(),notas:$('mNotas').value.trim(),ch:(()=>{const v=parseInt($('mCH').value,10);return v>0&&v<1000?v:null})(),conteudos:smEdit&&Array.isArray(smEdit.conteudos)?smEdit.conteudos:[],dias:smTipo==='fac'?smDias:[],aulasDia:smQtd,limite:smTipo==='fac'?lim:null,criado:smEdit?.criado||Date.now()});
- $('sm').hidden=true;
+ putSub({id:smEdit?smEdit.id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,tipo:smTipo,cor:smCor,prof:$('mProf').value.trim(),notas:$('mNotas').value.trim(),ch:(()=>{const v=parseInt($('mCH').value,10);return v>0&&v<1000?v:null})(),conteudos:smEdit&&Array.isArray(smEdit.conteudos)?smEdit.conteudos:[],dias:smTipo==='fac'?smDias:[],aulasDia:smQtd,limite:smTipo==='fac'?lim:null,criado:smEdit?.criado||Date.now(),anexos:mAx.files,links:mAx.links});
+ mAx.commit();$('sm').hidden=true;
 });
 
 /* ---------- tarefas ---------- */
@@ -2101,7 +2148,7 @@ function row(t,mode,re){
  if(fz&&mode!=='plan'&&t.fazer!==t.data&&t.status!=='feito')ch+=`<span class="cp fzc">fazer ${esc(dueTxt({data:t.fazer},'data'))}</span>`;
  return `<li class="tk ${t.status==='feito'?'feito':''} ${late?'islate':''}" style="--c:${colorOf(t)}">
   <button class="ck" data-ck="${esc(t.id)}" aria-pressed="${t.status==='feito'}" aria-label="${t.status==='feito'?'Desmarcar':'Marcar como feita'}: ${esc(t.titulo)}"><i>${IC_OK}</i></button>
-  <div class="tb" data-ed="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.titulo)}</b>${ch?`<span class="cps">${ch}</span>`:''}${etl}${t.obs?`<small class="obs">${esc(t.obs)}</small>`:''}</div>
+  <div class="tb" data-ed="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.titulo)}${axBadge(t)}</b>${ch?`<span class="cps">${ch}</span>`:''}${etl}${t.obs?`<small class="obs">${esc(t.obs)}</small>`:''}</div>
   ${re?`<button class="fh" data-fh="${esc(t.id)}">Fazer hoje</button>`:''}${t.status==='fazendo'?'<span class="stb">Fazendo</span>':''}
   <button class="ib del" data-tx="${esc(t.id)}" aria-label="Excluir ${esc(t.titulo)}">${IC_DEL}</button></li>`;
 }
@@ -2146,7 +2193,7 @@ function renderQuadro(v,today,modeSeg){
  const tk=iso(today),a=vis().filter(t=>!tpF||t.tipo===tpF);
  const cols=[['afazer','A fazer'],['fazendo','Fazendo'],['feito','Feito']];
  const card=t=>{const m=subOf(t.subj),late=t.status!=='feito'&&t.data<tk,et=etOk(t),ed=et.filter(e=>e.ok).length,i=cols.findIndex(c=>c[0]===t.status);
-  return `<li class="kc ${t.prio&&t.status!=='feito'?'urg':''} ${late?'late':''} ${t.status==='feito'?'ok':''}" style="--c:${colorOf(t)}" data-dg="${esc(t.id)}"><div class="kb" data-ed="${esc(t.id)}" role="button" tabindex="0">${t.prio&&t.status!=='feito'?'<span class="kurg">Urgente</span>':''}<b>${esc(t.titulo)}</b><small>${m?`<i></i>${esc(m.nome)}`:'Sem matéria'}</small><span class="kd ${late?'late':''}">${late?'Atrasada · ':''}${esc(dueTxt(t,'data'))}${et.length?` · ${ed}/${et.length} etapas`:''}</span></div><div class="kmv">${i>0?`<button type="button" data-km="${esc(t.id)}|-1" aria-label="Voltar para ${cols[i-1][1]}">‹</button>`:'<span></span>'}${i<2?`<button type="button" data-km="${esc(t.id)}|1" aria-label="Mover para ${cols[i+1][1]}">›</button>`:''}</div></li>`};
+  return `<li class="kc ${t.prio&&t.status!=='feito'?'urg':''} ${late?'late':''} ${t.status==='feito'?'ok':''}" style="--c:${colorOf(t)}" data-dg="${esc(t.id)}"><div class="kb" data-ed="${esc(t.id)}" role="button" tabindex="0">${t.prio&&t.status!=='feito'?'<span class="kurg">Urgente</span>':''}<b>${esc(t.titulo)}${axBadge(t)}</b><small>${m?`<i></i>${esc(m.nome)}`:'Sem matéria'}</small><span class="kd ${late?'late':''}">${late?'Atrasada · ':''}${esc(dueTxt(t,'data'))}${et.length?` · ${ed}/${et.length} etapas`:''}</span></div><div class="kmv">${i>0?`<button type="button" data-km="${esc(t.id)}|-1" aria-label="Voltar para ${cols[i-1][1]}">‹</button>`:'<span></span>'}${i<2?`<button type="button" data-km="${esc(t.id)}|1" aria-label="Mover para ${cols[i+1][1]}">›</button>`:''}</div></li>`};
  v.innerHTML=`<div class="tfh">${modeSeg}<p class="khint">${matchMedia('(pointer:fine)').matches?'Arraste os cards entre as colunas':'Use ‹ › para mover os cards'}</p></div><div class="kanban">${cols.map(([k,n])=>{let l=a.filter(t=>t.status===k).sort(k==='feito'?(x,y)=>(y.feitoEm||0)-(x.feitoEm||0):byPrio);const more=k==='feito'&&l.length>12?l.length-12:0;if(more)l=l.slice(0,12);
   return `<section class="kcol" data-kcol="${k}"><h4>${n} <span>${a.filter(t=>t.status===k).length}</span></h4><ul>${l.map(card).join('')||'<li class="kemp">Nada aqui</li>'}</ul>${more?`<p class="kmore">+${more} feitas</p>`:''}${k==='afazer'?`<button type="button" class="kadd" data-nt="${tk}">+ Nova tarefa</button>`:''}</section>`}).join('')}</div>`;
  if(matchMedia('(pointer:fine)').matches)v.querySelectorAll('.kc').forEach(x=>x.draggable=true);
@@ -2178,7 +2225,7 @@ async function putTask(t){
 }
 async function delTask(id){
  const t=tasks.find(x=>x.id===id);if(!t)return;tasks=tasks.filter(x=>x.id!==id);lastTask=t;refreshTasks();
- toast('Tarefa excluída.','Desfazer',()=>putTask(lastTask));
+ toast('Tarefa excluída.','Desfazer',()=>putTask(lastTask));if(t.anexos&&t.anexos.length)axGc(t.anexos);
  if(mode==='db'&&taskPath){try{await db.doc(taskPath+'/'+id).delete()}catch{toast('Não consegui excluir agora. Tente de novo.')}}else localTasks();
 }
 
@@ -2220,6 +2267,98 @@ function paintTm(){
 }
 function paintEt(){$('tEt').innerHTML=tmEt.map((e,i)=>`<li class="${e.ok?'ok':''}"><button type="button" class="eck" data-ei="${i}" aria-pressed="${!!e.ok}" aria-label="${e.ok?'Desmarcar':'Marcar'} etapa: ${esc(e.t)}"><i>${IC_OK}</i></button><span>${esc(e.t)}</span><button type="button" class="erm" data-er="${i}" aria-label="Remover etapa: ${esc(e.t)}">×</button></li>`).join('')}
 function addEt(){const v=$('tEtIn').value.trim();if(!v)return;if(tmEt.length>=20){$('tmErr').textContent='Máximo de 20 etapas.';return}tmEt.push({t:v,ok:false});$('tEtIn').value='';paintEt();$('tEtIn').focus()}
+
+/* ---------- anexos: links, fotos e PDFs ---------- */
+let arqPath=null,assetsNS=null;const axUrlC={};
+const AXI={img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>',
+ pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+ clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l8-8"/></svg>'};
+const axIdb=(()=>{let pr;const open=()=>pr||(pr=new Promise((res,rej)=>{const r=indexedDB.open('planner-arquivos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=async(m,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+ return {put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))}})();
+const axB64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>{const u=f.result;res(u.slice(u.indexOf(',')+1))};f.onerror=()=>rej(f.error);f.readAsDataURL(blob)});
+const axUnB64=(str,type)=>{const bin=atob(str),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type})};
+const AXCH=900000;
+const ARQ={
+ async put(blob,a){
+  if(mode==='db'&&arqPath&&window.ARQ_CHUNK){const d=await axB64(blob),n=Math.ceil(d.length/AXCH);
+   for(let i=0;i<n;i++)await db.doc(arqPath+'/'+a.id+'/p/'+i).set({d:d.slice(i*AXCH,(i+1)*AXCH)});
+   await db.doc(arqPath+'/'+a.id).set({id:a.id,n,type:blob.type,nome:a.nome,criado:Date.now()});return {fs:1}}
+  if(assetsNS){const r=await assetsNS.upload(blob);return {aid:r.id}}
+  await axIdb.put(a.id,blob);return {idb:1}},
+ async url(a){if(axUrlC[a.id])return axUrlC[a.id];let u;const rf=a.ref||{};
+  if(rf.aid)u='/_blob/'+rf.aid;
+  else if(rf.fs){const m=await db.doc(arqPath+'/'+a.id).get();if(!m.exists)throw new Error('sem arquivo');const md=m.data();const parts=await Promise.all([...Array(md.n)].map((_,i)=>db.doc(arqPath+'/'+a.id+'/p/'+i).get()));u=URL.createObjectURL(axUnB64(parts.map(x=>x.data().d).join(''),md.type))}
+  else{const b=await axIdb.get(a.id);if(!b)throw new Error('sem arquivo');u=URL.createObjectURL(b)}
+  return axUrlC[a.id]=u},
+ async del(a){const rf=a.ref||{};try{
+  if(rf.aid){if(assetsNS)await assetsNS.delete(rf.aid)}
+  else if(rf.fs&&arqPath){const m=await db.doc(arqPath+'/'+a.id).get();const n=m.exists?m.data().n:0;for(let i=0;i<n;i++)await db.doc(arqPath+'/'+a.id+'/p/'+i).delete();await db.doc(arqPath+'/'+a.id).delete()}
+  else await axIdb.del(a.id)}catch{}}
+};
+// apaga arquivos que nenhum item usa mais
+function axGc(list){setTimeout(()=>{const used=new Set();for(const x of tasks.concat(subs))for(const a of (x.anexos||[]))used.add(a.id);for(const a of list)if(!used.has(a.id))ARQ.del(a)},12000)}
+async function axImg(file,max,q){
+ const src=URL.createObjectURL(file);try{
+ const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+ const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+ return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',q)),url:()=>c.toDataURL('image/jpeg',q)}}finally{URL.revokeObjectURL(src)}}
+const axHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
+const axFmt=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function axMake(id){
+ const el=$(id),st={files:[],links:[],added:[],removed:[],busy:0};
+ el.innerHTML=`<ul class="axl"></ul><p class="axb" hidden>Enviando…</p><div class="axa"><button type="button" data-ax="img">${AXI.img}Foto</button><button type="button" data-ax="pdf">${AXI.pdf}PDF</button><button type="button" data-ax="link">${AXI.link}Link</button></div>
+ <div class="axk" hidden><input type="url" inputmode="url" maxlength="500" placeholder="Cole o link (AVA, Drive, site...)" aria-label="Endereço do link"><button type="button" data-ax="ok">Adicionar</button></div><p class="axe" aria-live="polite"></p><input type="file" hidden>`;
+ const L=el.querySelector('.axl'),K=el.querySelector('.axk'),KI=K.querySelector('input'),F=el.querySelector('input[type=file]'),E=el.querySelector('.axe'),B=el.querySelector('.axb');
+ st.paint=()=>{B.hidden=!st.busy;B.textContent=st.busy>1?'Enviando '+st.busy+' arquivos…':'Enviando…';
+  L.innerHTML=st.links.map((l,i)=>`<li class="axi lk"><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><span class="axt">${AXI.link}</span><span class="axn"><b>${esc(axHost(l.u))}</b><small>${esc(l.u.replace(/^https?:\/\//,'').slice(0,60))}</small></span></a><button type="button" class="axr" data-axr="l${i}" aria-label="Remover link">×</button></li>`).join('')+
+  st.files.map((a,i)=>`<li class="axi ${a.tipo}"><button type="button" class="axo" data-axo="${i}"><span class="axt">${a.th?`<img src="${esc(a.th)}" alt="">`:AXI[a.tipo]}</span><span class="axn"><b>${esc(a.nome)}</b><small>${a.tipo==='img'?'Foto':'PDF'} · ${axFmt(a.tam||0)}</small></span></button><button type="button" class="axr" data-axr="f${i}" aria-label="Remover ${esc(a.nome)}">×</button></li>`).join('')};
+ st.set=(files,links)=>{st.files=(files||[]).slice();st.links=(links||[]).slice();st.added=[];st.removed=[];st.busy=0;K.hidden=true;KI.value='';E.textContent='';st.paint()};
+ st.commit=()=>{const r=st.removed;st.added=[];st.removed=[];if(r.length)axGc(r)};
+ st.abort=()=>{const a=st.added;st.added=[];st.removed=[];for(const x of a)ARQ.del(x)};
+ const addLink=()=>{let u=KI.value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);if(!/^https?:$/.test(x.protocol)||!x.hostname.includes('.'))throw 0}catch{E.textContent='Esse link não parece válido.';return}
+  if(st.links.length>=10){E.textContent='Máximo de 10 links.';return}st.links.push({u});KI.value='';K.hidden=true;E.textContent='';st.paint()};
+ KI.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addLink()}});
+ el.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ax==='link'){K.hidden=!K.hidden;if(!K.hidden)KI.focus();return}
+  if(b.dataset.ax==='ok'){addLink();return}
+  if(b.dataset.ax==='img'||b.dataset.ax==='pdf'){if(st.files.length>=10){E.textContent='Máximo de 10 arquivos por item.';return}F.accept=b.dataset.ax==='img'?'image/*':'application/pdf,.pdf';F.multiple=b.dataset.ax==='img';F.dataset.k=b.dataset.ax;F.value='';F.click();return}
+  if(b.dataset.axr){const k=b.dataset.axr[0],i=+b.dataset.axr.slice(1);if(k==='l')st.links.splice(i,1);else{const a=st.files.splice(i,1)[0];if(st.added.includes(a)){st.added=st.added.filter(x=>x!==a);ARQ.del(a)}else st.removed.push(a)}st.paint();return}
+  if(b.dataset.axo){axOpen(st.files[+b.dataset.axo]);return}});
+ F.addEventListener('change',async()=>{const fs=[...F.files].slice(0,10-st.files.length);E.textContent='';
+  for(const f of fs){const isImg=/^image\//.test(f.type),isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+   if(!isImg&&!isPdf){E.textContent='Só dá para anexar fotos e PDFs.';continue}
+   if(isPdf&&f.size>15*1048576){E.textContent='Esse PDF passa de 15 MB. Tente um arquivo menor.';continue}
+   st.busy++;st.paint();
+   try{const a={id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),tipo:isImg?'img':'pdf',nome:(f.name||'arquivo').slice(0,80)};let blob=f;
+    if(isImg){const big=await axImg(f,1800,.82),th=await axImg(f,180,.6);blob=big.blob;a.th=th.url();if(!/\.(jpe?g)$/i.test(a.nome))a.nome=a.nome.replace(/\.[a-z0-9]+$/i,'')+'.jpg'}
+    a.tam=blob.size;a.ref=await ARQ.put(blob,a);st.files.push(a);st.added.push(a)}
+   catch(err){E.textContent='Não consegui enviar "'+f.name+'". Confira a internet e tente de novo.'}
+   st.busy--;st.paint()}
+  F.value=''});
+ return st;
+}
+async function axOpen(a){
+ const v=$('axv'),B=$('axvB');$('axvN').textContent=a.nome;$('axvD').removeAttribute('href');B.innerHTML='<p class="axvl">Abrindo…</p>';v.hidden=false;v.dataset.t=a.tipo;
+ let u;try{u=await ARQ.url(a)}catch{B.innerHTML='<p class="axvl">Não consegui abrir esse arquivo agora. Confira a internet.</p>';return}
+ $('axvD').href=u;$('axvD').download=a.nome;
+ if(a.tipo==='img'){B.innerHTML='';const im=new Image();im.alt=a.nome;im.src=u;B.appendChild(im);return}
+ if(window.PDFJS_SRC){try{const pj=await import(window.PDFJS_SRC);pj.GlobalWorkerOptions.workerSrc=window.PDFJS_WORKER;
+   const doc=await pj.getDocument({url:u}).promise;B.innerHTML='';const W=Math.min(B.clientWidth-16,900);
+   for(let i=1;i<=doc.numPages;i++){if(v.hidden)break;const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),sc=W/vp0.width,dpr=Math.min(2,devicePixelRatio||1),vp=pg.getViewport({scale:sc*dpr});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width=Math.round(vp.width/dpr)+'px';B.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+   return}catch{}}
+ B.innerHTML=`<iframe src="${esc(u)}" title="${esc(a.nome)}"></iframe>`;
+}
+const axClose=()=>{$('axv').hidden=true;$('axvB').innerHTML=''};
+$('axvX').onclick=axClose;
+$('axv').addEventListener('click',e=>{if(e.target.id==='axv'||e.target.id==='axvB')axClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('axv').hidden){e.stopImmediatePropagation();axClose()}},true);
+const tAx=axMake('tAx'),mAx=axMake('mAx');
+const axBadge=x=>{const n=(x.anexos||[]).length+(x.links||[]).length;return n?`<span class="axc" title="${n} ${n===1?'anexo':'anexos'}">${AXI.clip}${n}</span>`:''};
+
 function openTask(t,data,tipo){
  tmEdit=t||null;tmTipo=t?t.tipo:(tipo||'atividade');tmSt=t?t.status:'afazer';tmCor=t&&okCor(t.cor)?t.cor:'';tmEt=t?etOk(t).map(e=>({t:e.t,ok:!!e.ok})):[];$('tEtIn').value='';$('tFazer').value=t&&t.fazer||'';
  const opt=m=>`<option value="${esc(m.id)}">${esc(m.nome)}</option>`,f=sortSubs(subs.filter(m=>m.tipo==='fac')),o=sortSubs(subs.filter(m=>m.tipo==='fora'));
@@ -2228,7 +2367,7 @@ function openTask(t,data,tipo){
  $('tTit').value=t?t.titulo:'';$('tData').value=t?t.data:(data||iso(day0(new Date())));$('tHora').value=t?t.hora||'':'';$('tObs').value=t?t.obs||'':'';
  tmPrio=!!(t&&t.prio);$('tRep').value=t&&t.rep||'';
  $('tmH').textContent=t?'Editar tarefa':'Nova tarefa';$('tmOk').textContent=t?'Salvar':'Adicionar';$('tmErr').textContent='';
- $('tQ').value='';$('tQA').hidden=!!t;quickApply();paintTm();$('tm').hidden=false;if(innerWidth>860)(t?$('tTit'):$('tQ')).focus();
+ tAx.set(t&&t.anexos,t&&t.links);$('tQ').value='';$('tQA').hidden=!!t;quickApply();paintTm();$('tm').hidden=false;if(innerWidth>860)(t?$('tTit'):$('tQ')).focus();
 }
 $('tTipo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tmTipo=b.dataset.v;paintTm()}});
 /* ---------- escrever rápido ---------- */
@@ -2287,7 +2426,7 @@ $('tEtAdd').onclick=addEt;
 let tmPrio=false;$('tPrio').onclick=()=>{tmPrio=!tmPrio;paintTm()};
 $('tEtIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addEt()}});
 $('tEt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ei){const x=tmEt[+b.dataset.ei];x.ok=!x.ok;paintEt()}else if(b.dataset.er){tmEt.splice(+b.dataset.er,1);paintEt()}});
-const closeTm=()=>{$('tm').hidden=true;renderView()};
+const closeTm=()=>{tAx.abort();$('tm').hidden=true;renderView()};
 $('tmCancel').onclick=closeTm;
 $('tm').addEventListener('keydown',e=>{if(e.key==='Escape')closeTm()});
 $('tmf').addEventListener('submit',e=>{
@@ -2299,9 +2438,10 @@ $('tmf').addEventListener('submit',e=>{
  if(fazer&&fazer>data){$('tmErr').textContent='O dia de fazer fica depois da entrega. Escolha um dia até o prazo.';return}
  if($('tEtIn').value.trim())addEt();
  const o=tmEdit||{};
- if(tmSt==='feito'&&o.status!=='feito'&&$('tRep').value)setTimeout(()=>repNext({...o,data,rep:$('tRep').value,titulo,subj:$('tSub').value,tipo:tmTipo,hora:$('tHora').value,etapas:tmEt,obs:$('tObs').value.trim(),cor:tmCor,prio:tmPrio,id:o.id||('s'+Date.now())}),50);
- putTask({prio:tmPrio,rep:$('tRep').value,serie:o.serie||'',id:o.id||'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),titulo,subj:$('tSub').value,tipo:tmTipo,data,hora:$('tHora').value,status:tmSt,cor:tmCor,fazer:fazer||'',etapas:tmEt,obs:$('tObs').value.trim(),criado:o.criado||Date.now(),feitoEm:tmSt==='feito'?(o.feitoEm||Date.now()):null});
- closeTm();
+ if(tAx.busy){$('tmErr').textContent='Espere terminar de enviar os arquivos.';return}
+ if(tmSt==='feito'&&o.status!=='feito'&&$('tRep').value)setTimeout(()=>repNext({...o,anexos:[],links:tAx.links,data,rep:$('tRep').value,titulo,subj:$('tSub').value,tipo:tmTipo,hora:$('tHora').value,etapas:tmEt,obs:$('tObs').value.trim(),cor:tmCor,prio:tmPrio,id:o.id||('s'+Date.now())}),50);
+ putTask({prio:tmPrio,rep:$('tRep').value,serie:o.serie||'',id:o.id||'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),titulo,subj:$('tSub').value,tipo:tmTipo,data,hora:$('tHora').value,status:tmSt,cor:tmCor,fazer:fazer||'',etapas:tmEt,obs:$('tObs').value.trim(),criado:o.criado||Date.now(),feitoEm:tmSt==='feito'?(o.feitoEm||Date.now()):null,anexos:tAx.files,links:tAx.links});
+ tAx.commit();closeTm();
 });
 $('cst').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;if(b.dataset.cv==='semana'){page='Calendário';calMode='semana';cs=day0(new Date());cm=new Date(cs.getFullYear(),cs.getMonth(),1);renderNav();renderView();return}page='Tarefas';tpF=b.dataset.ctp||'';renderNav();const tb=document.querySelector(`.tabs [data-v="${b.dataset.cv}"]`);if(tb)tb.click()});
 $('newTask').onclick=()=>openTask(null,'',tpF||undefined);
@@ -2520,7 +2660,7 @@ async function boot(){
  const timer=setTimeout(()=>{if(!done){done=true;useLocal()}},10000);
  try{
   if(!window.claude?.use)throw 0;
-  db=await claude.use('db');const user=await claude.use('user');
+  db=await claude.use('db');const user=await claude.use('user');try{assetsNS=await claude.use('assets')}catch{assetsNS=null}
   const id=db&&user&&await user.id();
   if(!id)throw 0;
   docRef=db.doc('data/users/'+id+'/config');
@@ -2572,6 +2712,7 @@ $('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page===
  const openOb=()=>OBS.find(o=>!o.hidden);
  const fechar=()=>{
   if(typeof dpEl!=='undefined'&&dpEl){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true}
+  if(!$('axv').hidden){axClose();return true}
   if(!$('sr').hidden){srClose();return true}
   const o=openOb();if(o){const v=o.hidden;esc(o.querySelector('input,select,button')||o);return o.hidden!==v||true}
   if(app.classList.contains('infoOn')){app.classList.remove('infoOn');$('infoBtn')?.setAttribute('aria-expanded','false');return true}
