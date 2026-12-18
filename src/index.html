@@ -1309,7 +1309,7 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .axvt{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 18px;color:#fff}
 .axvt b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .axvt a{color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;text-decoration:none}
-.axvt a:not([href]){opacity:.4;pointer-events:none}
+.axvt a:not([href]){opacity:.4;pointer-events:none}.axvt a[hidden]{display:none}
 .axvt button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
 .axvb{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 8px calc(20px + env(safe-area-inset-bottom))}
 .axv[data-t=img] .axvb{justify-content:center}
@@ -1566,7 +1566,7 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
   <div class="obb"><button type="button" class="ghost" id="fmCancel">Cancelar</button><span></span><button type="submit" class="pri" id="fmOk">Registrar</button></div>
  </form>
 </div>
-<div id="axv" class="axv" role="dialog" aria-modal="true" aria-labelledby="axvN" hidden><div class="axvt"><b id="axvN"></b><a id="axvD" download>Baixar</a><button type="button" id="axvX" aria-label="Fechar">×</button></div><div class="axvb" id="axvB"></div></div>
+<div id="axv" class="axv" role="dialog" aria-modal="true" aria-labelledby="axvN" hidden><div class="axvt"><b id="axvN"></b><a id="axvD" hidden>Baixar</a><button type="button" id="axvX" aria-label="Fechar">×</button></div><div class="axvb" id="axvB"></div></div>
 <div id="sm" class="ob" hidden>
  <form class="obc" id="smf" novalidate>
   <h2 class="serif" id="smH">Nova matéria</h2>
@@ -2343,7 +2343,7 @@ function axMake(id){
 async function axOpen(a){
  const v=$('axv'),B=$('axvB');$('axvN').textContent=a.nome;$('axvD').removeAttribute('href');B.innerHTML='<p class="axvl">Abrindo…</p>';v.hidden=false;v.dataset.t=a.tipo;
  let u;try{u=await ARQ.url(a)}catch{B.innerHTML='<p class="axvl">Não consegui abrir esse arquivo agora. Confira a internet.</p>';return}
- $('axvD').href=u;$('axvD').download=a.nome;
+ const dl=!!window.ARQ_CHUNK&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());$('axvD').hidden=!dl;if(dl){$('axvD').href=u;$('axvD').download=a.nome}
  if(a.tipo==='img'){B.innerHTML='';const im=new Image();im.alt=a.nome;im.src=u;B.appendChild(im);return}
  if(window.PDFJS_SRC){try{const pj=await import(window.PDFJS_SRC);pj.GlobalWorkerOptions.workerSrc=window.PDFJS_WORKER;
    const doc=await pj.getDocument({url:u}).promise;B.innerHTML='';const W=Math.min(B.clientWidth-16,900);
