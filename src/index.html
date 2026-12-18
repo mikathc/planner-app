@@ -1317,6 +1317,24 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .axvb canvas{max-width:100%;background:#fff;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
 .axvb iframe{width:min(900px,100%);flex:1;border:0;background:#fff;border-radius:6px}
 .axvl{color:#ddd;margin:auto}
+
+/* ---- nova tarefa compacta ---- */
+.maisB,.corB{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin:14px 0 2px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:var(--sf);color:var(--acc);font:600 14.5px var(--fb);cursor:pointer;text-align:left}
+.maisB small{flex:1;color:var(--mute);font-weight:500;font-size:12.5px}
+.maisB span{flex:none}
+.maisB .chev,.corB .chev{width:18px;height:18px;flex:none;margin-left:auto;transition:transform .2s}
+.maisB[aria-expanded=true] .chev,.corB[aria-expanded=true] .chev{transform:rotate(180deg)}
+.mais{border-left:2px solid color-mix(in srgb,var(--acc) 25%,transparent);padding-left:12px;margin-top:4px;animation:fupM .2s ease}
+.mais[hidden],#tCorP[hidden]{display:none}
+.corB{margin:0;color:var(--txt);font-weight:500}
+.corB i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line2)}
+.corB .swh{margin:0;flex:1}
+#tCorP{margin-top:10px}
+.qac:empty{display:none}
+#tm .qa{padding:10px 12px;margin-bottom:10px}
+#tm .qa label{margin-bottom:6px}
+#tm .row2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
+#tm .row2>div{min-width:0}#tm .row2 select,#tm .row2 input{width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -1500,38 +1518,39 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
   <h2 class="serif" id="tmH">Nova tarefa</h2>
   <div class="qa" id="tQA"><label for="tQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Escrever rápido</label>
    <input id="tQ" maxlength="120" autocomplete="off" placeholder="Ex.: prova de cálculo sexta às 19h">
-   <div class="qac" id="tQC" aria-live="polite"><small>Escreva do seu jeito: o app preenche matéria, tipo, prazo e horário.</small></div></div>
+   <div class="qac" id="tQC" aria-live="polite"></div></div>
   <fieldset>
    <label for="tTit">O que precisa fazer?</label>
    <input id="tTit" maxlength="80" placeholder="Ex.: Lista 3 de Cálculo">
-   <label for="tSub">Matéria</label>
-   <select id="tSub"></select>
-   <label id="tTipoL">Tipo</label>
-   <div class="chips" id="tTipo" role="radiogroup" aria-labelledby="tTipoL"></div>
+   <div class="row2">
+    <div><label for="tSub">Matéria</label><select id="tSub"></select></div>
+    <div><label for="tTipo">Tipo</label><select id="tTipo"></select></div>
+   </div>
    <div class="row2">
     <div><label for="tData">Prazo</label><input id="tData" type="date"></div>
     <div><label for="tHora">Horário <em>(opcional)</em></label><input id="tHora" type="time"></div>
    </div>
-   <label for="tFazer">Quando vou fazer <em>(opcional)</em></label>
-   <input id="tFazer" type="date">
-   <p class="swh">Aparece no seu "Hoje" nesse dia, mesmo que a entrega seja depois.</p>
-   <label id="tStL">Status</label>
-   <div class="seg" id="tSt" role="radiogroup" aria-labelledby="tStL"><button type="button" role="radio" data-v="afazer">A fazer</button><button type="button" role="radio" data-v="fazendo">Fazendo</button><button type="button" role="radio" data-v="feito">Feito</button></div>
-   <div class="row2">
-    <div><label id="tPrL">Prioridade</label><button type="button" class="prtg" id="tPrio" aria-pressed="false" aria-labelledby="tPrL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Urgente</button></div>
-    <div><label for="tRep">Repetir</label><select id="tRep"><option value="">Não repete</option><option value="sem">Toda semana</option><option value="quinz">A cada 2 semanas</option><option value="mes">Todo mês</option></select></div>
+   <button type="button" class="maisB" id="tMaisB" aria-expanded="false" aria-controls="tMais"><span>Mais detalhes</span><small id="tMaisN"></small><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+   <div class="mais" id="tMais" hidden>
+    <div class="row2">
+     <div><label for="tFazer" title="Aparece no seu Hoje nesse dia, mesmo que a entrega seja depois.">Quando vou fazer</label><input id="tFazer" type="date"></div>
+     <div><label for="tSt">Status</label><select id="tSt"><option value="afazer">A fazer</option><option value="fazendo">Fazendo</option><option value="feito">Feito</option></select></div>
+    </div>
+    <div class="row2">
+     <div><label id="tPrL">Prioridade</label><button type="button" class="prtg" id="tPrio" aria-pressed="false" aria-labelledby="tPrL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Urgente</button></div>
+     <div><label for="tRep" title="Quando você concluir uma tarefa que repete, a próxima é criada sozinha.">Repetir</label><select id="tRep"><option value="">Não repete</option><option value="sem">Toda semana</option><option value="quinz">A cada 2 semanas</option><option value="mes">Todo mês</option></select></div>
+    </div>
+    <label id="tEtL">Etapas</label>
+    <ul class="ets" id="tEt" aria-labelledby="tEtL"></ul>
+    <div class="etadd"><input id="tEtIn" maxlength="80" placeholder="Ex.: pesquisar referências" aria-label="Nova etapa"><button type="button" id="tEtAdd">Adicionar</button></div>
+    <label id="tCorL">Cor no calendário</label>
+    <button type="button" class="corB" id="tCorB" aria-expanded="false" aria-controls="tCorP" aria-labelledby="tCorL"><i id="tCorD"></i><span class="swh" id="tCorH"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div id="tCorP" hidden><div class="sw" id="tCor" role="radiogroup" aria-labelledby="tCorL"></div></div>
+    <label id="tAxL">Links e arquivos</label>
+    <div class="anx" id="tAx" role="group" aria-labelledby="tAxL"></div>
+    <label for="tObs">Observação</label>
+    <input id="tObs" maxlength="140" placeholder="Ex.: em dupla, entregar no AVA">
    </div>
-   <p class="swh">Quando você concluir uma tarefa que repete, a próxima é criada sozinha.</p>
-   <label id="tEtL">Etapas <em>(opcional)</em></label>
-   <ul class="ets" id="tEt" aria-labelledby="tEtL"></ul>
-   <div class="etadd"><input id="tEtIn" maxlength="80" placeholder="Ex.: pesquisar referências" aria-label="Nova etapa"><button type="button" id="tEtAdd">Adicionar</button></div>
-   <label id="tCorL">Cor da bolinha no calendário</label>
-   <div class="sw" id="tCor" role="radiogroup" aria-labelledby="tCorL"></div>
-   <p class="swh" id="tCorH"></p>
-   <label id="tAxL">Links e arquivos <em>(opcional)</em></label>
-   <div class="anx" id="tAx" role="group" aria-labelledby="tAxL"></div>
-   <label for="tObs">Observação <em>(opcional)</em></label>
-   <input id="tObs" maxlength="140" placeholder="Ex.: em dupla, entregar no AVA">
   </fieldset>
   <p class="err" id="tmErr" role="alert"></p>
   <div class="obb"><button type="button" class="ghost" id="tmCancel">Cancelar</button><span></span><button type="submit" class="pri" id="tmOk">Adicionar</button></div>
@@ -2260,9 +2279,10 @@ function confete(el,big){
 let tmEdit=null,tmTipo='atividade',tmSt='afazer',tmCor='',tmEt=[];
 const etOk=t=>Array.isArray(t.etapas)?t.etapas.filter(e=>e&&typeof e.t==='string'):[];
 function paintTm(){
- $('tTipo').innerHTML=TIPOS.map(([k,n])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===tmTipo}">${n}</button>`).join('');
- for(const b of $('tSt').children)b.setAttribute('aria-checked',b.dataset.v===tmSt);$('tPrio').setAttribute('aria-pressed',tmPrio);
- paintCor('tCor',tmCor,$('tSub').value);
+ if(!$('tTipo').options.length)$('tTipo').innerHTML=TIPOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('tTipo').value=tmTipo;
+ $('tSt').value=tmSt;$('tPrio').setAttribute('aria-pressed',tmPrio);
+ paintCor('tCor',tmCor,$('tSub').value);{const m=subOf($('tSub').value);$('tCorD').style.background=tmCor||(m&&okCor(m.cor)?m.cor:'#9aa5a2')}
+ maisN();
  paintEt();
 }
 function paintEt(){$('tEt').innerHTML=tmEt.map((e,i)=>`<li class="${e.ok?'ok':''}"><button type="button" class="eck" data-ei="${i}" aria-pressed="${!!e.ok}" aria-label="${e.ok?'Desmarcar':'Marcar'} etapa: ${esc(e.t)}"><i>${IC_OK}</i></button><span>${esc(e.t)}</span><button type="button" class="erm" data-er="${i}" aria-label="Remover etapa: ${esc(e.t)}">×</button></li>`).join('')}
@@ -2367,9 +2387,14 @@ function openTask(t,data,tipo){
  $('tTit').value=t?t.titulo:'';$('tData').value=t?t.data:(data||iso(day0(new Date())));$('tHora').value=t?t.hora||'':'';$('tObs').value=t?t.obs||'':'';
  tmPrio=!!(t&&t.prio);$('tRep').value=t&&t.rep||'';
  $('tmH').textContent=t?'Editar tarefa':'Nova tarefa';$('tmOk').textContent=t?'Salvar':'Adicionar';$('tmErr').textContent='';
- tAx.set(t&&t.anexos,t&&t.links);$('tQ').value='';$('tQA').hidden=!!t;quickApply();paintTm();$('tm').hidden=false;if(innerWidth>860)(t?$('tTit'):$('tQ')).focus();
+ tAx.set(t&&t.anexos,t&&t.links);$('tCorP').hidden=true;$('tCorB').setAttribute('aria-expanded','false');maisSet(!!t&&!!(t.fazer||t.status!=='afazer'||t.prio||t.rep||etOk(t).length||okCor(t.cor)||(t.anexos||[]).length||(t.links||[]).length||t.obs));$('tQ').value='';$('tQA').hidden=!!t;quickApply();paintTm();$('tm').hidden=false;if(innerWidth>860)(t?$('tTit'):$('tQ')).focus();
 }
-$('tTipo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tmTipo=b.dataset.v;paintTm()}});
+$('tTipo').addEventListener('change',()=>{tmTipo=$('tTipo').value;paintTm()});
+function maisN(){const n=[$('tFazer').value,tmSt!=='afazer',tmPrio,$('tRep').value,tmEt.length,tmCor,tAx.files.length+tAx.links.length,$('tObs').value.trim()].filter(Boolean).length;$('tMaisN').textContent=n?n+(n===1?' preenchido':' preenchidos'):''}
+const maisSet=on=>{$('tMais').hidden=!on;$('tMaisB').setAttribute('aria-expanded',on)};
+$('tMaisB').onclick=()=>{const on=$('tMais').hidden;maisSet(on);if(on)setTimeout(()=>$('tMaisB').scrollIntoView({block:'start',behavior:'smooth'}),30)};
+$('tMais').addEventListener('input',maisN);$('tMais').addEventListener('click',()=>setTimeout(maisN,0));
+$('tCorB').onclick=()=>{const on=$('tCorP').hidden;$('tCorP').hidden=!on;$('tCorB').setAttribute('aria-expanded',on)};
 /* ---------- escrever rápido ---------- */
 const nrm=x=>[...x].map(c=>{const d=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return d.length===c.length?d:c}).join('');
 const QWD=['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
@@ -2402,7 +2427,7 @@ function quickParse(txt,today){
  o.titulo=t?t[0].toUpperCase()+t.slice(1):'';return o;
 }
 function quickApply(){
- const txt=$('tQ').value.trim(),C=$('tQC');if(!txt){C.innerHTML='<small>Escreva do seu jeito: o app preenche matéria, tipo, prazo e horário.</small>';return}
+ const txt=$('tQ').value.trim(),C=$('tQC');if(!txt){C.innerHTML='';return}
  const today=day0(new Date()),o=quickParse(txt,today);
  $('tTit').value=o.titulo.slice(0,80);
  $('tSub').value=o.subj||($('subj').value||'');if(!o.tipo)tmTipo='atividade';
@@ -2419,8 +2444,8 @@ function quickApply(){
 $('tQ').addEventListener('input',quickApply);
 $('tQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('tTit').value.trim())$('tmOk').click()}});
 
-$('tSt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tmSt=b.dataset.v;paintTm()}});
-$('tCor').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tmCor=b.dataset.c;paintTm()}});
+$('tSt').addEventListener('change',()=>{tmSt=$('tSt').value;paintTm()});
+$('tCor').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tmCor=b.dataset.c;paintTm();$('tCorP').hidden=true;$('tCorB').setAttribute('aria-expanded','false')}});
 $('tSub').addEventListener('change',paintTm);
 $('tEtAdd').onclick=addEt;
 let tmPrio=false;$('tPrio').onclick=()=>{tmPrio=!tmPrio;paintTm()};
