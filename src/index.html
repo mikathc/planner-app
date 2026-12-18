@@ -1237,6 +1237,15 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
  #view.pgF .fq,#view.pgF .pf,#view.pgF .fr,#view.pgF .tl>li{border-radius:18px}
  #view.pgF .frl{gap:10px}
 }
+
+/* ---- balão de fala: estilo único (igual ao Preto & Branco) e X fácil de tocar ---- */
+.banner .fala,:root[data-tema=pb][data-art="1"] .banner .fala{z-index:6!important;background:#fff;color:#111;border:2px solid #111;box-shadow:0 8px 22px rgba(0,0,0,.28);font-weight:500;padding-right:38px!important}
+.banner .fala::before{background:#fff;border-color:#111;border-width:2px}
+.banner .fala b{color:#000;font-weight:800}
+#falaX{top:50%!important;right:3px!important;transform:translateY(-50%);width:32px!important;height:32px!important;display:grid;place-items:center;color:#444!important;font-size:19px!important;touch-action:manipulation;z-index:1}
+#falaX:hover,#falaX:active{background:rgba(0,0,0,.08)!important}
+@media(max-width:760px){.banner .fala,:root[data-tema=pb][data-art="1"] .banner .fala{max-width:150px!important;padding:7px 30px 7px 11px!important}}
+@media(max-width:760px){#falaX{width:28px!important;height:28px!important;right:2px!important}}
 </style>
 </head>
 <body>
@@ -2607,7 +2616,7 @@ function updFala(force){
  const m=a[falaI%a.length];if(m===falaLast&&!force&&!f.hidden){posFala();return}
  falaLast=m;$('falaT').innerHTML=m;f.hidden=false;f.classList.remove('troca');void f.offsetWidth;f.classList.add('troca');posFala();
 }
-$('fala').addEventListener('click',e=>{if(e.target.id==='falaX'){$('fala').hidden=true;try{sessionStorage.setItem('falaOff','1')}catch{}return}falaI++;updFala(true)});
+$('fala').addEventListener('click',e=>{if(e.target.closest('#falaX')){$('fala').hidden=true;try{sessionStorage.setItem('falaOff','1')}catch{}return}falaI++;updFala(true)});
 {const fc=()=>{try{sessionStorage.removeItem('falaOff')}catch{}falaI++;updFala(true)};document.querySelector('.banner .avu').addEventListener('click',fc);document.querySelectorAll('.banner .wsb').forEach(x=>x.addEventListener('click',fc))}
 addEventListener('resize',()=>requestAnimationFrame(posFala));
 setInterval(()=>updFala(),15000);

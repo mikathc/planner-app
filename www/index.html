@@ -1241,6 +1241,15 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
  #view.pgF .frl{gap:10px}
 }
 
+/* ---- balão de fala: estilo único (igual ao Preto & Branco) e X fácil de tocar ---- */
+.banner .fala,:root[data-tema=pb][data-art="1"] .banner .fala{z-index:6!important;background:#fff;color:#111;border:2px solid #111;box-shadow:0 8px 22px rgba(0,0,0,.28);font-weight:500;padding-right:38px!important}
+.banner .fala::before{background:#fff;border-color:#111;border-width:2px}
+.banner .fala b{color:#000;font-weight:800}
+#falaX{top:50%!important;right:3px!important;transform:translateY(-50%);width:32px!important;height:32px!important;display:grid;place-items:center;color:#444!important;font-size:19px!important;touch-action:manipulation;z-index:1}
+#falaX:hover,#falaX:active{background:rgba(0,0,0,.08)!important}
+@media(max-width:760px){.banner .fala,:root[data-tema=pb][data-art="1"] .banner .fala{max-width:150px!important;padding:7px 30px 7px 11px!important}}
+@media(max-width:760px){#falaX{width:28px!important;height:28px!important;right:2px!important}}
+
 /* ---- login (versão instalável) ---- */
 #login{--lp:#3b1220;--lm:#6b3a48;--li:#c08a98;--lb:#d7aab6;--lk:#3a0f1a;--lt:#fde6ec;--g1:#fcd2dc;--g2:#fbcbd7;--ga:#fde6ec;--gb:#fcdbe3;--gc:#fde3ea;--lc:rgba(255,246,248,.93);--lx:#fffafb;--lf:#a2566b;--lo:#8a5262;--lph:#9b7480;--ls:rgba(120,40,60,.16);position:fixed;inset:0;z-index:200;overflow:auto;font-family:Inter,system-ui,sans-serif;color:var(--lp);background:radial-gradient(circle at 8% 20%,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 85%,var(--g2) 0,transparent 42%),linear-gradient(160deg,var(--ga),var(--gb) 55%,var(--gc));transition:background .3s;display:flex;flex-direction:column}
 #login[hidden]{display:none}
@@ -2759,7 +2768,7 @@ function updFala(force){
  const m=a[falaI%a.length];if(m===falaLast&&!force&&!f.hidden){posFala();return}
  falaLast=m;$('falaT').innerHTML=m;f.hidden=false;f.classList.remove('troca');void f.offsetWidth;f.classList.add('troca');posFala();
 }
-$('fala').addEventListener('click',e=>{if(e.target.id==='falaX'){$('fala').hidden=true;try{sessionStorage.setItem('falaOff','1')}catch{}return}falaI++;updFala(true)});
+$('fala').addEventListener('click',e=>{if(e.target.closest('#falaX')){$('fala').hidden=true;try{sessionStorage.setItem('falaOff','1')}catch{}return}falaI++;updFala(true)});
 {const fc=()=>{try{sessionStorage.removeItem('falaOff')}catch{}falaI++;updFala(true)};document.querySelector('.banner .avu').addEventListener('click',fc);document.querySelectorAll('.banner .wsb').forEach(x=>x.addEventListener('click',fc))}
 addEventListener('resize',()=>requestAnimationFrame(posFala));
 setInterval(()=>updFala(),15000);
@@ -2817,7 +2826,7 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797559307';
+<script>const APPV='1797559530';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
