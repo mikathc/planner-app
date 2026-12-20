@@ -460,8 +460,8 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
 fieldset[hidden]{display:none}
 label{font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
 label em{font-weight:400;font-style:normal;color:var(--mute)}
-#obf input:not([type=checkbox]),#obf select,#smf input,#smf select,#tmf input,#tmf select,#fmf input,#fmf select,#cmf input{font:inherit;font-size:16px;width:100%;min-height:48px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;background:var(--sf);color:var(--txt)}
-#obf input:focus,#obf select:focus,#smf input:focus,#tmf input:focus,#tmf select:focus,#fmf input:focus,#cmf input:focus,#fmf select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+#obf input:not([type=checkbox]),#obf select,#smf input,#smf select,#tmf input,#tmf select,#fmf input,#fmf select,#cmf input,#cff input:not([type=checkbox]),#cff select{font:inherit;font-size:16px;width:100%;min-height:48px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;background:var(--sf);color:var(--txt)}
+#obf input:focus,#obf select:focus,#smf input:focus,#tmf input:focus,#tmf select:focus,#fmf input:focus,#cmf input:focus,#fmf select:focus,#cff input:focus,#cff select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row2>div{display:grid;gap:6px}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
@@ -3218,7 +3218,7 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797747281';
+<script>const APPV='1797747808';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
