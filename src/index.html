@@ -1335,6 +1335,49 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 #tm .qa label{margin-bottom:6px}
 #tm .row2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
 #tm .row2>div{min-width:0}#tm .row2 select,#tm .row2 input{width:100%;min-width:0}
+
+/* ---- certificados ---- */
+.crw{display:grid;gap:6px}
+.crp{display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:center}
+.crring{position:relative;width:132px;height:132px}
+.crring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.crring circle{fill:none;stroke-width:12}.crring .trk{stroke:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.crring .val{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.crring.ok .val{stroke:#2fa37a}
+.crring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.crring b{font:700 28px var(--fh,inherit);color:var(--ink)}.crring small{font-size:12px;color:var(--mute)}
+.crbig{margin:0;font-size:16px;color:var(--soft)}.crbig b{font-size:30px;color:var(--ink);font-family:var(--fh,inherit)}
+.crmsg{margin:6px 0 10px;color:var(--soft);font-size:14.5px}.crmsg b{color:var(--acc)}.crmsg span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.crmb{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--sf);color:var(--soft);border-radius:999px;padding:7px 14px;font:600 13px var(--fb);cursor:pointer}
+.crmb svg{width:14px;height:14px}
+.crme{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.crme label{font-size:13px;color:var(--soft);font-weight:600}
+.crme input{width:90px;min-height:40px}.crme button{min-height:40px;padding:0 14px}
+.crcats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 18px;border-top:1px solid var(--line);padding-top:14px}
+.crcat{display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:13.5px}
+.crcat span{display:flex;align-items:center;gap:7px;color:var(--soft)}.crcat span i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.crcat b{color:var(--ink)}
+.crbar{grid-column:1/-1;height:7px;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,var(--card));overflow:hidden}.crbar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.crsh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.crl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.crc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+@media(hover:hover){.crc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.07)}}
+.crth{position:relative;height:96px;background:color-mix(in srgb,var(--c) 16%,var(--card));display:grid;place-items:center;color:var(--c)}
+.crth{overflow:hidden}.crth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.crth span svg{width:40px;height:40px;filter:saturate(1.3) brightness(.85)}
+.crh{position:absolute;right:10px;top:10px;background:var(--card);color:var(--ink);font-size:13px;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.crb{padding:12px 14px 12px;display:grid;gap:3px}
+.crb>b{font-size:15px;line-height:1.3;color:var(--ink)}
+.crb small{color:var(--mute);font-size:12.5px}
+.crk{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--soft)!important}.crk i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.crf{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.crok,.crpd{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.crok{background:color-mix(in srgb,#2fa37a 15%,var(--card));color:#22805f}
+.crpd{background:color-mix(in srgb,#e0a030 18%,var(--card));color:#9a6a10}
+.ckl{display:flex!important;align-items:center;gap:10px;font-weight:500!important;margin-top:12px;cursor:pointer}
+.ckl input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.ghost.dang{color:#c0392b}
+#cfm .obb{display:flex;gap:10px}#cfm .obb .pri{margin-left:auto}
+@media(max-width:760px){.crp{grid-template-columns:1fr;justify-items:center;text-align:center}.crring{width:120px;height:120px}.crcats{text-align:left;width:100%}.crl{grid-template-columns:1fr 1fr;gap:10px}.crth{height:78px}.crb{padding:10px 11px}.crb>b{font-size:14px}.crnew{display:none}.crsh,.crsh .sel{width:100%}}
 </style>
 </head>
 <body>
@@ -1586,6 +1629,30 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
  </form>
 </div>
 <div id="axv" class="axv" role="dialog" aria-modal="true" aria-labelledby="axvN" hidden><div class="axvt"><b id="axvN"></b><a id="axvD" hidden>Baixar</a><button type="button" id="axvX" aria-label="Fechar">×</button></div><div class="axvb" id="axvB"></div></div>
+<div id="cfm" class="ob" hidden>
+ <form class="obc" id="cff" novalidate>
+  <h2 class="serif" id="cfH">Novo certificado</h2>
+  <fieldset>
+   <label for="cTitI">Nome do certificado</label>
+   <input id="cTitI" maxlength="90" placeholder="Ex.: Curso de Python, Semana da Computação">
+   <label for="cInst">Instituição <em>(opcional)</em></label>
+   <input id="cInst" maxlength="60" placeholder="Ex.: Alura, UniAnchieta, Google">
+   <div class="row2">
+    <div><label for="cCat">Categoria</label><select id="cCat"></select></div>
+    <div><label for="cHrs">Horas</label><div class="unitin"><input id="cHrs" type="text" inputmode="decimal" maxlength="5" placeholder="Ex.: 20"><span>h</span></div></div>
+   </div>
+   <label for="cData">Data de conclusão</label>
+   <input id="cData" type="date">
+   <label id="cAxL">Certificado (foto ou PDF)</label>
+   <div class="anx" id="cAx" role="group" aria-labelledby="cAxL"></div>
+   <label for="cObs">Observação <em>(opcional)</em></label>
+   <input id="cObs" maxlength="140" placeholder="Ex.: já entreguei na secretaria">
+   <label class="ckl"><input type="checkbox" id="cEnt"> Já entreguei/validei na faculdade</label>
+  </fieldset>
+  <p class="err" id="cfErr" role="alert"></p>
+  <div class="obb"><button type="button" class="ghost" id="cfCancel">Cancelar</button><button type="button" class="ghost dang" id="cfDel" hidden>Excluir</button><button type="submit" class="pri" id="cfOk">Adicionar</button></div>
+ </form>
+</div>
 <div id="sm" class="ob" hidden>
  <form class="obc" id="smf" novalidate>
   <h2 class="serif" id="smH">Nova matéria</h2>
@@ -1709,9 +1776,10 @@ const ICONS={
  dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  tasks:'<path d="M11 6h10M11 12h10M11 18h10"/><path d="M3 6l1.6 1.6L7.5 4.7M3 12l1.6 1.6 2.9-2.9M3 18l1.6 1.6 2.9-2.9"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
- book:'<path d="M5 4h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11"/>'
+ book:'<path d="M5 4h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11"/>',
+ cert:'<circle cx="12" cy="9" r="6"/><path d="M9 14.2 7.5 22l4.5-2.5 4.5 2.5-1.5-7.8"/><path d="M10 9l1.5 1.5L14.5 7.5"/>'
 };
-const NAV=[['Cronograma','dash'],['Tarefas','tasks'],['Matérias','books'],['Calendário','cal2'],['Faltas','clock']];
+const NAV=[['Cronograma','dash'],['Tarefas','tasks'],['Matérias','books'],['Calendário','cal2'],['Faltas','clock'],['Certificados','cert']];
 const CORES=[['#3a8576','verde'],['#3b7dd8','azul'],['#8a5cc7','roxo'],['#d9558f','rosa'],['#d2483f','vermelho'],['#e08a2c','laranja'],['#c9a227','mostarda'],['#6b7c8f','cinza']];
 const BOL=[['#f4729b','rosa'],['#ff9a76','coral'],['#f7c548','amarelo'],['#6fcf97','menta'],['#4fb3d9','azul-céu'],['#8c7ae6','lavanda'],['#4a6fa5','azul-marinho']];
 const SKEY='painel-materias-v1';
@@ -1815,7 +1883,7 @@ function navBadge(t){try{const tk=iso(day0(new Date()));
 const BNAV=[['Cronograma','dash','Início'],['Tarefas','tasks','Tarefas'],['Calendário','cal2','Agenda'],['Faltas','clock','Faltas']];
 function renderBnav(){const b=$('bnav');if(!b)return;const inMais=!BNAV.some(x=>x[0]===page);
  b.innerHTML=BNAV.map(([t,i,l])=>`<button type="button" data-bp="${t}"${(t?t===page:inMais)?' aria-current="page"':''}><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>${t?navBadge(t):''}</span><span class="bl">${l}</span></button>`).join('');
- const f=$('fab');if(f){f.hidden=!['Cronograma','Tarefas','Calendário','Faltas','Matérias'].includes(page);f.setAttribute('aria-label',page==='Faltas'?'Registrar falta':page==='Matérias'?'Nova matéria':'Nova tarefa')}}
+ const f=$('fab');if(f){f.hidden=!['Cronograma','Tarefas','Calendário','Faltas','Matérias','Certificados'].includes(page);f.setAttribute('aria-label',page==='Faltas'?'Registrar falta':page==='Matérias'?'Nova matéria':page==='Certificados'?'Novo certificado':'Nova tarefa')}}
 function renderNav(){renderBnav();
  $('nav').innerHTML=`<p class="nlbl">Menu</p>`+NAV.map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('');
 }
@@ -1869,8 +1937,9 @@ function renderView(){
  const tp=page==='Cronograma'||page==='Tarefas';$('crono').hidden=!tp;$('crono').dataset.p=page;$('cTit').textContent=page==='Tarefas'?'Minhas tarefas':'Visão geral';$('pgT').hidden=tp;$('pgT').textContent=page;
  if(page==='Matérias'){renderSubs();return}
  if(page==='Calendário'){renderCal(v,today);if(matchMedia('(pointer:fine)').matches)v.querySelectorAll('.tk,.wkt[data-dg]').forEach(x=>x.draggable=true);return}
- v.classList.toggle('pgF',page==='Faltas');if(page==='Faltas'){renderFaltas(v,today);return}
+ v.classList.toggle('pgF',page==='Faltas'||page==='Certificados');if(page==='Faltas'){renderFaltas(v,today);return}
  if(page==='Cronograma'){renderHome(v,today);return}
+ if(page==='Certificados'){renderCerts(v,today);return}
  if(page!=='Tarefas'){v.innerHTML=`<div class="dhead"><div><h3>${page}</h3><p>Esta tela ainda vai ser montada.</p></div></div>`;return}
  renderTarefas(v,today);
 }
@@ -2318,7 +2387,7 @@ const ARQ={
   else await axIdb.del(a.id)}catch{}}
 };
 // apaga arquivos que nenhum item usa mais
-function axGc(list){setTimeout(()=>{const used=new Set();for(const x of tasks.concat(subs))for(const a of (x.anexos||[]))used.add(a.id);for(const a of list)if(!used.has(a.id))ARQ.del(a)},12000)}
+function axGc(list){setTimeout(()=>{const used=new Set();for(const x of tasks.concat(subs,typeof certs!=='undefined'?certs:[]))for(const a of (x.anexos||[]))used.add(a.id);for(const a of list)if(!used.has(a.id))ARQ.del(a)},12000)}
 async function axImg(file,max,q){
  const src=URL.createObjectURL(file);try{
  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
@@ -2378,6 +2447,70 @@ $('axv').addEventListener('click',e=>{if(e.target.id==='axv'||e.target.id==='axv
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('axv').hidden){e.stopImmediatePropagation();axClose()}},true);
 const tAx=axMake('tAx'),mAx=axMake('mAx');
 const axBadge=x=>{const n=(x.anexos||[]).length+(x.links||[]).length;return n?`<span class="axc" title="${n} ${n===1?'anexo':'anexos'}">${AXI.clip}${n}</span>`:''};
+
+/* ---------- certificados / horas complementares ---------- */
+const CKEY='painel-cert-v1';
+const CATS=[['curso','Curso','#4fb3d9'],['evento','Palestra ou evento','#f4729b'],['monitoria','Monitoria','#8c7ae6'],['extensao','Projeto ou extensão','#6fcf97'],['pesquisa','Iniciação científica','#4a6fa5'],['voluntario','Voluntariado','#ff9a76'],['estagio','Estágio','#f7c548'],['outro','Outro','#9aa5a2']];
+const CAT=Object.fromEntries(CATS.map(c=>[c[0],c]));
+let certs=[],certPath=null,cfEdit=null,crF='',lastCert=null,metaEd=false;
+const cAx=axMake('cAx');
+$('cCat').innerHTML=CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+function localCerts(){try{localStorage.setItem(CKEY,JSON.stringify(certs))}catch{}}
+function refreshCerts(){if(page==='Certificados')renderView()}
+async function putCert(c){const i=certs.findIndex(x=>x.id===c.id);if(i<0)certs.push(c);else certs[i]=c;refreshCerts();
+ if(mode==='db'&&certPath){try{await db.doc(certPath+'/'+c.id).set(c)}catch{toast('Não consegui salvar o certificado agora. Tente de novo.')}}else localCerts()}
+async function delCert(id){const c=certs.find(x=>x.id===id);if(!c)return;certs=certs.filter(x=>x.id!==id);lastCert=c;refreshCerts();
+ toast('Certificado excluído.','Desfazer',()=>putCert(lastCert));if(c.anexos&&c.anexos.length)axGc(c.anexos);
+ if(mode==='db'&&certPath){try{await db.doc(certPath+'/'+id).delete()}catch{toast('Não consegui excluir agora. Tente de novo.')}}else localCerts()}
+const hrs=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const metaH=()=>cfg&&cfg.horasMeta>0?cfg.horasMeta:100;
+function openCert(c){
+ cfEdit=c||null;$('cfH').textContent=c?'Editar certificado':'Novo certificado';$('cfOk').textContent=c?'Salvar':'Adicionar';$('cfDel').hidden=!c;$('cfErr').textContent='';
+ $('cTitI').value=c?c.titulo:'';$('cInst').value=c?c.inst||'':'';$('cCat').value=c&&CAT[c.cat]?c.cat:(crF||'curso');$('cHrs').value=c?hrs(c.horas):'';$('cData').value=c?c.data||'':iso(day0(new Date()));$('cObs').value=c?c.obs||'':'';$('cEnt').checked=!!(c&&c.entregue);
+ cAx.set(c&&c.anexos,c&&c.links);$('cfm').hidden=false;if(innerWidth>860)$('cTitI').focus()}
+const closeCf=()=>{cAx.abort();$('cfm').hidden=true};
+$('cfCancel').onclick=closeCf;
+$('cfm').addEventListener('keydown',e=>{if(e.key==='Escape')closeCf()});
+$('cfDel').onclick=()=>{const id=cfEdit&&cfEdit.id;cAx.commit();$('cfm').hidden=true;if(id)delCert(id)};
+$('cff').addEventListener('submit',e=>{e.preventDefault();
+ const titulo=$('cTitI').value.trim(),h=parseFloat(String($('cHrs').value).replace(',','.'));
+ if(!titulo){$('cfErr').textContent='Escreva o nome do certificado.';return}
+ if(!(h>0&&h<=500)){$('cfErr').textContent='Coloque quantas horas vale (entre 0,5 e 500).';return}
+ if(cAx.busy){$('cfErr').textContent='Espere terminar de enviar os arquivos.';return}
+ const o=cfEdit||{};
+ putCert({id:o.id||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),titulo,inst:$('cInst').value.trim(),cat:$('cCat').value,horas:Math.round(h*10)/10,data:$('cData').value||'',obs:$('cObs').value.trim(),entregue:$('cEnt').checked,anexos:cAx.files,links:cAx.links,criado:o.criado||Date.now()});
+ cAx.commit();$('cfm').hidden=true});
+function renderCerts(v,today){
+ const meta=metaH(),tot=certs.reduce((a,c)=>a+(+c.horas||0),0),pct=Math.min(100,Math.round(tot/meta*100)),falta=Math.max(0,meta-tot),ent=certs.filter(c=>c.entregue).reduce((a,c)=>a+(+c.horas||0),0);
+ const R=52,C=2*Math.PI*R;
+ const porCat=CATS.map(([k,n,cor])=>({k,n,cor,h:certs.filter(c=>c.cat===k).reduce((a,c)=>a+(+c.horas||0),0)})).filter(x=>x.h>0).sort((a,b)=>b.h-a.h);
+ const lst=certs.filter(c=>!crF||c.cat===crF).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||b.criado-a.criado);
+ const card=c=>{const k=CAT[c.cat]||CAT.outro,img=(c.anexos||[]).find(a=>a.tipo==='img'),pdf=(c.anexos||[]).find(a=>a.tipo==='pdf'),d=c.data&&pd(c.data);
+  return `<article class="crc" style="--c:${k[2]}" data-cr="${esc(c.id)}" role="button" tabindex="0" aria-label="${esc(c.titulo)}, ${hrs(c.horas)} horas">
+  <div class="crth">${img&&img.th?`<img src="${esc(img.th)}" alt="">`:`<span>${pdf?AXI.pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS.cert+'</svg>'}</span>`}<b class="crh">${hrs(c.horas)} h</b></div>
+  <div class="crb"><small class="crk"><i></i>${esc(k[1])}</small><b>${esc(c.titulo)}</b><small>${[c.inst?esc(c.inst):'',d?d.getDate()+' '+MO[d.getMonth()].slice(0,3)+' '+d.getFullYear():''].filter(Boolean).join(' · ')}</small>
+  <div class="crf">${c.entregue?'<span class="crok">Entregue</span>':'<span class="crpd">Falta entregar</span>'}${axBadge(c)}</div></div></article>`};
+ v.innerHTML=`<div class="crw">
+ <div class="hc crp">
+  <div class="crring ${pct>=100?'ok':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="${R}"/><circle class="val" cx="60" cy="60" r="${R}" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pct/100)}"/></svg><div><b>${pct}%</b><small>da meta</small></div></div>
+  <div class="crtx">
+   <p class="crbig"><b>${hrs(tot)} h</b> de ${hrs(meta)} h</p>
+   <p class="crmsg">${tot>=meta?'Meta de horas complementares atingida!':'Faltam <b>'+hrs(falta)+' h</b> para completar.'}${certs.length&&ent<tot?` <span>${hrs(ent)} h já entregues na faculdade.</span>`:''}</p>
+   ${metaEd?`<form class="crme" id="crMeta"><label for="crMetaI">Meta de horas</label><input id="crMetaI" type="number" min="1" max="1000" inputmode="numeric" value="${meta}"><button class="pri">Salvar</button><button type="button" class="ghost" data-crm="0">Cancelar</button></form>`:`<button class="crmb" data-crm="1">${IC_EDIT}Meta: ${hrs(meta)} h</button>`}
+  </div>
+  ${porCat.length?`<div class="crcats">${porCat.map(x=>`<div class="crcat" style="--c:${x.cor}"><span><i></i>${esc(x.n)}</span><b>${hrs(x.h)} h</b><div class="crbar"><i style="width:${Math.min(100,x.h/Math.max(tot,meta)*100)}%"></i></div></div>`).join('')}</div>`:''}
+ </div>
+ <div class="shd"><h4 class="sec">Meus certificados <small>${lst.length}</small></h4><div class="crsh"><select class="sel" id="crF" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>${CATS.map(([k,n])=>`<option value="${k}"${k===crF?' selected':''}>${n}</option>`).join('')}</select><button class="add crnew" data-crn="1">+ Novo certificado</button></div></div>
+ ${lst.length?`<div class="crl">${lst.map(card).join('')}</div>`:`<div class="emptyb">${AVE()}<p>${crF?'Nenhum certificado nessa categoria.':'Guarde aqui seus certificados de cursos, palestras e atividades. O app soma as horas para você.'}</p>${crF?'':'<button class="add" data-crn="1">Adicionar o primeiro</button>'}</div>`}
+ </div>`;
+}
+$('view').addEventListener('click',e=>{if(page!=='Certificados')return;
+ const c=e.target.closest('[data-cr]');if(c){openCert(certs.find(x=>x.id===c.dataset.cr));return}
+ if(e.target.closest('[data-crn]')){openCert(null);return}
+ const m=e.target.closest('[data-crm]');if(m){metaEd=m.dataset.crm==='1';renderView();if(metaEd)setTimeout(()=>$('crMetaI')?.select(),30);return}});
+$('view').addEventListener('keydown',e=>{if(page!=='Certificados')return;const c=e.target.closest('[data-cr]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+$('view').addEventListener('change',e=>{if(e.target.id==='crF'){crF=e.target.value;renderView()}});
+$('view').addEventListener('submit',e=>{if(e.target.id!=='crMeta')return;e.preventDefault();const n=parseInt($('crMetaI').value,10);if(!(n>=1&&n<=1000)){toast('Coloque uma meta entre 1 e 1000 horas.');return}metaEd=false;save({...cfg,horasMeta:n});renderView()});
 
 function openTask(t,data,tipo){
  tmEdit=t||null;tmTipo=t?t.tipo:(tipo||'atividade');tmSt=t?t.status:'afazer';tmCor=t&&okCor(t.cor)?t.cor:'';tmEt=t?etOk(t).map(e=>({t:e.t,ok:!!e.ok})):[];$('tEtIn').value='';$('tFazer').value=t&&t.fazer||'';
@@ -2674,7 +2807,7 @@ function renderCal(v,today){
 /* ---------- carregar ---------- */
 function useLocal(){
  if(mode==='db')return;
- let c=null;try{c=JSON.parse(localStorage.getItem(KEY)||'null');subs=JSON.parse(localStorage.getItem(SKEY)||'[]');tasks=JSON.parse(localStorage.getItem(TKEY)||'[]');faltas=JSON.parse(localStorage.getItem(FKEY)||'[]')}catch{}
+ let c=null;try{c=JSON.parse(localStorage.getItem(KEY)||'null');subs=JSON.parse(localStorage.getItem(SKEY)||'[]');tasks=JSON.parse(localStorage.getItem(TKEY)||'[]');faltas=JSON.parse(localStorage.getItem(FKEY)||'[]');certs=JSON.parse(localStorage.getItem(CKEY)||'[]')}catch{}
  refreshTasks();
  refreshSubs();
  if(c){cfg=c;applyCfg();$('ob').hidden=true}else openCfg(false);
@@ -2692,6 +2825,8 @@ async function boot(){
   subPath='data/users/'+id+'/lists/materias';
   taskPath='data/users/'+id+'/lists/tarefas';
   faltaPath='data/users/'+id+'/lists/faltas';
+  certPath='data/users/'+id+'/lists/certificados';
+  db.collection(certPath).onSnapshot(snap=>{certs=snap.docs.map(d=>d.data()).filter(c=>c&&c.id&&c.titulo);refreshCerts()},()=>{});
   db.collection(faltaPath).onSnapshot(snap=>{faltas=snap.docs.map(d=>d.data()).filter(f=>f&&f.id&&f.data);refreshTasks()},()=>{});
   db.collection(taskPath).onSnapshot(snap=>{tasks=snap.docs.map(d=>d.data()).filter(t=>t&&t.id&&t.titulo&&t.data);refreshTasks()},()=>{});
   db.collection(subPath).onSnapshot(snap=>{subs=snap.docs.map(d=>d.data()).filter(m=>m&&m.id&&m.nome);refreshSubs()},()=>{});
@@ -2726,13 +2861,13 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  new IntersectionObserver(([en])=>{const show=!en.isIntersecting;if(show){const ar=ART[document.documentElement.dataset.tema],h=document.querySelector('.hello h1');mh.innerHTML=`<span class="mha">${ar?`<img src="${ar[1]}" alt="">`:AVE()}</span><b>${esc(h?h.textContent:'')}</b><em>${esc(page==='Cronograma'?'Início':page)}</em>`}mh.classList.toggle('on',show)},{threshold:0,rootMargin:'-40px 0px 0px 0px'}).observe(bn);
  mh.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))})();
 $('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;if(!b.dataset.bp){app.classList.add('open');return}if(b.dataset.bp===page&&!app.classList.contains('open')){window.scrollTo({top:0,behavior:'smooth'});return}page=b.dataset.bp;app.classList.remove('open');for(const x of $('bnav').querySelectorAll('[data-bp]'))x.toggleAttribute('aria-current',x===b);requestAnimationFrame(()=>setTimeout(()=>{renderNav();renderView();window.scrollTo({top:0})},0))});
-$('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page==='Faltas')openFalta(null,td);else if(page==='Matérias')openSub(null);else openTask(null,page==='Calendário'?iso(cs):'')});
+$('fab').addEventListener('click',()=>{const td=iso(day0(new Date()));if(page==='Certificados'){openCert(null);return}if(page==='Faltas')openFalta(null,td);else if(page==='Matérias')openSub(null);else openTask(null,page==='Calendário'?iso(cs):'')});
 (()=>{const b=$('infoBtn');if(!b)return;const set=on=>{app.classList.toggle('infoOn',on);b.setAttribute('aria-expanded',on)};
  b.addEventListener('click',e=>{e.stopPropagation();set(!app.classList.contains('infoOn'))});
  document.addEventListener('click',e=>{if(app.classList.contains('infoOn')&&!e.target.closest('.info'))set(false)});
  addEventListener('scroll',()=>{if(app.classList.contains('infoOn'))set(false)},{passive:true});})();
 /* ---- celular: arrastar para fechar e botão voltar do Android ---- */
-(()=>{const OBS=['tm','cm','fm','sm','ob'].map(id=>$(id)).filter(Boolean);
+(()=>{const OBS=['tm','cm','fm','sm','cfm','ob'].map(id=>$(id)).filter(Boolean);
  const esc=el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  const openOb=()=>OBS.find(o=>!o.hidden);
  const fechar=()=>{

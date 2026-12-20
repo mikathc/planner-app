@@ -186,7 +186,9 @@ BOOT = r'''async function boot(){
   taskPath='users/'+id+'/tarefas';
   faltaPath='users/'+id+'/faltas';
   arqPath='users/'+id+'/arquivos';
+  certPath='users/'+id+'/certificados';
   const err=()=>toast('Sem conexão com a sua conta agora. As mudanças sincronizam quando voltar a internet.');
+  unsub.push(db.collection(certPath).onSnapshot(snap=>{certs=snap.docs.map(d=>d.data()).filter(c=>c&&c.id&&c.titulo);refreshCerts()},err));
   unsub.push(db.collection(faltaPath).onSnapshot(snap=>{faltas=snap.docs.map(d=>d.data()).filter(f=>f&&f.id&&f.data);refreshTasks()},err));
   unsub.push(db.collection(taskPath).onSnapshot(snap=>{tasks=snap.docs.map(d=>d.data()).filter(t=>t&&t.id&&t.titulo&&t.data);refreshTasks()},err));
   unsub.push(db.collection(subPath).onSnapshot(snap=>{subs=snap.docs.map(d=>d.data()).filter(m=>m&&m.id&&m.nome);refreshSubs()},err));
