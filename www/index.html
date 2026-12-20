@@ -1336,6 +1336,8 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .qac:empty{display:none}
 #tm .qa{padding:10px 12px;margin-bottom:10px}
 #tm .qa label{margin-bottom:6px}
+#tm .tpc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-right:-4px}#tm .tpc::-webkit-scrollbar{display:none}#tm .tpc button{flex:none}
+#tm .tpc button[data-v=prova][aria-checked=true]{background:#c0392b;border-color:#c0392b;color:#fff}
 #tm .row2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
 #tm .row2>div{min-width:0}#tm .row2 select,#tm .row2 input{width:100%;min-width:0}
 
@@ -1653,10 +1655,10 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
   <fieldset>
    <label for="tTit">O que precisa fazer?</label>
    <input id="tTit" maxlength="80" placeholder="Ex.: Lista 3 de Cálculo">
-   <div class="row2">
-    <div><label for="tSub">Matéria</label><select id="tSub"></select></div>
-    <div><label for="tTipo">Tipo</label><select id="tTipo"></select></div>
-   </div>
+   <label for="tSub">Matéria</label>
+   <select id="tSub"></select>
+   <label id="tTipoL">Tipo</label>
+   <div class="chips tpc" id="tTipo" role="radiogroup" aria-labelledby="tTipoL"></div>
    <div class="row2">
     <div><label for="tData">Prazo</label><input id="tData" type="date"></div>
     <div><label for="tHora">Horário <em>(opcional)</em></label><input id="tHora" type="time"></div>
@@ -2469,7 +2471,7 @@ function confete(el,big){
 let tmEdit=null,tmTipo='atividade',tmSt='afazer',tmCor='',tmEt=[];
 const etOk=t=>Array.isArray(t.etapas)?t.etapas.filter(e=>e&&typeof e.t==='string'):[];
 function paintTm(){
- if(!$('tTipo').options.length)$('tTipo').innerHTML=TIPOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('tTipo').value=tmTipo;
+ $('tTipo').innerHTML=TIPOS.map(([k,n])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===tmTipo}">${n}</button>`).join('');
  $('tSt').value=tmSt;$('tPrio').setAttribute('aria-pressed',tmPrio);
  paintCor('tCor',tmCor,$('tSub').value);{const m=subOf($('tSub').value);$('tCorD').style.background=tmCor||(m&&okCor(m.cor)?m.cor:'#9aa5a2')}
  maisN();
@@ -2643,7 +2645,7 @@ function openTask(t,data,tipo){
  $('tmH').textContent=t?'Editar tarefa':'Nova tarefa';$('tmOk').textContent=t?'Salvar':'Adicionar';$('tmErr').textContent='';
  tAx.set(t&&t.anexos,t&&t.links);$('tCorP').hidden=true;$('tCorB').setAttribute('aria-expanded','false');maisSet(!!t&&!!(t.fazer||t.status!=='afazer'||t.prio||t.rep||etOk(t).length||okCor(t.cor)||(t.anexos||[]).length||(t.links||[]).length||t.obs));$('tQ').value='';$('tQA').hidden=!!t;quickApply();paintTm();$('tm').hidden=false;if(innerWidth>860)(t?$('tTit'):$('tQ')).focus();
 }
-$('tTipo').addEventListener('change',()=>{tmTipo=$('tTipo').value;paintTm()});
+$('tTipo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tmTipo=b.dataset.v;paintTm()}});
 function maisN(){const n=[$('tFazer').value,tmSt!=='afazer',tmPrio,$('tRep').value,tmEt.length,tmCor,tAx.files.length+tAx.links.length,$('tObs').value.trim()].filter(Boolean).length;$('tMaisN').textContent=n?n+(n===1?' preenchido':' preenchidos'):''}
 const maisSet=on=>{$('tMais').hidden=!on;$('tMaisB').setAttribute('aria-expanded',on)};
 $('tMaisB').onclick=()=>{const on=$('tMais').hidden;maisSet(on);if(on)setTimeout(()=>$('tMaisB').scrollIntoView({block:'start',behavior:'smooth'}),30)};
@@ -3218,7 +3220,7 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797747808';
+<script>const APPV='1797747965';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
