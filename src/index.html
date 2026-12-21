@@ -1492,6 +1492,18 @@ html[data-min="1"] .home{grid-template-columns:1fr!important}
 .hauc li>b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hauc li>small{color:var(--mute);font-size:12px;white-space:nowrap}
 .hauc .afl{font-size:11.5px;padding:2px 8px}
+
+/* ---- relógio no banner (só celular) ---- */
+.mclk{display:none}
+@media(max-width:760px) and (hover:none) and (pointer:coarse){
+ .mclk{display:flex;flex-direction:column;align-items:flex-end;position:absolute;right:10px;bottom:10px;z-index:4;padding:5px 10px;border-radius:14px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line2);box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.05;pointer-events:none}
+ .mclk b{font:700 18px var(--fb);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+ .mclk small{font-size:11px;color:var(--mute);margin-top:2px}
+ .mclk[data-e="digital"] b{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc)}
+ .mclk[data-e="classico"] b{font-family:var(--ft);font-weight:600}
+ .hc.rel{display:none!important}
+ html[data-min="1"] .mclk{display:none}
+}
 </style>
 </head>
 <body>
@@ -1561,7 +1573,7 @@ html[data-min="1"] .home{grid-template-columns:1fr!important}
  <main>
   <button id="tog" aria-label="Mostrar ou esconder o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="tx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
-  <section class="banner"><div class="bsp" aria-hidden="true"></div><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
+  <section class="banner"><div class="bsp" aria-hidden="true"></div><div class="mclk" id="mclk" aria-hidden="true"><b id="mclkT"></b><small id="mclkD"></small></div><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
    <svg viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax meet" style="overflow:visible" aria-hidden="true">
     <g class="sky" aria-hidden="true">
      <g class="sk sk-m"><circle class="sg" cx="380" cy="52" r="36"/><circle class="sc" cx="380" cy="52" r="21"/><g class="sr" stroke-width="3" stroke-linecap="round"><path d="M380 19v-9M380 85v9M347 52h-9M413 52h9M357 29l-6-6M403 75l6 6M357 75l-6 6M403 29l6-6"/></g></g>
@@ -2040,7 +2052,9 @@ function relCard(today,op){
 $('view').addEventListener('click',e=>{const b=e.target.closest('[data-rlo],[data-rl]');if(!b)return;
  if(b.dataset.rlo!=null){relOpt=!relOpt;renderView();return}
  const o=relCfg(),k=b.dataset.rl;o[k]=k==='s'?b.dataset.v==='1':b.dataset.v;setCfg({relogio:o});renderView()});
-setInterval(()=>{if(document.getElementById('rlT')&&!document.hidden)relTick()},1000);
+function mclkTick(){const t=document.getElementById('mclkT');if(!t||!t.offsetParent)return;const n=new Date(),o=relCfg();let h=n.getHours(),ap='';if(o.f==='12'){ap=h<12?' AM':' PM';h=h%12||12}
+ t.textContent=(o.f==='12'?h:p2(h))+':'+p2(n.getMinutes())+(o.s?':'+p2(n.getSeconds()):'')+ap;document.getElementById('mclkD').textContent=WS[n.getDay()].toLowerCase()+', '+n.getDate()+' '+MO[n.getMonth()].slice(0,3);document.getElementById('mclk').dataset.e=o.e}
+setInterval(()=>{if(document.hidden)return;if(document.getElementById('rlT'))relTick();mclkTick()},1000);setTimeout(mclkTick,300);
 
 /* ---------- Insights ---------- */
 const INW={prova:5,apresentacao:4,trabalho:3,atividade:2,leitura:1,outro:1},INM={prova:180,apresentacao:120,trabalho:150,atividade:60,leitura:45,outro:45};
@@ -3243,7 +3257,7 @@ function falas(){
  return out;
 }
 function posFala(){
- const f=$('fala');if(f.hidden)return;
+ const f=$('fala');if(f.hidden)return;f.style.removeProperty('max-width');
  const bn=document.querySelector('.banner'),ctm=bsvg.getScreenCTM();if(!ctm)return;
  const br=bn.getBoundingClientRect(),P=(x,y)=>({x:ctm.a*x+ctm.e-br.left,y:ctm.d*y+ctm.f-br.top});
  let Rt=P(668,112),Lf=P(548,112);const w=f.offsetWidth,h=f.offsetHeight;
@@ -3253,8 +3267,9 @@ function posFala(){
  let side='r',x=Rt.x+12,y=Rt.y-h/2;
  if(x+w>br.width-8){side='l';x=Lf.x-12-w;y=Lf.y-h/2}
  if(side==='r'&&x+w>iLeft&&y<iBot+6)y=iBot+6;
+ if(side==='l'&&x<8){const av=Math.floor(Lf.x-12-8);if(av>=104){f.style.setProperty('max-width',av+'px','important');const w2=f.offsetWidth,h2=f.offsetHeight;x=Lf.x-12-w2;y=Lf.y-h2/2}}
  if(side==='l'&&x<hRight+8&&y<hBot+6)y=hBot+6;
- if(side==='l'&&x<8){const T=P(605,40);side='t';x=Math.max(8,Math.min(T.x-w/2,br.width-8-w));y=Math.max(T.y-h-12,hBot+6);f.style.setProperty('--tx',Math.max(16,Math.min(w-16,T.x-x))+'px')}
+ if(side==='l'&&x<4){const T=P(605,40);side='t';x=Math.max(8,Math.min(T.x-w/2,br.width-8-w));y=Math.max(T.y-h-12,hBot+6);f.style.setProperty('--tx',Math.max(16,Math.min(w-16,T.x-x))+'px')}
  y=Math.max(6,Math.min(y,br.height-h-8));
  const ay=(side==='r'?Rt.y:Lf.y)-y;
  f.className='fala '+side;f.style.left=x+'px';f.style.top=y+'px';f.style.setProperty('--ty',Math.max(14,Math.min(h-14,ay))+'px');
