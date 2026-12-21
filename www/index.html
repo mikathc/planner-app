@@ -1418,7 +1418,7 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .rlp>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.rlp span{font-size:13px;color:var(--mute)}
 .rsg{display:flex;gap:4px;flex-wrap:wrap}.rsg button{border:1px solid var(--line2);background:var(--card);color:var(--txt);border-radius:999px;padding:5px 11px;font:600 12.5px var(--fb);cursor:pointer}
 .rsg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
-.cdh{margin-top:16px}
+.hc.rel{padding-top:16px;padding-bottom:16px}.hc.rel .rlw{align-items:center}
 .cdl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .cdl li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--sf);cursor:pointer}
 .cdl li.cdf{cursor:default}
@@ -1428,7 +1428,7 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .cdn.hot{background:color-mix(in srgb,#e5484d 16%,var(--card));color:#c62f35}
 .cdb{display:block;height:5px;border-radius:9px;background:color-mix(in srgb,var(--acc) 14%,transparent);margin-top:6px;overflow:hidden}.cdb i{display:block;height:100%;background:var(--acc);border-radius:9px}
 /* ---- modo minimalista ---- */
-html[data-min="1"] .bsp,html[data-min="1"] #fala,html[data-min="1"] .banner .pb,html[data-min="1"] .banner .wsb,html[data-min="1"] .banner>svg,html[data-min="1"] .banner .sky,html[data-min="1"] .banner .stars,html[data-min="1"] .hello p,html[data-min="1"] .foco,html[data-min="1"] #cst,html[data-min="1"] .phase,html[data-min="1"] .hc.rel,html[data-min="1"] .hc.hAul,html[data-min="1"] .hc.hFal,html[data-min="1"] .hc.wk,html[data-min="1"] .qadd .qai{display:none!important}
+html[data-min="1"] .bsp,html[data-min="1"] #fala,html[data-min="1"] .banner .pb,html[data-min="1"] .banner .wsb,html[data-min="1"] .banner>svg,html[data-min="1"] .banner .sky,html[data-min="1"] .banner .stars,html[data-min="1"] .hello p,html[data-min="1"] .foco,html[data-min="1"] #cst,html[data-min="1"] .phase,html[data-min="1"] .hc.rel,html[data-min="1"] .hc.cdc,html[data-min="1"] .hc.hAul,html[data-min="1"] .hc.hFal,html[data-min="1"] .hc.wk,html[data-min="1"] .qadd .qai{display:none!important}
 html[data-min="1"] .banner{height:124px!important;min-height:0!important;padding-bottom:0!important}
 @media(max-width:760px) and (hover:none) and (pointer:coarse){html[data-min="1"] .banner{height:auto!important;padding-bottom:22px!important}}
 html[data-min="1"] .home{grid-template-columns:1fr!important}
@@ -2145,7 +2145,8 @@ function relCard(today,op){
  return `<div class="hc rel" data-e="${o.e}"><div class="rlw"><div><div class="rlt" id="rlT" aria-live="off">${relFmt(n)}</div><p class="rld" id="rlD">${cap(WD[n.getDay()])}, ${n.getDate()} de ${MO[n.getMonth()]}</p></div>
   <button type="button" class="rlo" data-rlo aria-expanded="${relOpt}" aria-label="Personalizar relógio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></div>
   ${relOpt?`<div class="rlp"><div><span>Formato</span><div class="rsg">${seg('f','24','24h')}${seg('f','12','12h')}</div></div><div><span>Segundos</span><div class="rsg">${seg('s','0','Não')}${seg('s','1','Sim')}</div></div><div><span>Estilo</span><div class="rsg">${seg('e','moderno','Moderno')}${seg('e','digital','Digital')}${seg('e','classico','Clássico')}</div></div></div>`:''}
-  <div class="hh cdh"><h4>Contagem regressiva</h4></div>
+  </div>
+  <div class="hc cdc"><div class="hh"><h4>Contagem regressiva</h4></div>
   ${rows.length||fe?`<ul class="cdl">${rows.join('')}${fe}</ul>`:'<p class="hnone">Nenhuma prova marcada. Cadastre provas como tarefa do tipo Prova.</p>'}</div>`}
 $('view').addEventListener('click',e=>{const b=e.target.closest('[data-rlo],[data-rl]');if(!b)return;
  if(b.dataset.rlo!=null){relOpt=!relOpt;renderView();return}
@@ -3469,7 +3470,7 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797822352';
+<script>const APPV='1797823015';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
