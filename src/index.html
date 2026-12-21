@@ -1425,7 +1425,7 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .cdn.hot{background:color-mix(in srgb,#e5484d 16%,var(--card));color:#c62f35}
 .cdb{display:block;height:5px;border-radius:9px;background:color-mix(in srgb,var(--acc) 14%,transparent);margin-top:6px;overflow:hidden}.cdb i{display:block;height:100%;background:var(--acc);border-radius:9px}
 /* ---- modo minimalista ---- */
-html[data-min="1"] .bsp,html[data-min="1"] #fala,html[data-min="1"] .banner .pb,html[data-min="1"] .banner .wsb,html[data-min="1"] .banner>svg,html[data-min="1"] .banner .sky,html[data-min="1"] .banner .stars,html[data-min="1"] .hello p,html[data-min="1"] .foco,html[data-min="1"] #cst,html[data-min="1"] .phase,html[data-min="1"] .hc.rel,html[data-min="1"] .hc.cdc,html[data-min="1"] .hc.hAul,html[data-min="1"] .hc.hFal,html[data-min="1"] .hc.wk,html[data-min="1"] .qadd .qai{display:none!important}
+html[data-min="1"] .bsp,html[data-min="1"] #fala,html[data-min="1"] .banner .pb,html[data-min="1"] .banner .wsb,html[data-min="1"] .banner>svg,html[data-min="1"] .banner .sky,html[data-min="1"] .banner .stars,html[data-min="1"] .hello p,html[data-min="1"] .foco,html[data-min="1"] #cst,html[data-min="1"] .phase,html[data-min="1"] .hc.rel,html[data-min="1"] .hc.cdc,html[data-min="1"] .haul,html[data-min="1"] .hc.hFal,html[data-min="1"] .hc.wk,html[data-min="1"] .qadd .qai{display:none!important}
 html[data-min="1"] .banner{height:124px!important;min-height:0!important;padding-bottom:0!important}
 @media(max-width:760px) and (hover:none) and (pointer:coarse){html[data-min="1"] .banner{height:auto!important;padding-bottom:22px!important}}
 html[data-min="1"] .home{grid-template-columns:1fr!important}
@@ -1482,6 +1482,16 @@ html[data-min="1"] .home{grid-template-columns:1fr!important}
 .nav2 button{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px!important;font-size:11.5px;font-weight:600;text-align:center;min-height:0;line-height:1.15}
 .nav2 button>svg{width:30px;height:30px;padding:7px}
 .nav2 kbd{display:none}
+
+/* ---- aulas dentro de Para hoje ---- */
+.hsub{margin:2px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.haul{margin-bottom:6px}.haul .hsub:last-child{margin-top:14px}
+.hauc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hauc li{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 8px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);font-size:14px;min-width:0}
+.hauc li>i{width:4px;align-self:stretch;border-radius:4px;background:var(--c);flex:none}
+.hauc li>b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hauc li>small{color:var(--mute);font-size:12px;white-space:nowrap}
+.hauc .afl{font-size:11.5px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -2106,7 +2116,7 @@ function renderHome(v,today){
  const tk=iso(today),op=tasks.filter(t=>t.status!=='feito'),r=perRange();
  const late=op.filter(t=>t.data<tk).sort(byDue),hj=tasks.filter(t=>t.data===tk||(t.fazer===tk&&t.data>=tk)).sort(byDue);
  const rp=op.filter(t=>t.fazer&&t.fazer<tk&&t.data>tk);const lst=late.concat(hj.filter(t=>!late.includes(t)),rp).sort((a,b)=>(a.status==='feito')-(b.status==='feito')||(b.prio?1:0)-(a.prio?1:0)),feitas=lst.filter(t=>t.status==='feito').length;
- const lim=iso(addD(today,7)),prox=op.filter(t=>t.data>tk&&t.data<=lim&&t.fazer!==tk).sort(byDue);
+ const cdIds=new Set(op.filter(t=>(t.tipo==='prova'||t.tipo==='apresentacao')&&t.data>=tk).sort(byDue).slice(0,2).map(t=>t.id)),lim=iso(addD(today,7)),prox0=op.filter(t=>t.data>tk&&t.data<=lim&&t.fazer!==tk).sort(byDue),prox=prox0.filter(t=>!cdIds.has(t.id));
  const hi=t=>{const m=subOf(t.subj),lt=t.status!=='feito'&&t.data<tk;return `<li class="hi ${t.status==='feito'?'feito':''}" style="--c:${colorOf(t)}"><button class="ck" data-ck="${esc(t.id)}" aria-pressed="${t.status==='feito'}" aria-label="${t.status==='feito'?'Desmarcar':'Marcar como feita'}: ${esc(t.titulo)}"><i>${IC_OK}</i></button><div class="hb" data-ed="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.titulo)}${axBadge(t)}</b><small>${m?`<span class="hdot"></span>${esc(m.nome)}`:'Sem matéria'}${lt?' · <em class="hlate">atrasada</em>':t.fazer&&t.fazer<tk&&t.data>tk&&t.status!=='feito'?' · <em class="hlate">planejada e não feita</em>':t.data!==tk?' · <em>planejada para hoje</em>':''}</small></div></li>`};
  const pi=t=>{const d=pd(t.data),m=subOf(t.subj),n=diff(today,d);return `<li class="pi" style="--c:${colorOf(t)}" data-ed="${esc(t.id)}" role="button" tabindex="0"><span class="pdt"><small>${WS[d.getDay()]}</small><b>${p2(d.getDate())}</b></span><div><b>${esc(t.titulo)}</b><small>${m?esc(m.nome)+' · ':''}${n===1?'amanhã':'em '+n+' dias'}${TIPO[t.tipo]?' · '+esc(TIPO[t.tipo]):''}</small></div></li>`};
  const fer=feriados(today.getFullYear())[tk],sa=semAula().includes(tk),fora=r&&(tk<iso(r[0])||tk>iso(r[1]));
@@ -2123,26 +2133,24 @@ function renderHome(v,today){
    <div class="wks"><span><b>${sem.length}</b> ${sem.length===1?'entrega':'entregas'}</span><span><b>${pv}</b> ${pv===1?'prova ou apresentação':'provas ou apresentações'}</span>${late.length?`<span class="lt"><b>${late.length}</b> ${late.length===1?'atrasada':'atrasadas'}</span>`:''}</div>
    ${dias.length?`<div class="wkg">${dias.join('')}</div>`:'<p class="hnone">Nada vencendo nos próximos 7 dias. Semana tranquila!</p>'}</div>`}
  const rc=relCard(today,op),iw=insWeeks(today,3).findIndex(w=>w.lv==='alta'),ip=insPrior(today)[0];let ia='';
- if(iw>=0||ip){const w=iw>=0?insWeeks(today,3)[iw]:null;ia=`<div class="hc insa"><span>${insIc(w?'warn':'go')}</span><p>${w?`<b>${iw===0?'Esta semana':iw===1?'A semana que vem':'A semana de '+fmt(w.a)} vai ser pesada</b> · ${w.l.length} ${w.l.length===1?'item':'itens'}${w.pv?', '+w.pv+(w.pv===1?' prova':' provas'):''}. `:''}${ip?`Comece por <b>${esc(ip.t.titulo)}</b>.`:''}</p><button class="hmore" data-go="Insights">Ver insights <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
+ if(iw>=0){const w=iw>=0?insWeeks(today,3)[iw]:null;ia=`<div class="hc insa"><span>${insIc(w?'warn':'go')}</span><p>${w?`<b>${iw===0?'Esta semana':iw===1?'A semana que vem':'A semana de '+fmt(w.a)} vai ser pesada</b> · ${w.l.length} ${w.l.length===1?'item':'itens'}${w.pv?', '+w.pv+(w.pv===1?' prova':' provas'):''}. `:''}${ip?`Comece por <b>${esc(ip.t.titulo)}</b>.`:''}</p><button class="hmore" data-go="Insights">Ver insights <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
  v.innerHTML=`<div class="home">${wk}${ia}
   <div class="hcol">
    <div class="hc">${H('Para hoje',lst.length?feitas+'/'+lst.length:null,`<button class="hadd" data-nt="${tk}" aria-label="Nova tarefa para hoje">+</button>`)}
+    ${aulas.length?`<div class="haul"><p class="hsub">${aulas.length===1?'Aula':'Aulas'} de hoje</p><ul class="hauc">${aulas.map(m=>{const x=statusOf(m);return `<li style="--c:${esc(m.cor)}"><i></i><b>${esc(m.nome)}</b><small>${m.aulasDia||2} aulas</small>${x.l?`<span class="afl ${x.lv}" title="Faltas">${x.n}/${x.l.lim}</span>`:''}</li>`}).join('')}</ul>${lst.length?'<p class="hsub">Tarefas</p>':''}</div>`:''}
     ${lst.length?`<div class="bar"><i style="width:${Math.round(feitas/lst.length*100)}%"></i></div><ul class="hl">${lst.slice(0,6).map(hi).join('')}</ul>${more(lst.length>6?lst.length-6:0,'Ver mais','Tarefas','dia')}`:`<div class="hemp">${AVE()}<p>Nada para hoje. Aproveite!</p></div>`}
    </div>
    <div class="hc">${H('Próximos 7 dias',prox.length||null)}
-    ${prox.length?`<ul class="pl2">${prox.slice(0,6).map(pi).join('')}</ul>`:`<p class="hnone">Nenhuma entrega nos próximos dias.</p>`}
+    ${prox.length?`<ul class="pl2">${prox.slice(0,6).map(pi).join('')}</ul>`:`<p class="hnone">${prox0.length?'Só as provas da contagem regressiva por enquanto.':'Nenhuma entrega nos próximos dias.'}</p>`}
     <button class="hmore" data-go="Tarefas" data-gv="abertas">Ver todas as tarefas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
    </div>
   </div>
   <div class="hcol">
    ${rc}
-   <div class="hc hAul">${H('Aulas de hoje',aulas.length||null)}
-    ${aulas.length?`<ul class="al">${aulas.map(ai).join('')}</ul>`:`<p class="hnone">${aMsg}</p>`}
-   </div>
-   <div class="hc hFal">${H('Faltas')}
+   ${risco.length?`<div class="hc hFal">${H('Faltas')}
     ${risco.length?`<ul class="al">${risco.slice(0,4).map(x=>`<li style="--c:${esc(x.m.cor)}"><span class="abar"></span><div><b>${esc(x.m.nome)}</b><small>${x.lv==='red'?'No limite':'Perto do limite'} · sobra${x.sobra===1?'':'m'} ${Math.max(0,x.sobra)}</small></div><span class="afl ${x.lv}">${x.n}/${x.l.lim}</span></li>`).join('')}</ul>`:`<p class="hnone hok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tudo tranquilo com as faltas.</p>`}
     <button class="hmore" data-go="Faltas">Ir para Faltas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-   </div>
+   </div>`:''}
   </div>
  </div>`;
 }
