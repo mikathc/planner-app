@@ -155,7 +155,7 @@ R('<div id="ob" class="ob" hidden>', LOGIN_HTML + '<div id="ob" class="ob" hidde
 SAIR_BTN = ('<button id="sairBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>'
             '<path d="M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>')
-R('Minimalista</button></nav>', 'Minimalista</button>' + SAIR_BTN + '</nav>')
+R('<button class="modoB" id="modoBtn"></button></nav>', '<button class="modoB" id="modoBtn"></button>' + SAIR_BTN + '</nav>')
 
 # ---------- scripts do Firebase ----------
 R('<script>\n', '<script src="vendor/firebase-app-compat.js"></script>\n'

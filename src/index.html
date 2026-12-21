@@ -1425,7 +1425,6 @@ button,a,label,select,[role=radio],[role=tab]{touch-action:manipulation}
 .cdn.hot{background:color-mix(in srgb,#e5484d 16%,var(--card));color:#c62f35}
 .cdb{display:block;height:5px;border-radius:9px;background:color-mix(in srgb,var(--acc) 14%,transparent);margin-top:6px;overflow:hidden}.cdb i{display:block;height:100%;background:var(--acc);border-radius:9px}
 /* ---- modo minimalista ---- */
-#minBtn[aria-pressed="true"]{color:var(--sideInk);font-weight:700}
 html[data-min="1"] .bsp,html[data-min="1"] #fala,html[data-min="1"] .banner .pb,html[data-min="1"] .banner .wsb,html[data-min="1"] .banner>svg,html[data-min="1"] .banner .sky,html[data-min="1"] .banner .stars,html[data-min="1"] .hello p,html[data-min="1"] .foco,html[data-min="1"] #cst,html[data-min="1"] .phase,html[data-min="1"] .hc.rel,html[data-min="1"] .hc.hAul,html[data-min="1"] .hc.hFal,html[data-min="1"] .hc.wk,html[data-min="1"] .qadd .qai{display:none!important}
 html[data-min="1"] .banner{height:124px!important;min-height:0!important;padding-bottom:0!important}
 @media(max-width:760px) and (hover:none) and (pointer:coarse){html[data-min="1"] .banner{height:auto!important;padding-bottom:22px!important}}
@@ -1475,6 +1474,14 @@ html[data-min="1"] .home{grid-template-columns:1fr!important}
 .hc.insa p{margin:0;flex:1;font-size:14px;line-height:1.4}.hc.insa .hmore{margin:0;flex:none}
 @media(max-width:900px){.insw{grid-template-columns:1fr}.inst{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px) and (hover:none) and (pointer:coarse){.hc.insa{flex-wrap:wrap}.hc.insa .hmore{margin-left:46px}.inch{height:130px;gap:4px}}
+
+/* ---- menu organizado ---- */
+#nav .nlbl:not(:first-child){margin-top:12px}
+#nav button{min-height:40px}
+.nav2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:12px}
+.nav2 button{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px!important;font-size:11.5px;font-weight:600;text-align:center;min-height:0;line-height:1.15}
+.nav2 button>svg{width:30px;height:30px;padding:7px}
+.nav2 kbd{display:none}
 </style>
 </head>
 <body>
@@ -1537,7 +1544,7 @@ html[data-min="1"] .home{grid-template-columns:1fr!important}
    <small id="pInst" class="inst"></small>
   </div>
   <nav id="nav"></nav>
-  <nav class="nav2"><button id="srBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar<kbd>Ctrl K</kbd></button><button id="cfgBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button><button class="modoB" id="modoBtn"></button><button type="button" id="minBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>Minimalista</button></nav>
+  <nav class="nav2"><button id="srBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar<kbd>Ctrl K</kbd></button><button id="cfgBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button><button class="modoB" id="modoBtn"></button></nav>
   <div class="sidepic"><img class="wsav" id="artA" src="img/ws-selfie.webp" alt="Avatar"><span class="ini" id="ini" hidden></span><svg id="sideSvg" viewBox="0 0 200 270" aria-hidden="true"><use class="avu" href="#av-coelho"/><g transform="translate(110 168) rotate(-10)" stroke="#2f2f2f" stroke-width="3" stroke-linejoin="round"><rect width="66" height="46" rx="5" fill="#dfe3e8"/><path d="M-4 46 H70" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="22" r="6" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><use href="#heart" x="6" y="6" width="12" height="11" stroke="none"/><text x="51" y="40" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#5a6b7d" stroke="none" text-anchor="middle">&lt;/&gt;</text></g><path d="M20 254 H190" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/></svg></div>
  </aside>
 
@@ -1992,7 +1999,8 @@ function renderBnav(){const b=$('bnav');if(!b)return;const inMais=!BNAV.some(x=>
  b.innerHTML=BNAV.map(([t,i,l])=>`<button type="button" data-bp="${t}"${(t?t===page:inMais)?' aria-current="page"':''}><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>${t?navBadge(t):''}</span><span class="bl">${l}</span></button>`).join('');
  const f=$('fab');if(f){f.hidden=!['Cronograma','Tarefas','Calendário','Faltas','Matérias','Certificados'].includes(page);f.setAttribute('aria-label',page==='Faltas'?'Registrar falta':page==='Matérias'?'Nova matéria':page==='Certificados'?'Novo certificado':'Nova tarefa')}}
 function renderNav(){renderBnav();
- $('nav').innerHTML=`<p class="nlbl">Menu</p>`+NAV.map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('');
+ const NG=[['Organização',['Cronograma','Tarefas','Calendário']],['Faculdade',['Matérias','Faltas','Certificados']],['Acompanhamento',['Insights']]];
+ $('nav').innerHTML=NG.map(([g,l])=>`<p class="nlbl">${g}</p>`+NAV.filter(([t])=>l.includes(t)).map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('')).join('');
 }
 
 /* ---------- visão geral (cronograma) ---------- */
@@ -2168,7 +2176,7 @@ const IC_MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const IC_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 let modoAtual='claro';
 function applyModo(m){modoAtual=m||'claro';const d=modoAtual==='escuro'||(modoAtual==='auto'&&mqDark.matches);if(d)document.documentElement.dataset.modo='escuro';else delete document.documentElement.dataset.modo;
- const b=$('modoBtn');if(b)b.innerHTML=(d?IC_SUN:IC_MOON)+(d?'Modo claro':'Modo escuro');}
+ const b=$('modoBtn');if(b)b.innerHTML=(d?IC_SUN:IC_MOON)+(d?'Claro':'Escuro');b.setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');}
 mqDark.addEventListener('change',()=>applyModo(modoAtual));
 const ART={amarelo:['img/ws-banner.webp','img/ws-selfie.webp'],rosa:['img/rs-banner2.webp','img/rs-avatar2.webp'],pb:['img/pb-banner5.webp','img/pb-avatar2.webp']};
 function look(tema,av,nome,foto){
@@ -2295,9 +2303,8 @@ $('ob').addEventListener('keydown',e=>{if(e.key==='Escape'&&editing)closeCfg()})
 for(const id of ['fNome','fPainel','fCurso','fInst','fFrase','fUni','fNum','fIni','fFim'])F(id).addEventListener('input',()=>{preview();if(id==='fNome'){picks();paintLook()}});
 $('phNext').onclick=()=>{openCfg(true);if(cfg.num)F('fNum').value=cfg.num+1;F('fIni').value='';F('fFim').value='';step=2;showStep()};
 function applyMin(on,keep){if(on)document.documentElement.dataset.min='1';else delete document.documentElement.dataset.min;if(!keep)try{localStorage.setItem('planner-min',on?'1':'')}catch{}
- const b=$('minBtn');if(b)b.setAttribute('aria-pressed',on);const c=$('fMin');if(c)c.checked=on;if(typeof page!=='undefined'&&page==='Cronograma'&&cfg)renderView()}
+ const c=$('fMin');if(c)c.checked=on;if(typeof page!=='undefined'&&page==='Cronograma'&&cfg)renderView()}
 try{if(localStorage.getItem('planner-min'))document.documentElement.dataset.min='1'}catch{}
-$('minBtn').onclick=()=>{const on=!document.documentElement.dataset.min;applyMin(on);toast(on?'Modo minimalista ligado.':'Modo minimalista desligado.')};
 $('fMin').onchange=e=>applyMin(e.target.checked);
 setTimeout(()=>applyMin(!!document.documentElement.dataset.min,true),0);
 $('cfgBtn').onclick=()=>{openCfg(true);if(innerWidth<=860)app.classList.remove('open')};
