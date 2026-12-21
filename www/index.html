@@ -2247,7 +2247,6 @@ function renderHome(v,today){
  v.innerHTML=`<div class="home">${wk}${ia}
   <div class="hcol">
    <div class="hc">${H('Para hoje',lst.length?feitas+'/'+lst.length:null,`<button class="hadd" data-nt="${tk}" aria-label="Nova tarefa para hoje">+</button>`)}
-    ${qaddHtml('Ex.: lista de cálculo amanhã')}
     ${lst.length?`<div class="bar"><i style="width:${Math.round(feitas/lst.length*100)}%"></i></div><ul class="hl">${lst.slice(0,6).map(hi).join('')}</ul>${more(lst.length>6?lst.length-6:0,'Ver mais','Tarefas','dia')}`:`<div class="hemp">${AVE()}<p>Nada para hoje. Aproveite!</p></div>`}
    </div>
    <div class="hc">${H('Próximos 7 dias',prox.length||null)}
@@ -2617,7 +2616,7 @@ function renderTarefas(v,today){
  else{const op=a.filter(t=>t.status!=='feito').sort(byPrio),fe=a.filter(t=>t.status==='feito').sort((x,y)=>byDue(y,x));
   h+=G('Atrasadas',op.filter(t=>t.data<tk),'red')+G('Hoje',op.filter(t=>t.data===tk),'','hora')+G('Esta semana',op.filter(t=>t.data>tk&&t.data<wk))+G('Próxima semana',op.filter(t=>t.data>=wk&&t.data<nw))+G('Mais pra frente',op.filter(t=>t.data>=nw))+(view==='todas'?G('Feitas',fe,'ok'):'')}
  if(!a.length)h+=`<div class="emptyb">${AVE()}<p>${view==='feitas'?'Nenhuma tarefa feita ainda.':view==='fazendo'?'Nada em andamento agora.':'Nenhuma tarefa aqui. Tudo em dia!'}</p><button class="add" data-nt="${tk}"${tpF?` data-tp="${tpF}"`:''}>+ Nova tarefa</button></div>`;
- v.innerHTML=qaddHtml('Adicionar rápido: prova de cálculo sexta 19h')+h+(trash.length?`<button class="hmore lxb" data-lx>Lixeira (${trash.length})</button>`:'');
+ v.innerHTML=h+(trash.length?`<button class="hmore lxb" data-lx>Lixeira (${trash.length})</button>`:'');
 }
 
 function renderQuadro(v,today,modeSeg){
@@ -3470,7 +3469,7 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797821975';
+<script>const APPV='1797822352';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>

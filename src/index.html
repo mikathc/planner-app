@@ -2126,7 +2126,6 @@ function renderHome(v,today){
  v.innerHTML=`<div class="home">${wk}${ia}
   <div class="hcol">
    <div class="hc">${H('Para hoje',lst.length?feitas+'/'+lst.length:null,`<button class="hadd" data-nt="${tk}" aria-label="Nova tarefa para hoje">+</button>`)}
-    ${qaddHtml('Ex.: lista de cálculo amanhã')}
     ${lst.length?`<div class="bar"><i style="width:${Math.round(feitas/lst.length*100)}%"></i></div><ul class="hl">${lst.slice(0,6).map(hi).join('')}</ul>${more(lst.length>6?lst.length-6:0,'Ver mais','Tarefas','dia')}`:`<div class="hemp">${AVE()}<p>Nada para hoje. Aproveite!</p></div>`}
    </div>
    <div class="hc">${H('Próximos 7 dias',prox.length||null)}
@@ -2496,7 +2495,7 @@ function renderTarefas(v,today){
  else{const op=a.filter(t=>t.status!=='feito').sort(byPrio),fe=a.filter(t=>t.status==='feito').sort((x,y)=>byDue(y,x));
   h+=G('Atrasadas',op.filter(t=>t.data<tk),'red')+G('Hoje',op.filter(t=>t.data===tk),'','hora')+G('Esta semana',op.filter(t=>t.data>tk&&t.data<wk))+G('Próxima semana',op.filter(t=>t.data>=wk&&t.data<nw))+G('Mais pra frente',op.filter(t=>t.data>=nw))+(view==='todas'?G('Feitas',fe,'ok'):'')}
  if(!a.length)h+=`<div class="emptyb">${AVE()}<p>${view==='feitas'?'Nenhuma tarefa feita ainda.':view==='fazendo'?'Nada em andamento agora.':'Nenhuma tarefa aqui. Tudo em dia!'}</p><button class="add" data-nt="${tk}"${tpF?` data-tp="${tpF}"`:''}>+ Nova tarefa</button></div>`;
- v.innerHTML=qaddHtml('Adicionar rápido: prova de cálculo sexta 19h')+h+(trash.length?`<button class="hmore lxb" data-lx>Lixeira (${trash.length})</button>`:'');
+ v.innerHTML=h+(trash.length?`<button class="hmore lxb" data-lx>Lixeira (${trash.length})</button>`:'');
 }
 
 function renderQuadro(v,today,modeSeg){
