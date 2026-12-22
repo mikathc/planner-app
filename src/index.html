@@ -2384,7 +2384,7 @@ let modoAtual='claro';
 function applyModo(m){modoAtual=m||'claro';const d=modoAtual==='escuro'||(modoAtual==='auto'&&mqDark.matches);if(d)document.documentElement.dataset.modo='escuro';else delete document.documentElement.dataset.modo;
  const b=$('modoBtn');if(b)b.innerHTML=(d?IC_SUN:IC_MOON)+(d?'Claro':'Escuro');b.setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');}
 mqDark.addEventListener('change',()=>applyModo(modoAtual));
-const ART={amarelo:['img/ws-banner.webp','img/ws-selfie.webp'],rosa:['img/rs-banner2.webp','img/rs-avatar2.webp'],pb:['img/pb-banner5.webp','img/pb-avatar2.webp']};
+const ART={amarelo:['img/ws-banner.webp','img/ws-selfie.webp'],rosa:['img/rs-banner2.webp','img/rs-avatar2.webp'],pb:['img/pb-banner6.webp','img/pb-avatar2.webp']};
 function look(tema,av,nome,foto){
  av=avOk(av);
  document.documentElement.dataset.tema=tema==='verde'?'':tema;
