@@ -1653,6 +1653,7 @@ html[data-min="1"] :is(.hMat,.hrow,.hDes){display:none!important}
 :root[data-tema=pb][data-modo=escuro] :is(.hpb.hoje i,.hdsp i:last-child){background:#f2f2f2}
 :root[data-tema=pb][data-modo=escuro] .donut.htdn .p,:root[data-tema=pb][data-modo=escuro] .htl i.p{stroke:#555;background:#555}
 :root[data-tema=pb][data-modo=escuro] .hmc:hover{box-shadow:0 6px 18px rgba(0,0,0,.6)}
+:root[data-tema=pb][data-art="1"] .bsp::before{animation:none!important;opacity:0!important;display:none}
 </style>
 </head>
 <body>
@@ -2384,7 +2385,7 @@ let modoAtual='claro';
 function applyModo(m){modoAtual=m||'claro';const d=modoAtual==='escuro'||(modoAtual==='auto'&&mqDark.matches);if(d)document.documentElement.dataset.modo='escuro';else delete document.documentElement.dataset.modo;
  const b=$('modoBtn');if(b)b.innerHTML=(d?IC_SUN:IC_MOON)+(d?'Claro':'Escuro');b.setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');}
 mqDark.addEventListener('change',()=>applyModo(modoAtual));
-const ART={amarelo:['img/ws-banner.webp','img/ws-selfie.webp'],rosa:['img/rs-banner2.webp','img/rs-avatar2.webp'],pb:['img/pb-banner6.webp','img/pb-avatar2.webp']};
+const ART={amarelo:['img/ws-banner.webp','img/ws-selfie.webp'],rosa:['img/rs-banner2.webp','img/rs-avatar2.webp'],pb:['img/pb-banner5.webp','img/pb-avatar2.webp']};
 function look(tema,av,nome,foto){
  av=avOk(av);
  document.documentElement.dataset.tema=tema==='verde'?'':tema;
