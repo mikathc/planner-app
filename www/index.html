@@ -2225,8 +2225,8 @@ function renderBnav(){const b=$('bnav');if(!b)return;const inMais=!BNAV.some(x=>
  b.innerHTML=BNAV.map(([t,i,l])=>`<button type="button" data-bp="${t}"${(t?t===page:inMais)?' aria-current="page"':''}><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>${t?navBadge(t):''}</span><span class="bl">${l}</span></button>`).join('');
  const f=$('fab');if(f){f.hidden=!['Cronograma','Tarefas','Calendário','Faltas','Matérias','Certificados'].includes(page);f.setAttribute('aria-label',page==='Faltas'?'Registrar falta':page==='Matérias'?'Nova matéria':page==='Certificados'?'Novo certificado':'Nova tarefa')}}
 function renderNav(){renderBnav();
- const NG=[['Organização',['Cronograma','Tarefas','Calendário']],['Faculdade',['Matérias','Faltas','Certificados']],['Acompanhamento',['Insights']]];
- $('nav').innerHTML=NG.map(([g,l])=>`<p class="nlbl">${g}</p>`+NAV.filter(([t])=>l.includes(t)).map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('')).join('');
+ const NG=[['Menu',['Cronograma','Tarefas','Calendário','Matérias','Faltas','Certificados','Insights']]];
+ $('nav').innerHTML=NG.map(([g,l])=>`<p class="nlbl">${g}</p>`+l.map(t=>NAV.find(x=>x[0]===t)).filter(Boolean).map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('')).join('');
 }
 
 /* ---------- visão geral (cronograma) ---------- */
@@ -2374,7 +2374,7 @@ function renderHome(v,today){
  </div>`;
 }
 let lastRV='',animUntil=0;
-const PGORD=['Cronograma','Tarefas','Calendário','Faltas','Matérias','Insights','Certificados'];
+const PGORD=['Cronograma','Tarefas','Calendário','Faltas','Matérias','Certificados','Insights'];
 function countUp(all){const sel='#view :is(.fxs b,.fxp b,.inst b,.donut b,.crring b,.crbig b,.cdn b,.inbv,.crcat b)'+(all?',#crono .cs b':'');
  const els=[...document.querySelectorAll(sel)].map(el=>{const t=el.firstChild;if(!t||t.nodeType!==3)return null;const m=/^(\d+)([\s\S]*)$/.exec(t.data);if(!m||+m[1]<2||/:/.test(t.data))return null;return {t,n:+m[1],rest:m[2]}}).filter(Boolean);
  if(!els.length)return;const t0=performance.now(),D=750;
@@ -3620,7 +3620,7 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797910831';
+<script>const APPV='1797911008';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>

@@ -2104,8 +2104,8 @@ function renderBnav(){const b=$('bnav');if(!b)return;const inMais=!BNAV.some(x=>
  b.innerHTML=BNAV.map(([t,i,l])=>`<button type="button" data-bp="${t}"${(t?t===page:inMais)?' aria-current="page"':''}><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>${t?navBadge(t):''}</span><span class="bl">${l}</span></button>`).join('');
  const f=$('fab');if(f){f.hidden=!['Cronograma','Tarefas','Calendário','Faltas','Matérias','Certificados'].includes(page);f.setAttribute('aria-label',page==='Faltas'?'Registrar falta':page==='Matérias'?'Nova matéria':page==='Certificados'?'Novo certificado':'Nova tarefa')}}
 function renderNav(){renderBnav();
- const NG=[['Organização',['Cronograma','Tarefas','Calendário']],['Faculdade',['Matérias','Faltas','Certificados']],['Acompanhamento',['Insights']]];
- $('nav').innerHTML=NG.map(([g,l])=>`<p class="nlbl">${g}</p>`+NAV.filter(([t])=>l.includes(t)).map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('')).join('');
+ const NG=[['Menu',['Cronograma','Tarefas','Calendário','Matérias','Faltas','Certificados','Insights']]];
+ $('nav').innerHTML=NG.map(([g,l])=>`<p class="nlbl">${g}</p>`+l.map(t=>NAV.find(x=>x[0]===t)).filter(Boolean).map(([t,i])=>`<button data-p="${t}"${t===page?' aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span><span class="nt">${t}</span>${navBadge(t)}</button>`).join('')).join('');
 }
 
 /* ---------- visão geral (cronograma) ---------- */
@@ -2253,7 +2253,7 @@ function renderHome(v,today){
  </div>`;
 }
 let lastRV='',animUntil=0;
-const PGORD=['Cronograma','Tarefas','Calendário','Faltas','Matérias','Insights','Certificados'];
+const PGORD=['Cronograma','Tarefas','Calendário','Faltas','Matérias','Certificados','Insights'];
 function countUp(all){const sel='#view :is(.fxs b,.fxp b,.inst b,.donut b,.crring b,.crbig b,.cdn b,.inbv,.crcat b)'+(all?',#crono .cs b':'');
  const els=[...document.querySelectorAll(sel)].map(el=>{const t=el.firstChild;if(!t||t.nodeType!==3)return null;const m=/^(\d+)([\s\S]*)$/.exec(t.data);if(!m||+m[1]<2||/:/.test(t.data))return null;return {t,n:+m[1],rest:m[2]}}).filter(Boolean);
  if(!els.length)return;const t0=performance.now(),D=750;
