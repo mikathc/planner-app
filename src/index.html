@@ -13,7 +13,7 @@
 :root[data-tema=rosa]{--side:#f8d7e1;--side2:#f4c9d6;--sideInk:#5a2638;--mint:#fbe3ea;--mint2:#fef3f6;--ink:#6b2c42;--acc:#c4547a;--bg:#fff8fa;--ban1:#fef0f4;--ban2:#fbe1e9;--coat:#f7c8d6}
 :root[data-tema=azul]{--side:#d3e6f7;--side2:#c4ddf3;--sideInk:#1c3a57;--mint:#e1eefa;--mint2:#f2f8fd;--ink:#1f3d5a;--acc:#3d7cbc;--bg:#f7fafd;--ban1:#eef5fc;--ban2:#dfecf9;--coat:#c8e0f5}
 :root[data-tema=lilas]{--side:#e5dcf5;--side2:#dacef0;--sideInk:#3b2759;--mint:#ece5f8;--mint2:#f7f3fc;--ink:#3e2a5e;--acc:#7a5bb7;--bg:#faf8fd;--ban1:#f4effc;--ban2:#e9e1f7;--coat:#dccef2}
-:root[data-tema=pb]{--sf:#fff;--card:#fff;--side:#141414;--side2:#000;--sideInk:#f2f2f2;--mint:#e0e0e0;--mint2:#efefef;--ink:#0d0d0d;--txt:#1a1a1a;--acc:#111;--bg:#f0f0f0;--ban1:#f4f4f4;--ban2:#dcdcdc;--coat:#c4c4c4;--line:#dedede;--line2:#c9c9c9;--mute:#6b6b6b;--soft:#3d3d3d}
+:root[data-tema=pb]{--sf:#f5f5f4;--card:#fff;--side:#141414;--side2:#000;--sideInk:#f2f2f2;--mint:#e4e4e2;--mint2:#f0f0ee;--ink:#0a0a0a;--txt:#2a2a2a;--acc:#111;--bg:#ececea;--ban1:#f4f4f4;--ban2:#dcdcdc;--coat:#c4c4c4;--line:#e3e3e1;--line2:#cfcfcd;--mute:#76767a;--soft:#4a4a4a}
 :root[data-tema=amarelo]{--side:#faecbd;--side2:#f7e4a6;--sideInk:#4a3b0a;--mint:#fcf3d5;--mint2:#fefae9;--ink:#4f3f0c;--acc:#a88310;--bg:#fffdf5;--ban1:#fef9e6;--ban2:#fbf1cf;--coat:#f6e4a3}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -1622,6 +1622,31 @@ html[data-min="1"] :is(.hMat,.hrow,.hDes){display:none!important}
 @media(max-width:1000px){.home.h2{display:flex;flex-direction:column;align-items:stretch}.home.h2 .hcol{display:contents}
  .home.h2 .hMat{order:1}.home.h2 .hHoje{order:2}.home.h2 .hAl{order:3}.home.h2 .cdc{order:4}.home.h2 .hrow{order:5}.home.h2 .hProx{order:6}.home.h2 .hDes{order:7}.home.h2 .rel{order:0}.home.h2 .wk{order:0}}
 @media(max-width:560px){.hrow{grid-template-columns:1fr}.hmw{grid-auto-columns:minmax(180px,72%)}}
+
+/* ---- P&B refinado (claro) ---- */
+:root[data-tema=pb]:not([data-modo=escuro]) main{background-image:none}
+:root[data-tema=pb]:not([data-modo=escuro]) :is(.hc,.mcard,.tcard,.fx,.fxl,.inc,.crc,.calw,.card){border-color:transparent!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)!important}
+:root[data-tema=pb]:not([data-modo=escuro]) :is(.tk,.hi,.pl2 li,.intx li,.hauc li){border-color:var(--line)!important;box-shadow:none!important}
+:root[data-tema=pb]:not([data-modo=escuro]) .hi,:root[data-tema=pb]:not([data-modo=escuro]) .tk{background:var(--sf)}
+:root[data-tema=pb]:not([data-modo=escuro]) svg[stroke=currentColor]{stroke-width:1.8}
+:root[data-tema=pb]:not([data-modo=escuro]) .hh h4{font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hh h4 span{background:var(--mint2);color:var(--soft)}
+:root[data-tema=pb]:not([data-modo=escuro]) .home :is(.hsub,.hmx,.hmm small,.hps,.htl li,.hds small){color:var(--mute)}
+:root[data-tema=pb]:not([data-modo=escuro]) :is(.hps b,.hds b,.donut b,.htl li b,.cdn b){color:var(--ink);font-weight:800}
+:root[data-tema=pb]:not([data-modo=escuro]) .hmc{background:var(--sf);border-color:transparent}
+:root[data-tema=pb]:not([data-modo=escuro]) .hmc:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hmn{color:var(--ink)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hmm small{background:var(--card)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hmr .t{stroke:var(--mint)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hpb i{background:#c9c9c7}:root[data-tema=pb]:not([data-modo=escuro]) .hpb.hoje i{background:#111}:root[data-tema=pb]:not([data-modo=escuro]) .hpb.fut i{background:var(--mint)}
+:root[data-tema=pb]:not([data-modo=escuro]) .donut.htdn .p,:root[data-tema=pb]:not([data-modo=escuro]) .htl i.p{stroke:#c9c9c7;background:#c9c9c7}
+:root[data-tema=pb]:not([data-modo=escuro]) .hds>div{background:var(--sf)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hdsp i{background:#bdbdbb}:root[data-tema=pb]:not([data-modo=escuro]) .hdsp i:last-child{background:#111}
+:root[data-tema=pb]:not([data-modo=escuro]) .hadd,:root[data-tema=pb]:not([data-modo=escuro]) .hmore{color:var(--ink)}
+:root[data-tema=pb]:not([data-modo=escuro]) .hadd{background:var(--sf);border-color:transparent}
+:root[data-tema=pb]:not([data-modo=escuro]) .bar{background:var(--mint)}
+#nav button[aria-current] .nb.soft{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+:root[data-tema=pb]:not([data-modo=escuro]) .fx{background:var(--card)}:root[data-tema=pb]:not([data-modo=escuro]) .fx .fxs>*{background:var(--sf);border-color:transparent}
 </style>
 </head>
 <body>
