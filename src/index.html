@@ -3572,8 +3572,8 @@ dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,
 /* estrelinhas aleatórias no banner */
 (()=>{const v=document.getElementById('pbV');if(!v)return;const de=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)');
  v.addEventListener('playing',()=>{v.classList.add('ok');try{posFala()}catch{}});
- const upd=()=>{const want=de.dataset.tema==='pb'&&de.dataset.art==='1'&&de.dataset.min!=='1'&&!rm.matches;
-  if(want){if(!v.getAttribute('src')){v.poster='img/pb-banner-poster.webp';v.src='img/pb-banner.mp4'}v.classList.add('on');v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+ const upd=()=>{const want=de.dataset.tema==='pb'&&de.dataset.art==='1'&&de.dataset.min!=='1';
+  if(want){if(!v.getAttribute('src')){v.poster='img/pb-banner-poster.webp';v.src='img/pb-banner.mp4'}v.classList.add('on');v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{const go=()=>{v.play().catch(()=>{})};addEventListener('pointerdown',go,{once:true});addEventListener('keydown',go,{once:true})})}
   else{v.classList.remove('on','ok');if(!v.paused)v.pause()}};
  new MutationObserver(upd).observe(de,{attributes:true,attributeFilter:['data-tema','data-art','data-min']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else upd()});upd()})();
