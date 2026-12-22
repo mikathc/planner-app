@@ -2268,7 +2268,7 @@ function renderView(){
  document.documentElement.dataset.pg=page;
  const v=$('view'),today=day0(new Date());{const rk=page+'|'+view,pg0=(lastRV||'').split('|')[0];if(rk!==lastRV){animUntil=Date.now()+900;if(pg0&&pg0!==page){const o=PGORD.indexOf(pg0),n=PGORD.indexOf(page);v.dataset.dir=n>o?'r':'l'}else delete v.dataset.dir;requestAnimationFrame(()=>countUp(pg0!==page))}lastRV=rk;v.classList.toggle('anim',Date.now()<animUntil)}
  const tp=page==='Cronograma'||page==='Tarefas';$('crono').hidden=!tp;$('crono').dataset.p=page;$('cTit').textContent=page==='Tarefas'?'Minhas tarefas':'Visão geral';$('pgT').hidden=tp;$('pgT').textContent=page;
- v.classList.toggle('pgF',['Faltas','Certificados','Insights','Matérias'].includes(page));
+ v.classList.toggle('pgF',['Faltas','Certificados','Insights'].includes(page));
  if(page==='Matérias'){renderSubs();return}
  if(page==='Calendário'){renderCal(v,today);if(matchMedia('(pointer:fine)').matches)v.querySelectorAll('.tk,.wkt[data-dg]').forEach(x=>x.draggable=true);return}
  v.classList.toggle('pgF',page==='Faltas'||page==='Certificados'||page==='Insights');if(page==='Faltas'){renderFaltas(v,today);return}
