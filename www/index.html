@@ -68,8 +68,6 @@ nav svg{width:17px;height:17px;flex:none}
 main{flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1.4px);background-size:17px 17px;padding-bottom:47px}
 :root[data-fundo=grade] main{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
 :root[data-fundo=linhas] main{background-image:repeating-linear-gradient(0deg,transparent 0 27px,var(--line) 27px 28px);background-size:auto}
-:root[data-fundo=diagonal] main{background-image:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--line) 70%,transparent) 14px 15px);background-size:auto}
-:root[data-fundo=bolhas] main{background-image:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--acc) 10%,transparent) 0 120px,transparent 121px),radial-gradient(circle at 88% 42%,color-mix(in srgb,var(--acc) 8%,transparent) 0 170px,transparent 171px),radial-gradient(circle at 30% 85%,color-mix(in srgb,var(--acc) 7%,transparent) 0 140px,transparent 141px);background-size:auto;background-attachment:fixed}
 :root[data-fundo=liso] main{background-image:none}
 #tog{color:var(--ink);position:absolute;top:14px;left:-20px;z-index:5;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--mint2);display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.06)}
 #tog{top:16px;left:14px;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--mint2) 85%,transparent);backdrop-filter:blur(4px);transition:background .2s,transform .2s}
@@ -708,8 +706,6 @@ input[type=date]::-webkit-calendar-picker-indicator{display:none}
 [data-fundo-pv=pontos] i{background-image:radial-gradient(var(--line2) 1px,transparent 1.4px);background-size:9px 9px}
 [data-fundo-pv=grade] i{background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:10px 10px}
 [data-fundo-pv=linhas] i{background-image:repeating-linear-gradient(0deg,transparent 0 9px,var(--line2) 9px 10px)}
-[data-fundo-pv=diagonal] i{background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line2) 6px 7px)}
-[data-fundo-pv=bolhas] i{background-image:radial-gradient(circle at 25% 40%,color-mix(in srgb,var(--acc) 22%,transparent) 0 12px,transparent 13px),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--acc) 16%,transparent) 0 16px,transparent 17px)}
 /* padrão visual */
 .panel,.card{border-radius:22px}
 .shd .sec,.sec{display:flex;align-items:center;gap:10px}
@@ -1658,6 +1654,18 @@ html[data-min="1"] :is(.hMat,.hrow,.hDes){display:none!important}
 :root[data-tema=pb][data-modo=escuro] .hmc:hover{box-shadow:0 6px 18px rgba(0,0,0,.6)}
 :root[data-tema=pb][data-art="1"] .bsp::before{animation:none!important;opacity:0!important;display:none}
 
+/* fundo estrelinhas */
+main{isolation:isolate}
+.fsp{display:none}
+:root[data-fundo=estrelas] main{background-image:none}
+:root[data-fundo=estrelas] .fsp{display:block;position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:-1;pointer-events:none;overflow:hidden}
+.fsp i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:spkF var(--t,4.2s) ease-in-out var(--d,0s) infinite}
+:root[data-modo=escuro] .fsp i{background:#fff}
+@keyframes spkF{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.75;transform:scale(1) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.fsp i{animation:none;opacity:.35}}
+html[data-min="1"] .fsp{display:none!important}
+[data-fundo-pv=estrelas] i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='38'%3E%3Cg fill='%23999'%3E%3Cpath d='M12 6l1.3 4.7L18 12l-4.7 1.3L12 18l-1.3-4.7L6 12l4.7-1.3z'/%3E%3Cpath d='M42 18l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3Cpath d='M28 26l.7 2.3L31 29l-2.3.7L28 32l-.7-2.3L25 29l2.3-.7z'/%3E%3C/g%3E%3C/svg%3E")}
+
 /* ---- login (versão instalável) ---- */
 #login{--lp:#3b1220;--lm:#6b3a48;--li:#c08a98;--lb:#d7aab6;--lk:#3a0f1a;--lt:#fde6ec;--g1:#fcd2dc;--g2:#fbcbd7;--ga:#fde6ec;--gb:#fcdbe3;--gc:#fde3ea;--lc:rgba(255,246,248,.93);--lx:#fffafb;--lf:#a2566b;--lo:#8a5262;--lph:#9b7480;--ls:rgba(120,40,60,.16);position:fixed;inset:0;z-index:200;overflow:auto;font-family:Inter,system-ui,sans-serif;color:var(--lp);background:radial-gradient(circle at 8% 20%,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 85%,var(--g2) 0,transparent 42%),linear-gradient(160deg,var(--ga),var(--gb) 55%,var(--gc));transition:background .3s;display:flex;flex-direction:column}
 #login[hidden]{display:none}
@@ -1808,7 +1816,7 @@ aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}aside::-w
   <div class="sidepic"><img class="wsav" id="artA" src="img/ws-selfie.webp" alt="Avatar"><span class="ini" id="ini" hidden></span><svg id="sideSvg" viewBox="0 0 200 270" aria-hidden="true"><use class="avu" href="#av-coelho"/><g transform="translate(110 168) rotate(-10)" stroke="#2f2f2f" stroke-width="3" stroke-linejoin="round"><rect width="66" height="46" rx="5" fill="#dfe3e8"/><path d="M-4 46 H70" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="22" r="6" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><use href="#heart" x="6" y="6" width="12" height="11" stroke="none"/><text x="51" y="40" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#5a6b7d" stroke="none" text-anchor="middle">&lt;/&gt;</text></g><path d="M20 254 H190" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/></svg></div>
  </aside>
 
- <main>
+ <main><div class="fsp" aria-hidden="true"></div>
   <button id="tog" aria-label="Mostrar ou esconder o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="tx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
   <section class="banner"><div class="bsp" aria-hidden="true"></div><div class="mclk" id="mclk" aria-hidden="true"><b id="mclkT"></b><small id="mclkD"></small></div><img class="wsb" id="artB" src="img/ws-banner.webp" alt="" aria-hidden="true"><img class="wsb wsbd" src="img/rs-banner-dark.webp" alt="" aria-hidden="true" loading="lazy"><img class="wsb wsbd wsbd2" src="img/ws-banner-dark.webp" alt="" aria-hidden="true" loading="lazy">
@@ -2497,7 +2505,7 @@ const avOk=a=>a==='gato'?'gatinha':AVS.some(x=>x[0]===a)?a:'coelho';
 let fTrat='a',fAv='coelho',fTema='verde',fFoto='',fModo='claro',fFundo='pontos',fFonte='classica';
 const FONTES=[['classica','Clássica','Fraunces,Georgia,serif'],['redonda','Arredondada','Nunito,sans-serif'],['moderna','Moderna','Poppins,sans-serif']];
 function applyFonte(f){if(f&&f!=='classica'&&FONTES.some(x=>x[0]===f))document.documentElement.dataset.fonte=f;else delete document.documentElement.dataset.fonte}
-const FUNDOS=[['pontos','Pontinhos'],['grade','Quadriculado'],['linhas','Caderno'],['diagonal','Listras'],['bolhas','Bolhas'],['liso','Liso']];
+const FUNDOS=[['pontos','Pontinhos'],['estrelas','Estrelinhas'],['grade','Quadriculado'],['linhas','Caderno'],['liso','Liso']];
 function applyFundo(f){document.documentElement.dataset.fundo=FUNDOS.some(x=>x[0]===f)?f:'pontos'}
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
 const IC_MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
@@ -3705,11 +3713,14 @@ addEventListener('resize',dpClose);document.addEventListener('scroll',e=>{if(dpE
 dateBtns();new MutationObserver(dateBtns).observe(document.body,{childList:true,subtree:true});
 }
 /* estrelinhas aleatórias no banner */
+(()=>{const box=document.querySelector('.fsp');if(!box)return;const N=matchMedia('(max-width:760px)').matches?12:22,r=(a,b)=>a+Math.random()*(b-a);
+ for(let k=0;k<N;k++){const i=document.createElement('i');i.style.cssText=`--x:${r(1,97).toFixed(1)}%;--y:${r(2,96).toFixed(1)}%;--s:${Math.round(r(7,14))}px;--t:${r(3.5,7).toFixed(1)}s;--d:${(-r(0,7)).toFixed(2)}s`;
+  i.addEventListener('animationiteration',()=>{i.style.setProperty('--x',r(1,97).toFixed(1)+'%');i.style.setProperty('--y',r(2,96).toFixed(1)+'%')});box.appendChild(i)}})();
 (()=>{const box=document.querySelector('.bsp');if(!box)return;const N=matchMedia('(max-width:760px)').matches?14:20,r=(a,b)=>a+Math.random()*(b-a);
  const place=i=>{const s=Math.round(r(4,9));i.style.cssText=`--x:${r(2,96).toFixed(1)}%;--y:${r(4,92).toFixed(1)}%;--s:${s}px;--t:${r(3,6).toFixed(1)}s;--d:${(-r(0,6)).toFixed(2)}s`};
  for(let k=0;k<N;k++){const i=document.createElement('i');place(i);i.addEventListener('animationiteration',()=>{const t=i.style.getPropertyValue('--t'),x=r(2,96).toFixed(1),y=r(4,92).toFixed(1);i.style.setProperty('--x',x+'%');i.style.setProperty('--y',y+'%');i.style.setProperty('--s',Math.round(r(4,9))+'px')});box.appendChild(i)}})();
 </script>
-<script>const APPV='1797913237';
+<script>const APPV='1797913578';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!location.hostname.endsWith('github.io'))return;let busy=false;const livre=()=>![...document.querySelectorAll('.ob,#sr')].some(e=>!e.hidden&&e.id!=='login')&&!document.activeElement?.matches?.('input,textarea,select');const chk=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APPV){if(livre())location.reload();}}catch{}busy=false};document.addEventListener('visibilitychange',chk);document.addEventListener('resume',chk);addEventListener('focus',chk);addEventListener('online',chk);setInterval(chk,30000);setTimeout(chk,2500)})();window.forcaAtualizar=async()=>{try{const rs=await navigator.serviceWorker?.getRegistrations?.();for(const r of rs||[])await r.unregister()}catch{}try{for(const k of await caches.keys())await caches.delete(k)}catch{}location.replace(location.pathname+'?v='+Date.now())};</script>
 </body>
