@@ -180,7 +180,7 @@ BOOT = r'''async function boot(){
   $('lgAcc').hidden=!u;$('lgAccE').textContent=u?u.email:'';
   if(!u){showLogin(true);return}
   showLogin(false);
-  const id=u.uid;mode='db';
+  const id=u.uid;mode='db';dataReady=false;
   docRef=db.doc('users/'+id+'/meta/config');
   subPath='users/'+id+'/materias';
   taskPath='users/'+id+'/tarefas';
